@@ -1,0 +1,151 @@
+{
+  "data": [
+    {
+      "ID": 1,
+      "name": "Gulu District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Gulu, Northern",
+      "status": "Active"
+    },
+    {
+      "ID": 2,
+      "name": "Lira District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Lira, Northern",
+      "status": "Active"
+    },
+    {
+      "ID": 3,
+      "name": "Mbale District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Mbale, Eastern",
+      "status": "Active"
+    },
+    {
+      "ID": 4,
+      "name": "Tororo District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Tororo, Eastern",
+      "status": "Active"
+    },
+    {
+      "ID": 5,
+      "name": "Mbarara District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Mbarara, Western",
+      "status": "Active"
+    },
+    {
+      "ID": 6,
+      "name": "Kampala District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Kampala, Central",
+      "status": "Active"
+    },
+    {
+      "ID": 7,
+      "name": "Arua District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Arua, Northern",
+      "status": "Active"
+    },
+    {
+      "ID": 8,
+      "name": "Kitgum District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Kitgum, Northern",
+      "status": "Active"
+    },
+    {
+      "ID": 9,
+      "name": "Jinja District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Jinja, Eastern",
+      "status": "Active"
+    },
+    {
+      "ID": 10,
+      "name": "Soroti District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Soroti, Eastern",
+      "status": "Active"
+    },
+    {
+      "ID": 11,
+      "name": "Iganga District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Iganga, Eastern",
+      "status": "Active"
+    },
+    {
+      "ID": 12,
+      "name": "Wakiso District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Wakiso, Central",
+      "status": "Active"
+    },
+    {
+      "ID": 13,
+      "name": "Mukono District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Mukono, Central",
+      "status": "Active"
+    },
+    {
+      "ID": 14,
+      "name": "Masaka District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Masaka, Central",
+      "status": "Active"
+    },
+    {
+      "ID": 15,
+      "name": "Kabarole District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Kabarole, Western",
+      "status": "Active"
+    },
+    {
+      "ID": 16,
+      "name": "Hoima District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Hoima, Western",
+      "status": "Active"
+    },
+    {
+      "ID": 17,
+      "name": "Kabale District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Kabale, Western",
+      "status": "Active"
+    },
+    {
+      "ID": 18,
+      "name": "Moroto District Union of Persons with Disabilities",
+      "entity_type": "OPD",
+      "specialization": "District union",
+      "location": "Moroto, Northern",
+      "status": "Active"
+    }
+  ],
+  "total": 18,
+  "limit": 200,
+  "offset": 0
+}
