@@ -250,26 +250,37 @@ export default async function HomePage() {
             All projects <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <div className="project-cards">
+        {/* Photo cards: on hover or keyboard focus a card grows and shows its summary.
+            On touch screens the summary is always shown. */}
+        <ul className="project-cards">
           {projects.map((project) => (
-            <Link className="project-card" href="/projects" key={project.id}>
-              <div
-                className="photo"
-                aria-hidden="true"
-                style={project.image ? { backgroundImage: `url(${project.image})` } : undefined}
-              />
-              <div className="project-card__body">
-                <div className="row">
-                  <span className="tag">{project.tag}</span>
-                  <span className="status">{project.status}</span>
+            <li key={project.id}>
+              <Link className="hproj" href="/projects">
+                <div
+                  className="hproj__photo"
+                  aria-hidden="true"
+                  style={project.image ? { backgroundImage: `url(${project.image})` } : undefined}
+                />
+                <div className="hproj__content">
+                  <div className="hproj__tags">
+                    <span className="hproj__tag">{project.tag}</span>
+                    <span className="hproj__status">{project.status}</span>
+                  </div>
+                  <h3>{project.title}</h3>
+                  <div className="hproj__more">
+                    <div>
+                      <p>{project.summary}</p>
+                      <small>{project.meta}</small>
+                      <span className="hproj__cta" aria-hidden="true">
+                        See the project →
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <h3>{project.title}</h3>
-                <p>{project.summary}</p>
-                <small>{project.meta}</small>
-              </div>
-            </Link>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="section" aria-labelledby="res-title">

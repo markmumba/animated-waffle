@@ -13,7 +13,11 @@ export type ProjectPage = {
 };
 
 export const projectPages: Record<number, ProjectPage> = {
-  101: { summary: "Linking young people with disabilities to jobs, skills and fair employers." },
+  101: {
+    summary: "Linking young people with disabilities to jobs, skills and fair employers.",
+    // From the nudipu.org story on job readiness trainings (a WordPress uploads path).
+    image: "2025/04/WhatsApp-Image-2025-04-09-at-2.27.17-PM.jpeg",
+  },
   102: {
     summary:
       "Training district unions and local governments to plan and budget for women and girls with disabilities, and tracking what changes on the ground.",
@@ -21,7 +25,12 @@ export const projectPages: Record<number, ProjectPage> = {
     image: "/images/nudipu-group.jpg",
     imageAlt: "NUDIPU staff and partners, some using wheelchairs, at an inclusion forum",
   },
-  103: { summary: "Reliable data on persons with disabilities to guide inclusive planning.", coverage: "Nationwide" },
+  103: {
+    summary: "Reliable data on persons with disabilities to guide inclusive planning.",
+    coverage: "Nationwide",
+    image: "/images/community-meeting-group.jpg",
+    imageAlt: "District union members and partners, one woman using a wheelchair, standing together outside a meeting venue",
+  },
   104: {
     summary: "Finding girls and women with visual impairment who are out of school, and supporting them to learn, with USDC.",
     image: "/images/visual-impairment-education-group.jpg",

@@ -159,28 +159,37 @@ export function ProjectBrowser({ projects }: { projects: ProjectSummary[] }) {
       {shown.length > 0 ? (
         <div className="pgrid">
           {shown.map((p) => (
+            // Photo card: on hover or keyboard focus it grows and shows the summary,
+            // timeline and a button. Touch screens always show them (see projects.css).
             <a className="pcard" href={`/projects#project-${p.id}`} id={`project-${p.id}`} key={p.id}>
-              <div className="photo" aria-hidden="true" style={photo(p.image)} />
-              <div className="pcard__body">
-                <div className="row">
-                  <span className="tag">{p.theme}</span>
-                  <span className="status">{p.status}</span>
+              <div className="pcard__photo" aria-hidden="true" style={photo(p.image)} />
+              <div className="pcard__content">
+                <div className="pcard__tags">
+                  <span className="pcard__tag">{p.theme}</span>
+                  <span className="pcard__status">{p.status}</span>
                 </div>
                 <h3>{p.title}</h3>
-                <p>{p.summary}</p>
-                {p.status === "Ongoing" && (
-                  <div className="bar" aria-hidden="true">
-                    <span style={{ width: `${p.timeElapsed}%` }} />
+                <div className="pcard__more">
+                  <div>
+                    <p>{p.summary}</p>
+                    {p.status === "Ongoing" && (
+                      <div className="pcard__bar" aria-hidden="true">
+                        <span style={{ width: `${p.timeElapsed}%` }} />
+                      </div>
+                    )}
+                    <small>
+                      {p.status === "Ongoing" && (
+                        <>
+                          <strong>{p.timeElapsed}% of timeline</strong> ·{" "}
+                        </>
+                      )}
+                      {p.coverage} · {p.startYear}–{p.endYear}
+                    </small>
+                    <span className="pcard__cta" aria-hidden="true">
+                      See the project →
+                    </span>
                   </div>
-                )}
-                <small>
-                  {p.status === "Ongoing" && (
-                    <>
-                      <strong>{p.timeElapsed}% of timeline</strong> ·{" "}
-                    </>
-                  )}
-                  {p.coverage} · {p.startYear}–{p.endYear}
-                </small>
+                </div>
               </div>
             </a>
           ))}

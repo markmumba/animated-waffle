@@ -8,8 +8,6 @@
 .lead-story h2 { font-size: var(--text-5xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
 .lead-story:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .lead-story p { font-size: var(--text-lg); line-height: var(--leading-prose); color: var(--body); max-width: 720px; }
-.meta { font-size: var(--text-sm); line-height: var(--leading-normal); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--deep); }
-.meta span { color: var(--muted); }
 .top__side { display: flex; flex-direction: column; }
 .top__side h2 { font-size: var(--text-md); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--muted); padding-bottom: var(--space-3-5); border-bottom: 1.5px solid var(--navy); }
 .mini { display: flex; gap: var(--space-4-5); padding: var(--space-5) 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
@@ -69,7 +67,6 @@
   .lead-story .photo { height: 220px; border-radius: var(--radius-xl); }
   .lead-story h2 { font-size: var(--text-3xl); line-height: var(--leading-snug); }
   .lead-story p { font-size: var(--text-base); line-height: var(--leading-prose); }
-  .meta { font-size: var(--text-2xs); }
   .mini { gap: var(--space-3-5); padding: var(--space-3-5) 0; }
   .mini .photo { width: 88px; height: 72px; border-radius: var(--radius-md); }
   .mini h3 { font-size: var(--text-base); line-height: var(--leading-snug); margin-top: var(--space-1); }

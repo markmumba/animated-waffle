@@ -5,11 +5,12 @@
  * and NUDIPU_API_KEY are set, it returns the matching file in src/mocks/crm/,
  * which copies the API's real response shape.
  *
- * IMPORTANT: today every /api/v1 route needs a logged-in staff user, and the
- * machine-to-machine group (/api/m2m/v1, X-API-Key header) has no routes yet.
- * The website needs the backend team to add the read-only m2m routes marked
- * "PROPOSED" below. They must return public fields only: no budgets, project
- * managers, beneficiary records or personal contact details.
+ * The routes are the read-only public group in nudipu-api
+ * (/api/m2m/v1/public, see controllers/public there). They need an API key
+ * with the "public:read" scope, made with `go run ./cmd/publickey`; that key
+ * can read public figures only and is refused on every other route. The API
+ * returns public fields only: no budgets, project managers, beneficiary
+ * records or contact people, and no pending projects.
  *
  * The API key is a server secret: these functions only run on the server and
  * the key never reaches the browser.
@@ -59,6 +60,25 @@ export type CrmProject = {
   goals: { thematic_area: string }[];
 };
 
+/** A reported result, e.g. "teachers trained". */
+export type CrmIndicator = { name: string; baseline: number; target: number; actual: number; achievement: number; status: string };
+
+/** A project's results framework: goals, outcomes and outputs, each with indicators. */
+export type CrmLogframeGoal = {
+  title: string;
+  description: string;
+  thematic_area: string;
+  indicators: CrmIndicator[];
+  outcomes: {
+    title: string;
+    description: string;
+    indicators: CrmIndicator[];
+    outputs: { title: string; description: string; indicators: CrmIndicator[] }[];
+  }[];
+};
+
+export type CrmProjectDetail = CrmProject & { logframe: CrmLogframeGoal[] };
+
 /** models.Entity, public fields only */
 export type CrmEntity = {
   ID: number;
@@ -76,15 +96,31 @@ async function crmGet<T>(path: string, mock: unknown): Promise<T> {
   const key = process.env.NUDIPU_API_KEY;
   if (!base || !key) return mock as T;
 
-  const res = await fetch(`${base}/api/m2m/v1${path}`, { headers: { "X-API-Key": key } });
+  const res = await fetch(`${base}/api/m2m/v1${path}`, {
+    headers: { "X-API-Key": key },
+    signal: AbortSignal.timeout(10_000),
+  });
   if (!res.ok) throw new Error(`nudipu-api ${path} answered ${res.status}`);
   return (await res.json()) as T;
 }
 
+/** Every row of a paginated route. The API returns at most 100 rows a call. */
+async function crmGetAll<T>(path: string, mock: Paginated<T>): Promise<Paginated<T>> {
+  if (!process.env.NUDIPU_API_URL || !process.env.NUDIPU_API_KEY) return mock;
+  const limit = 100;
+  const rows: T[] = [];
+  for (let offset = 0; ; offset += limit) {
+    const page = await crmGet<Paginated<T>>(`${path}?limit=${limit}&offset=${offset}`, mock);
+    rows.push(...page.data);
+    if (page.data.length < limit || rows.length >= page.total) {
+      return { data: rows, total: page.total, limit: rows.length, offset: 0 };
+    }
+  }
+}
+
 /**
  * Headline numbers for the homepage impact strip.
- * PROPOSED: GET /api/m2m/v1/public/stats
- * Same data as the staff route GET /api/v1/dashboard/stats (permission reports:view).
+ * GET /api/m2m/v1/public/stats
  */
 export async function getDashboardStats(): Promise<DashboardStats> {
   "use cache";
@@ -94,8 +130,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
 
 /**
  * People reached and districts covered across all projects.
- * PROPOSED: GET /api/m2m/v1/public/reach
- * Same data as the staff route GET /api/v1/dashboard/reach (permission modules:totalreach).
+ * GET /api/m2m/v1/public/reach
  */
 export async function getTotalReach(): Promise<TotalReach> {
   "use cache";
@@ -105,8 +140,7 @@ export async function getTotalReach(): Promise<TotalReach> {
 
 /**
  * People reached per programme area, for the "What we do" cards.
- * PROPOSED: GET /api/m2m/v1/public/thematic-areas
- * Same data as the staff route GET /api/v1/dashboard/thematic-areas (permission reports:view).
+ * GET /api/m2m/v1/public/thematic-areas
  */
 export async function getThematicAreas(): Promise<ThematicAreaTotal[]> {
   "use cache";
@@ -117,23 +151,40 @@ export async function getThematicAreas(): Promise<ThematicAreaTotal[]> {
 /**
  * Current projects. The CRM has titles, dates, status and partners; the
  * summary and photo for the website come from the CMS (see cms.ts).
- * PROPOSED: GET /api/m2m/v1/public/projects?limit=&offset=&search=
- * Same data as the staff route GET /api/v1/projects (permission modules:projects).
+ * GET /api/m2m/v1/public/projects?limit=&offset=&search= (every page)
  */
 export async function getProjects(): Promise<Paginated<CrmProject>> {
   "use cache";
   cacheLife("hours");
-  return crmGet("/public/projects", projectsMock);
+  return crmGetAll("/public/projects", projectsMock as Paginated<CrmProject>);
 }
 
 /**
  * Partner organisations, including district unions, for the district finder.
- * PROPOSED: GET /api/m2m/v1/public/entities?search=<district>
- * Same data as the staff route GET /api/v1/entities (permission modules:entities),
- * which searches name and entity_type.
+ * GET /api/m2m/v1/public/entities?limit=&offset=&search= (every page)
  */
 export async function getEntities(): Promise<Paginated<CrmEntity>> {
   "use cache";
   cacheLife("hours");
-  return crmGet("/public/entities", entitiesMock);
+  return crmGetAll("/public/entities", entitiesMock as Paginated<CrmEntity>);
+}
+
+/**
+ * One project with its results framework, or null if it is not public.
+ * GET /api/m2m/v1/public/projects/:id
+ */
+export async function getProject(id: number): Promise<CrmProjectDetail | null> {
+  "use cache";
+  cacheLife("hours");
+  if (!Number.isInteger(id) || id < 1) return null;
+  if (!process.env.NUDIPU_API_URL || !process.env.NUDIPU_API_KEY) {
+    const p = (projectsMock as Paginated<CrmProject>).data.find((x) => x.ID === id);
+    return p ? { ...p, logframe: [] } : null;
+  }
+  try {
+    return await crmGet<CrmProjectDetail>(`/public/projects/${id}`, null);
+  } catch (err) {
+    if (err instanceof Error && err.message.endsWith("answered 404")) return null;
+    throw err;
+  }
 }

@@ -52,29 +52,30 @@ keep the export file out of git (`.gitignore` covers `*.WordPress.*.xml`). Photo
 from nudipu.org until the uploads folder is copied to `public/wp-uploads` and `WP_UPLOADS_BASE` is set;
 leave out `uploads/awsm-job-openings/`, which holds the CVs.
 
-## Needed from the backend team
+## CRM routes (nudipu-api)
 
-All CRM routes today are under `/api/v1` and need a logged-in staff user with permissions such as `reports:view`. The website cannot use those. The API already has a machine-to-machine group, `/api/m2m/v1`, protected by an `X-API-Key` header, but it has no routes yet.
+The website reads the CRM through a read-only public group in `nudipu-api`, `/api/m2m/v1/public` (code in `controllers/public` and `server/public.go` there). It is built so that a leaked website key exposes nothing private:
 
-The website needs these read-only routes in that group. Each should return **public fields only**: no budgets, project managers, beneficiary records or personal contact details.
+- **Its own key.** Only API keys with the `public:read` scope work here, and such a key is refused on every other route. It never acts as a staff user.
+- **Public fields only.** Each route returns a fixed list of fields: no budgets, project managers, beneficiary records, contact people, emails or phone numbers, and no money figures.
+- **One organisation.** Everything is limited to the organisation the key belongs to. Pending projects and pending or inactive partners are left out.
+- **Read only and rate limited.** GET only, 5 calls a second per address (bursts of 20), expired keys refused, answers cached for 5 minutes.
 
-| Route | Based on the staff route | Fields the website uses |
-| --- | --- | --- |
-| `GET /api/m2m/v1/public/stats` | `GET /api/v1/dashboard/stats` | `total_beneficiaries`, `total_pwd`, `total_isave_groups`, `total_activities`, `total_isave_members` |
-| `GET /api/m2m/v1/public/reach` | `GET /api/v1/dashboard/reach` | `total_reach`, `districts_covered`, `by_gender` |
-| `GET /api/m2m/v1/public/thematic-areas` | `GET /api/v1/dashboard/thematic-areas` | `thematic_area`, `total` |
-| `GET /api/m2m/v1/public/projects` | `GET /api/v1/projects` | `ID`, `title`, `donor`, `start_date`, `end_date`, `status`, `entities[].name`, `entities[].entity_type`, `entities[].location` (new: "District, Region"), `goals[].thematic_area` |
-| `GET /api/m2m/v1/public/entities?search=` | `GET /api/v1/entities` | `ID`, `name`, `entity_type`, `specialization`, `location`, `status` |
+| Route | Returns |
+| --- | --- |
+| `GET /public/stats` | `total_beneficiaries`, `total_pwd`, `total_isave_groups`, `total_activities`, `total_isave_members` |
+| `GET /public/reach` | `total_reach` (registered beneficiaries), `districts_covered` (districts with activities or partners), `by_gender` |
+| `GET /public/thematic-areas` | `thematic_area`, `total` (activity participants) |
+| `GET /public/projects?limit=&offset=&search=` | `ID`, `title`, `donor`, `start_date`, `end_date`, `status`, `entities[]` (`name`, `entity_type`, `location`), `goals[].thematic_area` |
+| `GET /public/projects/:id` | The same, plus `logframe`: goals, outcomes and outputs with their indicators (`name`, `baseline`, `target`, `actual`, `achievement`, `status`) |
+| `GET /public/entities?limit=&offset=&search=` | `ID`, `name`, `entity_type`, `specialization`, `location`, `status` |
 
-Two decisions for NUDIPU before these go live:
-
-- **Which organisation's data counts.** Staff routes scope everything to the logged-in user's organisation. The public routes need a fixed organisation ID, set in the API's config.
-- **Whether district union contact details are public.** Entities hold a contact person, email and phone. The finder would be more useful with them, but only if the unions agree.
+Lists return at most 100 rows a call; `crm.ts` pages through them.
 
 ## Connecting the CRM
 
-1. Add the routes above to `nudipu-api`.
-2. Create an API key for the website in the CRM.
+1. Deploy `nudipu-api` with the public routes.
+2. Create the website's key on the API server: `go run ./cmd/publickey -org <NUDIPU organisation id> -user <your user id>`. It prints the key once and expires after a year (`-days` to change).
 3. In `.env.local` (and the hosting provider's settings), set `NUDIPU_API_URL` and `NUDIPU_API_KEY`. They are server-only: never prefix them with `NEXT_PUBLIC_`.
 
 Nothing else changes. `crm.ts` calls the API when both are set and uses the mocks when they are not. Results are cached for an hour.

@@ -2,30 +2,8 @@
    Font: Atkinson Hyperlegible Next (loaded with next/font in the site layout).
    Contrast rule: cyan #1FB5EC only ever carries navy text; white text sits on var(--deep) or navy. */
 
-
-
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-/* Long-form text: news stories, opportunity adverts */
-.article { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12) var(--pad) var(--space-20); }
-.article__head { display: flex; flex-direction: column; gap: var(--space-4-5); max-width: 900px; margin: 0 auto; width: 100%; }
-.article__head h1 { font-size: var(--text-6xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
-.article__photo { margin: 0 auto; width: 100%; max-width: 1100px; }
-.article__photo img { width: 100%; height: auto; max-height: 640px; object-fit: cover; border-radius: var(--radius-3xl); }
-.article__body { max-width: 760px; margin: 0 auto; width: 100%; }
-.prose { display: flex; flex-direction: column; gap: var(--space-5); font-size: var(--text-lg); line-height: var(--leading-prose); color: var(--body); }
-.prose h2 { margin-top: var(--space-4); font-size: var(--text-3xl); line-height: var(--leading-heading); color: var(--navy); }
-.prose h3 { margin-top: var(--space-2); font-size: var(--text-xl); line-height: var(--leading-snug); color: var(--navy); }
-.prose strong { color: var(--navy); }
-.prose a { color: var(--deep); font-weight: var(--weight-bold); overflow-wrap: anywhere; }
-.prose ul, .prose ol { display: flex; flex-direction: column; gap: var(--space-2); padding-left: var(--space-6); }
-.prose ul { list-style: disc; }
-.prose ol { list-style: decimal; }
-.prose blockquote { margin: 0; padding-left: var(--space-5); border-left: 4px solid var(--sun); font-size: var(--text-xl); font-weight: var(--weight-bold); color: var(--navy); }
-.prose figure { margin: var(--space-3) 0; }
-.prose figure img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: var(--radius-xl); }
-.prose figcaption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
-
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
@@ -203,6 +181,11 @@ button.page-num { background: var(--white); font: inherit; font-weight: var(--we
 .bg-navy .breadcrumb { color: var(--on-navy-2); }
 .bg-navy .breadcrumb [aria-current] { color: var(--white); }
 
+/* Plain page header: breadcrumb, eyebrow, title and lead (Team, Donate, Contact) */
+.page-head { padding: var(--space-14) var(--pad) var(--space-14); }
+.page-head > div { display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; max-width: 900px; }
+.page-head .lead { max-width: 62ch; font-size: var(--text-xl); line-height: var(--leading-prose); color: var(--body); }
+
 /* Closing call-to-action */
 .cta-wrap { padding: var(--space-4); background: var(--white); }
 .cta {
@@ -213,6 +196,31 @@ button.page-num { background: var(--white); font: inherit; font-weight: var(--we
 .cta .eyebrow::after { content: ""; width: 32px; height: 3px; background: var(--cyan); }
 .cta h2 { font-size: var(--text-7xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); max-width: 1040px; }
 .cta p { font-size: var(--text-lg); line-height: var(--leading-prose); color: var(--body); max-width: 620px; }
+
+/* ---------- Long-form text ---------- */
+/* Topic and date line above story and advert titles */
+.meta { font-size: var(--text-sm); line-height: var(--leading-normal); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--deep); }
+.meta span { color: var(--muted); }
+
+/* Long-form text: news stories, opportunity adverts */
+.article { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12) var(--pad) var(--space-20); }
+.article__head { display: flex; flex-direction: column; gap: var(--space-4-5); max-width: 900px; margin: 0 auto; width: 100%; }
+.article__head h1 { font-size: var(--text-6xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
+.article__photo { margin: 0 auto; width: 100%; max-width: 1100px; }
+.article__photo img { width: 100%; height: auto; max-height: 640px; object-fit: cover; border-radius: var(--radius-3xl); }
+.article__body { max-width: 760px; margin: 0 auto; width: 100%; }
+.prose { display: flex; flex-direction: column; gap: var(--space-5); font-size: var(--text-lg); line-height: var(--leading-prose); color: var(--body); }
+.prose h2 { margin-top: var(--space-4); font-size: var(--text-3xl); line-height: var(--leading-heading); color: var(--navy); }
+.prose h3 { margin-top: var(--space-2); font-size: var(--text-xl); line-height: var(--leading-snug); color: var(--navy); }
+.prose strong { color: var(--navy); }
+.prose a { color: var(--deep); font-weight: var(--weight-bold); overflow-wrap: anywhere; }
+.prose ul, .prose ol { display: flex; flex-direction: column; gap: var(--space-2); padding-left: var(--space-6); }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose blockquote { margin: 0; padding-left: var(--space-5); border-left: 4px solid var(--sun); font-size: var(--text-xl); font-weight: var(--weight-bold); color: var(--navy); }
+.prose figure { margin: var(--space-3) 0; }
+.prose figure img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: var(--radius-xl); }
+.prose figcaption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
 
 /* ---------- Mobile (matches the 390px Paper artboard) ---------- */
 /* Laptop and tablet: the full desktop header needs about 1280px */
@@ -225,6 +233,10 @@ button.page-num { background: var(--white); font: inherit; font-weight: var(--we
 }
 
 @media (max-width: 900px) {
+  .page-head { padding: var(--space-8) var(--pad) var(--space-10); }
+  .page-head > div { gap: var(--space-4); }
+  .page-head .lead { font-size: var(--text-body); }
+  .meta { font-size: var(--text-2xs); }
   .article { gap: var(--space-6); padding: var(--space-7) var(--pad) var(--space-14); }
   .article__head h1 { font-size: var(--text-4xl); line-height: var(--leading-heading); }
   .article__photo img { max-height: 320px; border-radius: var(--radius-xl); }

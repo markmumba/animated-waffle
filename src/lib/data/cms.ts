@@ -44,8 +44,20 @@ export async function getYouthStories() {
 
 /** Payload global "about" plus collections "people" and "partners". */
 export async function getAboutContent() {
-  return about;
+  const people = about.people.map((person) => ({ ...person, photo: person.photo && mediaUrl(person.photo) }));
+  return {
+    ...about,
+    people,
+    /** The board and management, shown on the About page. */
+    leadership: people.filter((person) => LEADERSHIP_TEAMS.includes(person.team)),
+    /** Everyone else, by team, for the Team page. */
+    staffTeams: [...new Set(people.map((person) => person.team))]
+      .filter((team) => !LEADERSHIP_TEAMS.includes(team))
+      .map((team) => ({ team, people: people.filter((person) => person.team === team) })),
+  };
 }
+
+const LEADERSHIP_TEAMS = ["Board of directors", "Management"];
 
 /** Payload global "members-page" plus collection "member-organisations". */
 export async function getMembersContent() {
@@ -102,7 +114,7 @@ export async function getProjectList(): Promise<ProjectSummary[]> {
       theme: p.goals[0]?.thematic_area ?? "",
       status: STATUS_LABEL[p.status] ?? p.status,
       summary: page.summary,
-      image: page.image,
+      image: page.image && mediaUrl(page.image),
       imageAlt: page.imageAlt,
       featured: Boolean(page.featured),
       startYear: new Date(start).getUTCFullYear(),

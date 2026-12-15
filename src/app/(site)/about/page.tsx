@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const { vision, mission, values, timeline, governanceTiers, people, partners, accountability } =
+  const { vision, mission, values, intro, beliefs, priorities, timeline, governanceTiers, leadership, partners, accountability } =
     await getAboutContent();
 
   return (
@@ -68,6 +68,38 @@ export default async function AboutPage() {
               ))}
             </ul>
           </article>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="w-title">
+        <DataSource kind="cms" detail='global "about": intro, beliefs, priorities' />
+        <div className="who">
+          <div className="who__intro">
+            <span className="eyebrow">Who we are</span>
+            <h2 className="h2--sm" id="w-title">
+              One union for every disability.
+            </h2>
+            {intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <h3>What we believe</h3>
+            <ul className="beliefs">
+              {beliefs.map((belief) => (
+                <li key={belief}>{belief}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="who__plan">
+            <h3>Our priorities, 2025 to 2029</h3>
+            <ol className="priorities">
+              {priorities.map((item) => (
+                <li key={item.title}>
+                  <h4>{item.title}</h4>
+                  <p>{item.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -133,8 +165,11 @@ export default async function AboutPage() {
               The people leading the union.
             </h2>
           </div>
+          <Link className="text-link" href="/team">
+            Meet the whole team <span aria-hidden="true">→</span>
+          </Link>
         </div>
-        <Leadership people={people} />
+        <Leadership people={leadership} />
       </section>
 
       <section className="section" aria-labelledby="pt-title">

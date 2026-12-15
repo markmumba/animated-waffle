@@ -23,9 +23,13 @@ export const contact = {
 export const utilityLinks: NavLink[] = [
   { label: "Opportunities", href: "/youth#opportunities" },
   { label: "Whistle Blower", href: "/about#accountability" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const donateHref = "/donate";
+
+/** From nudipu.org/donate. */
+export const donation = { momoPayCode: "661816" };
 
 export const footerNav: { title: string; links: NavLink[] }[] = [
   {

@@ -52,12 +52,22 @@
   .umap__pin::before { transition: none; }
 }
 
+/* The navy frame. As the page's first section it also runs up behind the floating
+   header (site.css gives it a transparent top border the height of the header). */
 .hhero {
+  --frame: var(--space-3);
+  padding: 0 var(--frame) var(--frame);
+  background: var(--navy);
+}
+/* The card floats on the frame: its top edge sits halfway down the header. */
+.hhero__card {
   --display: clamp(3.25rem, 6.2vw, 7.5rem);
   --display-number: clamp(2.75rem, 4.6vw, 5rem);
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-14); align-items: stretch;
-  min-height: 100svh;
-  padding: calc(var(--nav-total) + var(--space-8)) var(--pad) var(--space-10);
+  min-height: calc(100svh - var(--nav-gap) - var(--nav-h) / 2 - var(--frame));
+  margin-top: calc(-1 * var(--nav-h) / 2);
+  padding: calc(var(--nav-h) / 2 + var(--space-8)) calc(var(--pad) - var(--frame)) var(--space-10);
+  border-radius: var(--radius-4xl);
   background: linear-gradient(180deg, var(--mist) 0%, var(--white) 55%);
   color: var(--navy);
 }
@@ -88,6 +98,23 @@
   position: relative; flex: 1; border-radius: var(--radius-4xl); overflow: hidden;
   background: var(--photo-placeholder); box-shadow: var(--shadow-float);
 }
+/* Parallax: the photo drifts down inside its frame as the page scrolls, so it seems to
+   sit behind the floating card. Scaled up so the drift never shows an edge. Off for
+   reduced motion, and a still photo in browsers without scroll-driven animation. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hhero__img img {
+      scale: 1.1;
+      animation: hhero-parallax linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+@keyframes hhero-parallax {
+  from { translate: 0 0; }
+  to { translate: 0 4.5%; }
+}
 .hhero__photo figcaption {
   position: absolute; left: var(--space-5); bottom: var(--space-5); max-width: calc(100% - var(--space-10));
   padding: var(--space-2) var(--space-3-5); border-radius: var(--radius-pill);
@@ -112,12 +139,13 @@
 
 
 @media (max-width: 1280px) {
-  .hhero { gap: var(--space-10); }
+  .hhero__card { gap: var(--space-10); }
   .mapsec { gap: var(--space-8) var(--space-10); }
   .mapsec__title { font-size: var(--text-6xl); }
 }
 @media (max-width: 900px) {
-  .hhero { grid-template-columns: 1fr; min-height: 0; padding-top: calc(var(--nav-total) + var(--space-6)); gap: var(--space-8); }
+  .hhero { --frame: var(--space-2); }
+  .hhero__card { grid-template-columns: 1fr; min-height: 0; padding: calc(var(--nav-h) / 2 + var(--space-6)) calc(var(--pad) - var(--frame)) var(--space-8); gap: var(--space-8); border-radius: var(--radius-2xl); }
   .hhero__lead { font-size: var(--text-lg); }
   .hhero__count { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
   .hhero__photo { min-height: 0; gap: var(--space-2-5); }
