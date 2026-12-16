@@ -1,0 +1,150 @@
+/* NUDIPU design tokens: the single source of every colour, size and timing on the site.
+   Use these variables instead of typing values into component CSS.
+   The /design-system page reads this file, so a token added here shows up there.
+
+   Format the page relies on:
+   - a group starts with a comment line:  @group <Name>
+   - each token is one line:  --name: value;  with an optional trailing comment as its description
+
+   Contrast rules (WCAG 2.2 AA):
+   - cyan (#1FB5EC) and sun (#FFC845) only ever carry navy text
+   - white text sits on deep blue (#00699A) or darker
+   Breakpoints can't be CSS variables inside media queries, so they are listed at the end for reference. */
+
+:root {
+  /* @group Brand colours */
+  --navy: #0A2433;        /* Main text, dark sections, footer */
+  --navy-2: #12354A;      /* Cards on navy, slideshow placeholder */
+  --deep: #00699A;        /* Links, primary buttons: the darkest blue white text may sit on */
+  --deep-hover: #005680;  /* Primary button hover */
+  --cyan: #1FB5EC;        /* Brand accent and cyan sections: navy text only */
+  --cyan-light: #8FD3F0;  /* Decorative accents on navy */
+  --sun: #FFC845;         /* Highlight buttons, focus ring, eyebrows on navy: navy text only */
+  --sun-light: #FFE08A;   /* Decorative accents on navy */
+  --sun-bg: #FFF6DB;      /* Pale yellow callout background: navy text only */
+  --mist: #E9F7FD;        /* Pale section background */
+  --mist-strong: #BFE9F9; /* Glow in the closing call-to-action */
+  --slate: #2C6E8A;       /* Placeholder card background */
+  --white: #FFFFFF;
+
+  /* @group Text and lines on light backgrounds */
+  --body: #2C4452;        /* Paragraph text */
+  --muted: #3D5563;       /* Secondary text: captions, dates, metadata */
+  --rule: #C9DDE6;        /* Decorative dividers only: too faint to outline a control */
+  --rule-light: #E3EEF3;  /* Header border, progress-bar track */
+  --border-control: #6E8C9C; /* Outline of inputs, chips and icon buttons: 3:1 or more on white and mist (WCAG 1.4.11) */
+
+  /* @group Text and lines on navy */
+  --on-navy-strong: #D6EEF8; /* Lead text and small labels on navy */
+  --on-navy: #C9E3EE;        /* Paragraph text on navy */
+  --on-navy-2: #B9D6E2;      /* Secondary text on navy: dates, details, legal */
+  --rule-dark: #2E5164;      /* Dividers on navy */
+  --rule-dark-strong: #5F8AA0; /* Outline of controls on navy: 3:1 or more on navy and navy-2 (WCAG 1.4.11) */
+
+  /* @group Status colours */
+  --green: #0A6B3D;       /* Positive status text */
+  --green-bg: #DDF3E6;    /* Positive status background */
+  --warn: #A3360B;        /* Warnings and errors */
+  --warn-bg: #FBE3D8;     /* Warning and error background */
+
+  /* @group Overlays */
+  --overlay-navy: rgba(10, 36, 51, 0.72);       /* Controls laid over photos */
+  --overlay-white: rgba(255, 255, 255, 0.92);   /* Caption chips over photos */
+  --overlay-light: rgba(255, 255, 255, 0.18);   /* Subtle discs on photos */
+  --photo-placeholder: linear-gradient(150deg, #CFE6EF 0%, #8FB9CB 100%);      /* Stands in for photos still to come */
+  --photo-placeholder-dark: linear-gradient(150deg, #B9D9E6 0%, #5F8FA5 100%); /* Larger photo placeholder */
+
+  /* @group Font sizes */
+  --text-2xs: 12px;   /* Status badges, tiny labels */
+  --text-xs: 13px;    /* Tags, metadata */
+  --text-sm: 14px;    /* Eyebrows, captions, utility bar */
+  --text-md: 15px;    /* Small body text, chips */
+  --text-base: 16px;  /* Buttons (small), nav links, inputs */
+  --text-body: 17px;  /* Default body text */
+  --text-lg: 18px;    /* Intro paragraphs */
+  --text-xl: 20px;    /* Small headings */
+  --text-2xl: 22px;   /* Card titles */
+  --text-3xl: 24px;   /* Large card titles, list links */
+  --text-4xl: 32px;   /* Section headings on phones */
+  --text-5xl: 40px;   /* Feature headings */
+  --text-6xl: 48px;   /* Section headings */
+  --text-7xl: 56px;   /* Hero and closing headings */
+  --text-8xl: 64px;   /* Statistics, page titles */
+
+  /* @group Line heights */
+  --leading-none: 1;       /* Big statistics */
+  --leading-tight: 1.12;   /* Headings 40px and up */
+  --leading-heading: 1.2;  /* Headings 24px to 32px */
+  --leading-snug: 1.3;     /* Card titles, short labels */
+  --leading-normal: 1.4;   /* Small text and metadata */
+  --leading-prose: 1.6;    /* Paragraphs */
+
+  /* @group Font weights */
+  --weight-regular: 400;
+  --weight-bold: 700;
+  --weight-heavy: 800;    /* Headings, buttons on colour */
+
+  /* @group Letter spacing */
+  --tracking-tight: -0.02em; /* Large headings */
+  --tracking-wide: 0.06em;   /* Uppercase metadata */
+  --tracking-wider: 0.1em;   /* Uppercase tags */
+  --tracking-widest: 0.12em; /* Eyebrows */
+
+  /* @group Spacing */
+  --space-1: 4px;
+  --space-1-5: 6px;    /* Half steps are for padding inside small controls */
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-4-5: 18px;
+  --space-5: 20px;
+  --space-5-5: 22px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-18: 72px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-26: 104px;
+  --space-28: 112px;
+
+  /* @group Corner radius */
+  --radius-xs: 4px;    /* Progress bars */
+  --radius-sm: 8px;    /* Small badges */
+  --radius-md: 12px;   /* Menu links, small photos */
+  --radius-lg: 16px;   /* Photos in cards */
+  --radius-xl: 20px;   /* Cards, floating bar */
+  --radius-2xl: 24px;  /* Large cards */
+  --radius-3xl: 28px;  /* Feature panels */
+  --radius-4xl: 32px;  /* Page sheets, closing call-to-action */
+  --radius-pill: 999px; /* Buttons, chips, pills */
+
+  /* @group Shadows */
+  --shadow-float: 0 10px 30px rgba(10, 36, 51, 0.18); /* Floating header bar */
+  --shadow-pop: 0 16px 40px rgba(10, 36, 51, 0.24);   /* Menus and pop-overs */
+  --focus-inner: 0 0 0 3px var(--navy);  /* Navy inner edge of the focus ring: shows on white (16:1); the sun outline shows on navy (10:1) */
+  --ring-focus: 0 0 0 3px var(--sun);     /* Sun ring around a focused search field, inside its deep-blue border */
+
+  /* @group Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); /* Cards opening */
+  --duration-fast: 0.25s;
+  --duration-base: 0.4s;
+  --duration-slow: 0.6s;
+
+  /* @group Layout */
+  --pad: 80px;          /* Page side padding: 40px at 1280px and below, 20px on phones */
+  --nav-h: 84px;        /* Floating header height: 64px on phones */
+  --nav-gap: 14px;      /* Space above the floating header: 8px on phones */
+  --nav-total: calc(var(--nav-gap) + var(--nav-h));
+  --content-max: 1392px; /* Widest the header bar grows */
+
+  /* @group Breakpoints (reference only) */
+  --bp-laptop: 1280px;  /* Nav collapses into the Menu button */
+  --bp-phone: 900px;    /* Single-column phone layout */
+}

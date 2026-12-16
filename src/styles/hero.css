@@ -1,0 +1,157 @@
+/* Homepage hero (statement, live count, member photo) and the union map section.
+   Display sizes are local for now; move them into tokens.css with the other type sizes. */
+
+/* ---------- Union map (also used by /lab/hero/abc) ---------- */
+.umap { display: flex; flex-direction: column; gap: var(--space-5); align-self: center; }
+.umap__map { position: relative; width: min(100%, 560px, calc((100svh - var(--nav-total) - 360px) * 0.967)); margin: 0 auto; }
+.umap__map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.umap__land { fill: rgba(255, 255, 255, 0.03); stroke: var(--rule-dark-strong); stroke-width: 1.5; }
+.umap__lake { fill: rgba(31, 181, 236, 0.1); }
+.umap__dot { fill: var(--rule-dark-strong); }
+.umap__lake-label { fill: var(--on-navy-2); font-size: 15px; font-weight: var(--weight-bold); text-anchor: middle; }
+
+.umap__pin {
+  position: absolute; width: 32px; height: 32px; padding: 0; transform: translate(-50%, -50%);
+  border: 0; border-radius: var(--radius-pill); background: transparent; cursor: pointer;
+}
+.umap__pin::before {
+  content: ""; position: absolute; inset: 9px; border-radius: inherit;
+  background: var(--cyan); box-shadow: 0 0 0 4px rgba(31, 181, 236, 0.25), 0 0 18px rgba(31, 181, 236, 0.7);
+  transition: transform var(--duration-fast) var(--ease-out), background var(--duration-fast);
+}
+.umap__pin:hover::before { transform: scale(1.35); }
+.umap__pin[aria-pressed="true"]::before { background: var(--sun); box-shadow: 0 0 0 6px rgba(255, 200, 69, 0.3), 0 0 24px rgba(255, 200, 69, 0.8); transform: scale(1.45); }
+.umap__label {
+  position: absolute; left: 50%; bottom: calc(100% + 2px); transform: translateX(-50%);
+  padding: 2px var(--space-2); border-radius: var(--radius-xs); background: var(--white); color: var(--navy);
+  font-size: var(--text-2xs); font-weight: var(--weight-bold); white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity var(--duration-fast);
+}
+.umap__pin:hover .umap__label, .umap__pin[aria-pressed="true"] .umap__label { opacity: 1; }
+
+.umap__panel {
+  display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: var(--space-5); align-items: start;
+  padding: var(--space-5); border-radius: var(--radius-xl); background: var(--navy-2); border: 1px solid var(--rule-dark);
+}
+.umap__field { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-bold); }
+.umap__field select {
+  min-height: 48px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-md);
+  font: inherit; font-size: var(--text-base); font-weight: var(--weight-regular); color: var(--navy); background: var(--white);
+}
+.umap__result { display: flex; flex-direction: column; gap: var(--space-1); min-height: 84px; font-size: var(--text-md); line-height: var(--leading-normal); color: var(--on-navy); }
+.umap__name { font-size: var(--text-xl); font-weight: var(--weight-heavy); color: var(--white); }
+.umap__result .text-link { color: var(--sun); }
+
+@media (max-width: 1280px) {
+  .umap__panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .umap__map { width: min(100%, 420px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .umap__pin::before { transition: none; }
+}
+
+/* The navy frame. As the page's first section it also runs up behind the floating
+   header (site.css gives it a transparent top border the height of the header). */
+.hhero {
+  --frame: var(--space-3);
+  padding: 0 var(--frame) var(--frame);
+  background: var(--navy);
+}
+/* The card floats on the frame: its top edge sits halfway down the header. */
+.hhero__card {
+  --display: clamp(3.25rem, 6.2vw, 7.5rem);
+  --display-number: clamp(2.75rem, 4.6vw, 5rem);
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-14); align-items: stretch;
+  min-height: calc(100svh - var(--nav-gap) - var(--nav-h) / 2 - var(--frame));
+  margin-top: calc(-1 * var(--nav-h) / 2);
+  padding: calc(var(--nav-h) / 2 + var(--space-8)) calc(var(--pad) - var(--frame)) var(--space-10);
+  border-radius: var(--radius-4xl);
+  background: linear-gradient(180deg, var(--mist) 0%, var(--white) 55%);
+  color: var(--navy);
+}
+.hhero__copy { display: flex; flex-direction: column; justify-content: center; gap: var(--space-6); }
+.hhero__statement {
+  font-size: var(--display); line-height: 0.96; letter-spacing: -0.035em; font-weight: var(--weight-heavy);
+  text-wrap: balance;
+}
+/* A sun highlighter stroke behind the words: navy on sun keeps full contrast. */
+.hhero__mark {
+  background: linear-gradient(transparent 58%, var(--sun) 58%, var(--sun) 90%, transparent 90%);
+  box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 0.06em;
+}
+.hhero__lead { max-width: 36ch; font-size: var(--text-xl); line-height: var(--leading-normal); color: var(--body); }
+.hhero__count { display: flex; align-items: flex-end; gap: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--rule); }
+.hhero__number {
+  font-size: var(--display-number); line-height: var(--leading-none); font-weight: var(--weight-heavy);
+  letter-spacing: var(--tracking-tight); color: var(--deep); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.hhero__count-label { max-width: 26ch; padding-bottom: var(--space-1); font-size: var(--text-lg); line-height: var(--leading-normal); color: var(--body); }
+.hhero__count-label strong { color: var(--navy); }
+.hhero__count-label small { display: block; margin-top: var(--space-1); font-size: var(--text-sm); color: var(--muted); }
+
+.hhero__photo {
+  position: relative; margin: 0; min-height: 520px; display: flex; flex-direction: column;
+}
+.hhero__img {
+  position: relative; flex: 1; border-radius: var(--radius-4xl); overflow: hidden;
+  background: var(--photo-placeholder); box-shadow: var(--shadow-float);
+}
+/* Parallax: the photo drifts down inside its frame as the page scrolls, so it seems to
+   sit behind the floating card. Scaled up so the drift never shows an edge. Off for
+   reduced motion, and a still photo in browsers without scroll-driven animation. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hhero__img img {
+      scale: 1.1;
+      animation: hhero-parallax linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+@keyframes hhero-parallax {
+  from { translate: 0 0; }
+  to { translate: 0 4.5%; }
+}
+.hhero__photo figcaption {
+  position: absolute; left: var(--space-5); bottom: var(--space-5); max-width: calc(100% - var(--space-10));
+  padding: var(--space-2) var(--space-3-5); border-radius: var(--radius-pill);
+  background: var(--overlay-white); color: var(--navy); font-size: var(--text-sm); font-weight: var(--weight-bold);
+}
+
+.mapsec {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "intro map" "panel map";
+  grid-template-rows: auto 1fr; gap: var(--space-8) var(--space-16); align-items: start;
+  padding: var(--space-24) var(--pad);
+  background: radial-gradient(55% 70% at 78% 50%, rgba(31, 181, 236, 0.14), transparent 70%), var(--navy);
+  color: var(--white);
+}
+.mapsec .umap { display: contents; }
+.mapsec .umap__map { grid-area: map; width: min(100%, 600px); align-self: center; }
+.mapsec .umap__panel { grid-area: panel; grid-template-columns: 1fr; }
+.mapsec__intro { grid-area: intro; display: flex; flex-direction: column; gap: var(--space-5); align-self: end; }
+.mapsec__title { font-size: var(--text-7xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); font-weight: var(--weight-heavy); }
+.mapsec__title span { color: var(--sun); }
+.mapsec__intro p { max-width: 40ch; font-size: var(--text-lg); line-height: var(--leading-prose); color: var(--on-navy); }
+
+
+@media (max-width: 1280px) {
+  .hhero__card { gap: var(--space-10); }
+  .mapsec { gap: var(--space-8) var(--space-10); }
+  .mapsec__title { font-size: var(--text-6xl); }
+}
+@media (max-width: 900px) {
+  .hhero { --frame: var(--space-2); }
+  .hhero__card { grid-template-columns: 1fr; min-height: 0; padding: calc(var(--nav-h) / 2 + var(--space-6)) calc(var(--pad) - var(--frame)) var(--space-8); gap: var(--space-8); border-radius: var(--radius-2xl); }
+  .hhero__lead { font-size: var(--text-lg); }
+  .hhero__count { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .hhero__photo { min-height: 0; gap: var(--space-2-5); }
+  .hhero__img { flex: none; aspect-ratio: 4 / 3; border-radius: var(--radius-2xl); }
+  .hhero__photo figcaption { position: static; max-width: none; padding: 0; background: none; font-size: var(--text-sm); color: var(--muted); font-weight: var(--weight-regular); }
+  .mapsec { grid-template-columns: 1fr; grid-template-areas: "intro" "map" "panel"; padding: var(--space-16) var(--pad); }
+  .mapsec .umap__map { width: min(100%, 420px); margin: 0 auto; }
+  .mapsec__title { font-size: var(--text-4xl); }
+}
