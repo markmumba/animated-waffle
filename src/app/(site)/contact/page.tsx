@@ -90,7 +90,7 @@ export default function ContactPage() {
             <span>Every open opportunity, with deadlines and how to apply.</span>
           </li>
           <li>
-            <Link href="/about#accountability">Report misconduct</Link>
+            <Link href="/whistleblower">Report misconduct</Link>
             <span>Tell us about fraud or abuse in confidence. You do not have to give your name.</span>
           </li>
           <li>

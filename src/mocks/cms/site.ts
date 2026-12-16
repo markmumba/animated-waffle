@@ -22,11 +22,19 @@ export const contact = {
 
 export const utilityLinks: NavLink[] = [
   { label: "Opportunities", href: "/youth#opportunities" },
-  { label: "Whistle Blower", href: "/about#accountability" },
+  { label: "Whistle Blower", href: "/whistleblower" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const donateHref = "/donate";
+
+/**
+ * The anonymous Microsoft Forms survey NUDIPU already uses for reports
+ * (embedded on nudipu.org/whistle-blower). Staff read responses there.
+ */
+export const whistleblowerForm = {
+  url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=60nfXF5L7kOawX3arN-y8UF4N30J4fVHl6j0mrHBQeJUNVZOS0tJREdNR0ZYRVBJSzkwUkw1UzZLNS4u",
+};
 
 /** From nudipu.org/donate. */
 export const donation = { momoPayCode: "661816" };
@@ -49,7 +57,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
       { label: "Policy briefs", href: "/resources" },
       { label: "Newsletters", href: "/resources#newsletter" },
       { label: "Careers and tenders", href: "/youth#opportunities" },
-      { label: "Whistle Blower", href: "/about#accountability" },
+      { label: "Whistle Blower", href: "/whistleblower" },
     ],
   },
 ];
