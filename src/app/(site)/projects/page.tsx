@@ -113,7 +113,7 @@ export default async function ProjectsPage() {
           </p>
           <div className="btn-row">
             <Link className="btn btn--primary" href="/partner">
-              Talk to our partnerships team
+              Partner with us
             </Link>
             <Link className="btn btn--navy" href="/resources">
               Download our project reports

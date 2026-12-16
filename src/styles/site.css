@@ -186,6 +186,13 @@ button.page-num { background: var(--white); font: inherit; font-weight: var(--we
 .page-head > div { display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; max-width: 900px; }
 .page-head .lead { max-width: 62ch; font-size: var(--text-xl); line-height: var(--leading-prose); color: var(--body); }
 
+/* Partner logos, with names underneath (About, Partner) */
+.partner-logos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-8) var(--space-5); }
+.partner-logos li { font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--body); text-align: center; }
+.partner-logos__logo { position: relative; display: block; height: 112px; margin-bottom: var(--space-3); border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--white); overflow: hidden; }
+.partner-logos__logo img { object-fit: contain; padding: var(--space-4); }
+.partner-logos__logo--dark { border-color: #000; background: #000; }
+
 /* Closing call-to-action */
 .cta-wrap { padding: var(--space-4); background: var(--white); }
 .cta {
@@ -225,6 +232,7 @@ button.page-num { background: var(--white); font: inherit; font-weight: var(--we
 /* ---------- Mobile (matches the 390px Paper artboard) ---------- */
 /* Laptop and tablet: the full desktop header needs about 1280px */
 @media (max-width: 1280px) {
+  .partner-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .float-nav { padding: var(--nav-gap) var(--space-4) 0; }
   :root { --pad: 40px; }
   .utility { display: none; }
@@ -233,6 +241,7 @@ button.page-num { background: var(--white); font: inherit; font-weight: var(--we
 }
 
 @media (max-width: 900px) {
+  .partner-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page-head { padding: var(--space-8) var(--pad) var(--space-10); }
   .page-head > div { gap: var(--space-4); }
   .page-head .lead { font-size: var(--text-body); }

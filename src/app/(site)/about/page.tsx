@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Leadership } from "@/components/about/Leadership";
 import { DataSource } from "@/components/DataSource";
+import { PartnerLogos } from "@/components/partner/PartnerLogos";
 import { getAboutContent } from "@/lib/data/cms";
 import "@/styles/about.css";
 
@@ -181,15 +182,11 @@ export default async function AboutPage() {
               Who we work with.
             </h2>
           </div>
-          <Link className="text-link" href="/partner">
-            Become a partner <span aria-hidden="true">→</span>
+          <Link className="text-link" href="/partner#partners">
+            See all our partners <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <ul className="partners">
-          {partners.map((partner, i) => (
-            <li key={`${partner.name}-${i}`}>{partner.name}</li>
-          ))}
-        </ul>
+        <PartnerLogos partners={partners} />
       </section>
 
       <section className="section bg-mist" id="accountability" aria-labelledby="ac-title">
