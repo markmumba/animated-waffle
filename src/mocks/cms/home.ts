@@ -81,46 +81,6 @@ export const programmeAreas: ProgrammeArea[] = [
   },
 ];
 
-
-export type YouthStory = {
-  name: string;
-  place: string;
-  quote: string;
-  person: string;
-  role: string;
-  photoCaption: string;
-};
-
-// Placeholder stories until real ones (with consent) come from the youth team.
-export const youthStories: YouthStory[] = [
-  {
-    name: "Grace",
-    place: "Lira",
-    quote: "The internship got me in the door. Now I run my own print shop and employ two other young people with disabilities.",
-    person: "Grace Akello, 24",
-    role: "We Can Work graduate, Lira district",
-    photoCaption: "Grace at her print shop",
-  },
-  {
-    name: "Joseph",
-    place: "Mbarara",
-    quote: "[Placeholder story] The ICT course gave me skills employers were looking for.",
-    person: "Joseph, [age]",
-    role: "We Can Work graduate, Mbarara district",
-    photoCaption: "Joseph at work",
-  },
-  {
-    name: "Aisha",
-    place: "Jinja",
-    quote: "[Placeholder story] Our savings group helped me start my tailoring business.",
-    person: "Aisha, [age]",
-    role: "We Can Work graduate, Jinja district",
-    photoCaption: "Aisha at her tailoring shop",
-  },
-];
-
-
-
 export const audiences = [
   { label: "Young people", href: "/youth" },
   { label: "District unions and NOPDs", href: "/members" },

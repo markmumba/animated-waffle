@@ -50,6 +50,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
       { label: "We Can Work", href: "/youth" },
       { label: "Social enterprise", href: "/social-enterprise" },
       { label: "News", href: "/news" },
+      { label: "Testimonies", href: "/testimonies" },
       { label: "Videos and media", href: "/media" },
     ],
   },

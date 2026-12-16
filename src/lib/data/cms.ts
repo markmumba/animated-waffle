@@ -14,6 +14,7 @@ import * as members from "@/mocks/cms/members";
 import * as projects from "@/mocks/cms/projects";
 import * as site from "@/mocks/cms/site";
 import type { VideoEntry } from "@/mocks/cms/media";
+import * as testimonies from "@/mocks/cms/testimonies";
 import { cacheLife } from "next/cache";
 import wpNews from "@/mocks/cms/wp/news.json";
 import wpOpportunities from "@/mocks/cms/wp/opportunities.json";
@@ -21,7 +22,7 @@ import wpResources from "@/mocks/cms/wp/resources.json";
 import wpNewsletters from "@/mocks/cms/wp/newsletters.json";
 import { getProjects } from "./crm";
 
-export type { HeroPhoto, ProgrammeArea, YouthStory } from "@/mocks/cms/home";
+export type { HeroPhoto, ProgrammeArea } from "@/mocks/cms/home";
 export type { NavLink } from "@/mocks/cms/site";
 export type { Person } from "@/mocks/cms/about";
 export type { MemberOrganisation } from "@/mocks/cms/members";
@@ -40,9 +41,35 @@ export async function getProgrammeAreas() {
   return home.programmeAreas;
 }
 
-/** Payload collection "youth-stories". */
-export async function getYouthStories() {
-  return home.youthStories;
+export type YouthStory = {
+  firstName: string;
+  place?: string;
+  quote: string;
+  name: string;
+  role: string;
+  photo: string;
+  photoAlt: string;
+  photoPosition?: string;
+  href: string;
+};
+
+/** The "testimonies" marked for the homepage. */
+export async function getYouthStories(): Promise<YouthStory[]> {
+  return [testimonies.featuredTestimony, ...testimonies.testimonies].flatMap((item) =>
+    item.home
+      ? {
+          firstName: item.home.firstName,
+          place: item.home.place,
+          quote: item.home.quote ?? item.quote,
+          name: item.name,
+          role: item.role,
+          photo: mediaUrl(item.photo),
+          photoAlt: item.photoAlt,
+          photoPosition: item.photoPosition,
+          href: item.storySlug ? `/news/${item.storySlug}` : "/testimonies",
+        }
+      : [],
+  );
 }
 
 /** Payload global "about" plus collections "people" and "partners". */
@@ -93,6 +120,20 @@ export async function getMediaContent() {
     featured: videos.find((video) => video.youtubeId === media.featuredVideo) ?? videos[0],
     printFeatures: media.printFeatures.map((item) => ({ ...item, href: mediaUrl(item.file) })),
     channelUrl: media.channelUrl,
+  };
+}
+
+/** Payload collection "testimonies": quotes, and stories told by NUDIPU. */
+export async function getTestimonies() {
+  const resolve = <T extends { photo?: string; storySlug?: string }>({ photo, storySlug, ...rest }: T) => ({
+    ...rest,
+    photo: photo && mediaUrl(photo),
+    storyHref: storySlug && `/news/${storySlug}`,
+  });
+  return {
+    featured: resolve(testimonies.featuredTestimony),
+    quotes: testimonies.testimonies.map(resolve),
+    stories: testimonies.impactStories.map(resolve),
   };
 }
 

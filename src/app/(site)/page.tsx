@@ -91,7 +91,7 @@ export default async function HomePage() {
       </section>
 
       <section className="section bg-navy" aria-labelledby="wcw-title">
-        <DataSource kind="cms" detail='"opportunities" (imported from nudipu.org) + "youth-stories"' />
+        <DataSource kind="cms" detail='"opportunities" (imported from nudipu.org) + "testimonies"' />
         <div className="wcw">
           <div className="wcw__intro">
             <span className="pill pill--sun">We Can Work · Youth</span>
@@ -104,8 +104,8 @@ export default async function HomePage() {
               <Link className="btn btn--cyan" href="/youth#opportunities">
                 See all opportunities
               </Link>
-              <Link className="btn btn--outline-light" href="/youth#stories">
-                Youth stories
+              <Link className="btn btn--outline-light" href="/testimonies">
+                Read testimonies
               </Link>
             </div>
           </div>
