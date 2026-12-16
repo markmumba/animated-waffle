@@ -26,7 +26,7 @@ export function VideoBrowser({ videos }: { videos: Video[] }) {
       noun="videos"
       render={(shown) =>
         shown.map((video) => (
-          <article className="mda-card" key={video.youtubeId}>
+          <article className="mda-card" id={`video-${video.youtubeId}`} key={video.youtubeId}>
             <VideoPlayer video={video} sizes="(max-width: 900px) 100vw, (max-width: 1280px) 50vw, 33vw" />
             <h3>{video.title}</h3>
             {video.summary && <p>{video.summary}</p>}
