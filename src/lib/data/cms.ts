@@ -7,6 +7,7 @@
  * connecting Payload means changing these function bodies and nothing else.
  */
 import * as about from "@/mocks/cms/about";
+import * as enterprise from "@/mocks/cms/enterprise";
 import * as home from "@/mocks/cms/home";
 import * as members from "@/mocks/cms/members";
 import * as projects from "@/mocks/cms/projects";
@@ -58,6 +59,11 @@ export async function getAboutContent() {
 }
 
 const LEADERSHIP_TEAMS = ["Board of directors", "Management"];
+
+/** Payload global "social-enterprise": NUDIPU Forever Limited's services and contacts. */
+export async function getEnterpriseContent() {
+  return { ...enterprise, logo: mediaUrl(enterprise.logo) };
+}
 
 /** Payload global "members-page" plus collection "member-organisations". */
 export async function getMembersContent() {

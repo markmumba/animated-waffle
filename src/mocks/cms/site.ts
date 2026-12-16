@@ -21,6 +21,7 @@ export const contact = {
 };
 
 export const utilityLinks: NavLink[] = [
+  { label: "Social Enterprise", href: "/social-enterprise" },
   { label: "Opportunities", href: "/youth#opportunities" },
   { label: "Whistle Blower", href: "/whistleblower" },
   { label: "Contact", href: "/contact" },
@@ -47,6 +48,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
       { label: "Projects", href: "/projects" },
       { label: "Members and structures", href: "/members" },
       { label: "We Can Work", href: "/youth" },
+      { label: "Social enterprise", href: "/social-enterprise" },
       { label: "News", href: "/news" },
     ],
   },
