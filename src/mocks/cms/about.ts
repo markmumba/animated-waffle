@@ -1,4 +1,4 @@
-// About page content (Payload global "about" and collections "people", "partners").
+// About page content (Payload global "about" and collection "people").
 // Leadership and staff come from nudipu.org/team.
 
 // Vision, mission, values, beliefs and priorities are NUDIPU's own wording,
@@ -121,16 +121,6 @@ export const people: Person[] = [
   { name: "Nannozi Florence", role: "Personal Assistant", team: "Reasonable accommodation support", photo: "elementor/thumbs/WhatsApp-Image-2023-10-16-at-07.39.39_4a832ab2-ql1lri8a4kciqox98c1s2n9a4w27adys5fitbqpu14.jpg" },
   { name: "Khadijjah Kebba", role: "Personal Assistant", team: "Reasonable accommodation support", photo: "2026/05/KEBBA-KHADIJJAH.jpeg" },
   { name: "Victoria Nakawojwa", role: "Personal Assistant", team: "Reasonable accommodation support", photo: "2026/08/VICTORIA-NAKAWOJWA.png" },
-];
-
-/** Partner logos to come; `name` is shown until a logo is uploaded. */
-export const partners: { name: string; logo?: string; href?: string }[] = [
-  { name: "Uganda Society for Disabled Children (USDC)" },
-  { name: "Humanity & Inclusion" },
-  { name: "CBM" },
-  { name: "Partner to confirm" },
-  { name: "Partner to confirm" },
-  { name: "Partner to confirm" },
 ];
 
 export const accountability = [

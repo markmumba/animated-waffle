@@ -11,6 +11,7 @@ import * as enterprise from "@/mocks/cms/enterprise";
 import * as home from "@/mocks/cms/home";
 import * as media from "@/mocks/cms/media";
 import * as members from "@/mocks/cms/members";
+import * as partner from "@/mocks/cms/partner";
 import * as projects from "@/mocks/cms/projects";
 import * as site from "@/mocks/cms/site";
 import type { VideoEntry } from "@/mocks/cms/media";
@@ -25,6 +26,7 @@ import { getProjects } from "./crm";
 export type { HeroPhoto, ProgrammeArea } from "@/mocks/cms/home";
 export type { NavLink } from "@/mocks/cms/site";
 export type { Person } from "@/mocks/cms/about";
+export type { Partner } from "@/mocks/cms/partner";
 export type { MemberOrganisation } from "@/mocks/cms/members";
 
 /** Payload global "home": hero photo, structure facts. */
@@ -78,12 +80,33 @@ export async function getAboutContent() {
   return {
     ...about,
     people,
+    partners: (await getPartners()).filter((item) => item.featured),
     /** The board and management, shown on the About page. */
     leadership: people.filter((person) => LEADERSHIP_TEAMS.includes(person.team)),
     /** Everyone else, by team, for the Team page. */
     staffTeams: [...new Set(people.map((person) => person.team))]
       .filter((team) => !LEADERSHIP_TEAMS.includes(team))
       .map((team) => ({ team, people: people.filter((person) => person.team === team) })),
+  };
+}
+
+/** Payload collection "partners". */
+export async function getPartners() {
+  return partner.partners.map((item) => ({ ...item, logo: mediaUrl(item.logo) }));
+}
+
+/** Payload global "partner" plus the collections it points to. */
+export async function getPartnerContent() {
+  const resources = await getResources();
+  return {
+    heroPhoto: { ...partner.heroPhoto, src: mediaUrl(partner.heroPhoto.src) },
+    partners: await getPartners(),
+    examples: partner.examples.map((item) => ({ ...item, photo: mediaUrl(item.photo), href: `/news/${item.slug}` })),
+    documents: partner.documentSlugs.flatMap((slug) => {
+      const doc = resources.find((item) => item.slug === slug);
+      const file = doc?.files[0];
+      return doc && file ? [{ title: doc.title, dateLabel: doc.dateLabel, ...file }] : [];
+    }),
   };
 }
 
