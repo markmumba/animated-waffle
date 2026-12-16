@@ -119,7 +119,8 @@ export default function DesignSystemPage() {
       <Section title="Typography">
         <p className="ds-note">
           Atkinson Hyperlegible Next, designed by the Braille Institute for low-vision readers, in weights 400, 700
-          and 800. Headings use weight 800.
+          and 800. Headings use weight 800. Sizes are in rem, so they grow with the visitor’s browser text size and the
+          site’s own accessibility settings.
         </p>
         <table className="ds-table">
           <thead>

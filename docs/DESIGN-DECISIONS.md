@@ -56,7 +56,7 @@ Bright colours are hard to read text on, so there are fixed rules. All of them m
 
 **A live number, not a marketing claim.** "48,200 persons with disabilities reached" is counted from NUDIPU's own field records in the CRM, and the page says so. If the records change, the number changes. Screen readers hear only the final number, not the count-up.
 
-**The union map straight after.** Many visitors come to find their district union, so "Find your union" is the second button in the hero and the map section follows it. The map is a helper: the dropdown list next to it works on its own, with a keyboard or a screen reader.
+**Finding a union.** Many visitors come to find their district union, so "Find your union" is the second button in the hero. It opens the union finder on the Members page. The homepage map section is off for now; its code is kept in `UnionMapSection`.
 
 ## Words
 
@@ -73,7 +73,6 @@ Bright colours are hard to read text on, so there are fixed rules. All of them m
 
 ## Still to do
 
-- **Accessibility options page.** The top bar links to `/accessibility`, which doesn't exist yet. It should explain the site's accessibility features and how to report a problem.
 - **Real portraits** for the About page, and higher-resolution photos.
 - **Alt text** for every imported photo.
 - **Testing with users.** Test with screen readers (NVDA and JAWS on Windows, VoiceOver on iPhone), and, most importantly, with NUDIPU members with different disabilities. In the spirit of the headline, they should judge whether the site works, not only us.

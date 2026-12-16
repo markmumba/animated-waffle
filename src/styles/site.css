@@ -25,11 +25,11 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* Two-tone focus ring: a navy inner edge for light backgrounds, a sun outline for dark ones */
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; box-shadow: var(--focus-inner); }
 .skip-link {
-  position: absolute; left: 16px; top: -60px; z-index: 50;
+  position: absolute; left: 16px; top: 0; transform: translateY(-110%); z-index: 50;
   padding: var(--space-3) var(--space-4-5); background: var(--sun); color: var(--navy);
   font-weight: var(--weight-heavy); border-radius: var(--radius-pill); text-decoration: none;
 }
-.skip-link:focus { top: 12px; }
+.skip-link:focus { top: 12px; transform: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- Layout helpers ---------- */

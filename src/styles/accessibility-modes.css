@@ -1,0 +1,76 @@
+/* Visitors' display settings, chosen on /accessibility and set as data attributes
+   on <html> by src/lib/accessibility.ts. Loaded on every page, after site.css. */
+
+/* ---------- Text size ---------- */
+/* Font sizes are in rem, so they all grow from here. Percentages keep the visitor's own browser size. */
+html[data-text="large"] { font-size: 120%; --text-5xl: 2.35rem; --text-6xl: 2.75rem; --text-7xl: 3.1rem; --text-8xl: 3.55rem; }
+html[data-text="larger"] { font-size: 140%; --text-4xl: 1.8rem; --text-5xl: 2rem; --text-6xl: 2.4rem; --text-7xl: 2.65rem; --text-8xl: 3rem; }
+html[data-text] :is(h1, h2, h3, strong, a) { overflow-wrap: break-word; }
+/* The links no longer fit in the bar, so use the Menu button at every width */
+html[data-text] .utility { flex-wrap: wrap; gap: var(--space-2) var(--space-7); }
+html[data-text] .utility .row { flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+html[data-text] :is(.nav, .header-actions .btn) { display: none; }
+html[data-text] .menu-btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-2xl); background: var(--navy); color: var(--white); font-weight: var(--weight-bold); font-size: var(--text-md); }
+html[data-text] .menu-panel:not([hidden]) { display: block; }
+
+/* ---------- High contrast: at least 7:1 for text ---------- */
+html[data-contrast="high"] {
+  --navy: #000000; --navy-2: #0F1A22; --deep: #00344D; --deep-hover: #000000; --slate: #0F1A22;
+  --body: #000000; --muted: #000000; --on-navy: #FFFFFF; --on-navy-2: #FFFFFF; --on-navy-strong: #FFFFFF;
+  --rule: #4A4A4A; --rule-light: #4A4A4A; --border-control: #000000; --rule-dark: #C9C9C9; --rule-dark-strong: #FFFFFF;
+  --green: #00381E; --warn: #5A1A00;
+  --overlay-navy: #000000; --overlay-white: #FFFFFF;
+}
+/* Links people can recognise without relying on colour or position */
+html[data-contrast="high"] :is(.nav, .utility, .site-footer, .breadcrumb, .menu-panel) a:not(.btn) { text-decoration: underline; text-underline-offset: 4px; }
+html[data-contrast="high"] .site-header { border: 2px solid var(--navy); }
+
+/* Text over photos gets a darker backing */
+html[data-contrast="high"] :is(.hproj, .pcard)::before { background: rgba(0, 0, 0, 0.8); opacity: 1; }
+html[data-contrast="high"] .area { --scrim: linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.82)); }
+
+/* ---------- Text spacing (at least the WCAG 1.4.12 amounts) ---------- */
+html[data-spacing="wide"] {
+  --leading-none: 1.2; --leading-tight: 1.35; --leading-heading: 1.45; --leading-snug: 1.55; --leading-normal: 1.7; --leading-prose: 1.95;
+  --tracking-tight: 0.04em;
+}
+html[data-spacing="wide"] body { letter-spacing: 0.12em; word-spacing: 0.16em; line-height: 1.9; }
+html[data-spacing="wide"] :is(button, input, select) { letter-spacing: inherit; word-spacing: inherit; }
+html[data-spacing="wide"] :is(.nav, .header-actions .btn) { display: none; }
+html[data-spacing="wide"] .menu-btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-2xl); background: var(--navy); color: var(--white); font-weight: var(--weight-bold); font-size: var(--text-md); }
+html[data-spacing="wide"] .menu-panel:not([hidden]) { display: block; }
+html[data-spacing="wide"] :is(.utility, .utility .row) { flex-wrap: wrap; row-gap: var(--space-2); }
+
+/* ---------- No movement ---------- */
+html[data-motion="reduced"] { scroll-behavior: auto; }
+html[data-motion="reduced"] :is(*, *::before, *::after) { animation: none !important; transition: none !important; }
+html[data-motion="reduced"] :is(.hproj, .pcard):is(:hover, :focus-visible) { transform: none; }
+
+/* ---------- Bigger or wider text: let fixed-height cards grow ---------- */
+html:is([data-text], [data-spacing="wide"]) .areas { height: auto; min-height: 560px; }
+html:is([data-text], [data-spacing="wide"]) .area { height: auto; min-height: 108px; padding-top: var(--space-12); }
+html:is([data-text], [data-spacing="wide"]) .area.is-open .area__more { max-height: none; }
+html:is([data-text], [data-spacing="wide"]) .site-footer .cols { flex-wrap: wrap; }
+
+/* On phones: one column, and a word too long for its line may break (no automatic hyphens: they make reading harder) */
+@media (max-width: 900px) {
+  html:is([data-text], [data-spacing="wide"]) .areas { min-height: 0; }
+  html:is([data-text], [data-spacing="wide"]) .area { padding-top: 0; }
+  html:is([data-text], [data-spacing="wide"]) .area.is-open { min-height: 420px; }
+  html:is([data-text], [data-spacing="wide"]) body { overflow-wrap: anywhere; }
+  html:is([data-text], [data-spacing="wide"]) :is(.menu-btn, .btn, .chip, .seg button) { overflow-wrap: normal; }
+  html:is([data-text], [data-spacing="wide"]) .logo__tag { display: none; }
+  html:is([data-text], [data-spacing="wide"]) :is(.types, .people, .mstats, .mapsec, .contact-cards, .selects) { grid-template-columns: minmax(0, 1fr); }
+  html:is([data-text], [data-spacing="wide"]) .mapsec { overflow-x: clip; }
+  html:is([data-text], [data-spacing="wide"]) :is(.post, .card) { flex-direction: column; }
+  html:is([data-text], [data-spacing="wide"]) :is(.post, .card) .photo { width: 100%; height: 160px; min-height: 0; }
+  html:is([data-text], [data-spacing="wide"]) :is(.seg, .select, .ptn-check li, .audience-panel .row, .sub-head) { flex-wrap: wrap; }
+  html:is([data-text], [data-spacing="wide"]) .seg { border-radius: var(--radius-xl); }
+  html:is([data-text], [data-spacing="wide"]) .seg button { flex: 1 0 auto; }
+  html:is([data-text], [data-spacing="wide"]) :is(.select, div:has(> .press)) { min-width: 0; }
+  html:is([data-text], [data-spacing="wide"]) .select select { width: 100%; min-width: 0; }
+}
+/* The logo mark alone on very narrow screens: screen readers still get the name */
+@media (max-width: 480px) {
+  html:is([data-text], [data-spacing="wide"]) .logo__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

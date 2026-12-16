@@ -13,7 +13,9 @@ export function LiveCount({ value }: { value: number }) {
   const [shown, setShown] = useState(value);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const stayStill =
+      document.documentElement.dataset.motion === "reduced" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (stayStill) return;
     const duration = 1600;
     let frame = 0;
     let start = 0;

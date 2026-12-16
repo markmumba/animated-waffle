@@ -91,7 +91,7 @@ export default async function ResourcesPage() {
         </div>
       </section>
 
-      <section className="formats-wrap" aria-labelledby="f-title">
+      <section className="formats-wrap" id="formats" aria-labelledby="f-title">
         <DataSource kind="static" detail="fixed text · contact details: CMS site settings" />
         <div className="format-req">
           <div>

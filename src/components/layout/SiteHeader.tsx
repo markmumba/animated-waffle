@@ -92,6 +92,15 @@ export function SiteHeader({ mainNav, donateHref }: { mainNav: NavLink[]; donate
               </Link>
             </li>
           ))}
+          <li>
+            <Link
+              href="/accessibility"
+              aria-current={pathname === "/accessibility" ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              Accessibility options
+            </Link>
+          </li>
         </ul>
         <Link className="btn btn--primary" href={donateHref} onClick={() => setOpen(false)}>
           Donate

@@ -120,4 +120,4 @@ main > section[id] { scroll-margin-top: calc(var(--nav-total) + var(--space-18))
 .oppfacts__open { color: var(--deep) !important; }
 .oppnote { padding: var(--space-3-5) var(--space-4-5); border-radius: var(--radius-lg); background: var(--sun-bg); font-size: var(--text-md); }
 .article .btn-row { flex-wrap: wrap; }
-.article .rhero__fmt { font-size: var(--text-sm); opacity: 0.75; }
+.article .rhero__fmt { font-size: var(--text-sm); font-weight: var(--weight-regular); }

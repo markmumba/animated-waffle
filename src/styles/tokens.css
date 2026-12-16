@@ -55,21 +55,21 @@
   --photo-placeholder-dark: linear-gradient(150deg, #B9D9E6 0%, #5F8FA5 100%); /* Larger photo placeholder */
 
   /* @group Font sizes */
-  --text-2xs: 12px;   /* Status badges, tiny labels */
-  --text-xs: 13px;    /* Tags, metadata */
-  --text-sm: 14px;    /* Eyebrows, captions, utility bar */
-  --text-md: 15px;    /* Small body text, chips */
-  --text-base: 16px;  /* Buttons (small), nav links, inputs */
-  --text-body: 17px;  /* Default body text */
-  --text-lg: 18px;    /* Intro paragraphs */
-  --text-xl: 20px;    /* Small headings */
-  --text-2xl: 22px;   /* Card titles */
-  --text-3xl: 24px;   /* Large card titles, list links */
-  --text-4xl: 32px;   /* Section headings on phones */
-  --text-5xl: 40px;   /* Feature headings */
-  --text-6xl: 48px;   /* Section headings */
-  --text-7xl: 56px;   /* Hero and closing headings */
-  --text-8xl: 64px;   /* Statistics, page titles */
+  --text-2xs: 0.75rem;   /* 12px. Status badges, tiny labels */
+  --text-xs: 0.8125rem;    /* 13px. Tags, metadata */
+  --text-sm: 0.875rem;    /* 14px. Eyebrows, captions, utility bar */
+  --text-md: 0.9375rem;    /* 15px. Small body text, chips */
+  --text-base: 1rem;  /* 16px. Buttons (small), nav links, inputs */
+  --text-body: 1.0625rem;  /* 17px. Default body text */
+  --text-lg: 1.125rem;    /* 18px. Intro paragraphs */
+  --text-xl: 1.25rem;    /* 20px. Small headings */
+  --text-2xl: 1.375rem;   /* 22px. Card titles */
+  --text-3xl: 1.5rem;   /* 24px. Large card titles, list links */
+  --text-4xl: 2rem;   /* 32px. Section headings on phones */
+  --text-5xl: 2.5rem;   /* 40px. Feature headings */
+  --text-6xl: 3rem;   /* 48px. Section headings */
+  --text-7xl: 3.5rem;   /* 56px. Hero and closing headings */
+  --text-8xl: 4rem;   /* 64px. Statistics, page titles */
 
   /* @group Line heights */
   --leading-none: 1;       /* Big statistics */
