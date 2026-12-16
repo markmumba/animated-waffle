@@ -51,9 +51,9 @@ export function HybridHero({
             <Link className="btn btn--navy" href="/projects">
               See the work <span aria-hidden="true">→</span>
             </Link>
-            <a className="btn btn--outline" href="#find-union">
+            <Link className="btn btn--outline" href="/members#find">
               Find your union
-            </a>
+            </Link>
           </div>
         </div>
 

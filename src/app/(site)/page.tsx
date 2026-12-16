@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { HybridHero } from "@/components/hero/HybridHero";
-import { UnionMapSection } from "@/components/hero/UnionMapSection";
 import { NewsletterForm } from "@/components/home/NewsletterForm";
 import { ProgrammeAreas } from "@/components/home/ProgrammeAreas";
 import { YouthStories } from "@/components/home/YouthStories";
@@ -15,7 +14,6 @@ import {
   getYouthStories,
 } from "@/lib/data/cms";
 import { getDashboardStats, getThematicAreas, getTotalReach } from "@/lib/data/crm";
-import { getMapUnions } from "@/lib/data/map";
 import "@/styles/hero.css";
 import "@/styles/home.css";
 
@@ -24,7 +22,7 @@ const count = (n: number) => n.toLocaleString("en-GB");
 // Each section's source is marked with <DataSource>: "crm" reads nudipu-api,
 // "cms" reads Payload, "static" is fixed here. See src/lib/data/.
 export default async function HomePage() {
-  const [home, crmStats, reach, thematicTotals, areas, opportunities, youthStories, news, projects, resources, unions] =
+  const [home, crmStats, reach, thematicTotals, areas, opportunities, youthStories, news, projects, resources] =
     await Promise.all([
       getHomeContent(),
       getDashboardStats(),
@@ -36,7 +34,6 @@ export default async function HomePage() {
       getLatestNews(),
       getProjectCards(3),
       getLatestResources(),
-      getMapUnions(),
     ]);
 
   const stats = [
@@ -51,7 +48,6 @@ export default async function HomePage() {
   return (
     <>
       <HybridHero reach={reach.total_reach} districtsCovered={reach.districts_covered} photo={home.heroPhoto} />
-      <UnionMapSection unions={unions} unionTotal={home.structureStats[0]?.value ?? "112"} />
 
       <section className="impact bg-cyan" aria-labelledby="impact-title">
         <DataSource kind="crm" detail="/public/reach + /public/stats · first two numbers: CMS" />
