@@ -103,8 +103,8 @@ export default async function YouthPage() {
               Skills that change lives.
             </h2>
           </div>
-          <Link className="text-link" href="/news">
-            All news <span aria-hidden="true">→</span>
+          <Link className="text-link" href="/testimonies">
+            Read their testimonies <span aria-hidden="true">→</span>
           </Link>
         </div>
         <ul className="posts">

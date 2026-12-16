@@ -19,7 +19,7 @@ To see the sources on the page, set `NEXT_PUBLIC_SHOW_DATA_SOURCES=1` in `.env.l
 | Impact numbers | CRM + CMS | `GET /public/reach` (total reach), `GET /public/stats` (iSAVE members) | global `home` (district unions, national organisations) |
 | What we do cards | CMS + CRM | `GET /public/thematic-areas` (people reached per area) | `programme-areas` |
 | Opportunities | CMS (imported from nudipu.org) | | `opportunities` |
-| Youth stories | CMS | | `youth-stories` |
+| Youth stories | CMS | | `testimonies` marked for the homepage |
 | Latest stories | CMS (imported from nudipu.org) | | `news` |
 | Who we work with | CMS | | global `home` |
 | Projects | CRM + CMS | `GET /public/projects` (title, dates, status, area) | `project-pages` (summary, districts, photo), matched on CRM project ID |
@@ -75,7 +75,7 @@ Lists return at most 100 rows a call; `crm.ts` pages through them.
 ## Connecting the CRM
 
 1. Deploy `nudipu-api` with the public routes.
-2. Create the website's key on the API server: `go run ./cmd/publickey -org <NUDIPU organisation id> -user <your user id>`. It prints the key once and expires after a year (`-days` to change).
+2. On the API server, create the website's key: `docker exec <api container> /app/publickey -org NUDIPU`. It prints the key once, and the key expires after a year (`-days` to change). The key belongs to NUDIPU, not to a staff member. From a source checkout, use `go run ./cmd/publickey -org NUDIPU`.
 3. In `.env.local` (and the hosting provider's settings), set `NUDIPU_API_URL` and `NUDIPU_API_KEY`. They are server-only: never prefix them with `NEXT_PUBLIC_`.
 
 Nothing else changes. `crm.ts` calls the API when both are set and uses the mocks when they are not. Results are cached for an hour.

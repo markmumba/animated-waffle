@@ -57,10 +57,12 @@
 .tab { min-height: 44px; padding: var(--space-2-5) var(--space-4-5); border-radius: var(--radius-pill); border: 1.5px solid var(--rule-dark-strong); background: transparent; color: var(--on-navy-strong); font-weight: var(--weight-bold); font-size: var(--text-md); cursor: pointer; }
 .tab[aria-selected="true"] { background: var(--sun); border-color: var(--sun); color: var(--navy); font-weight: var(--weight-heavy); }
 .story { display: flex; gap: var(--space-10); padding: var(--space-6); background: var(--white); border-radius: var(--radius-xl); color: var(--navy); }
-.story .photo { width: 300px; height: 300px; flex-shrink: 0; border-radius: var(--radius-lg); }
+.story .photo { width: 300px; height: 300px; flex-shrink: 0; border-radius: var(--radius-lg); overflow: hidden; }
+.story .photo img { object-fit: cover; }
+.story .text-link { display: inline-block; margin-top: var(--space-3); color: var(--deep); }
 .story__text { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-6); padding: var(--space-4) 0; }
 .story blockquote { margin: 0; font-weight: var(--weight-bold); font-size: var(--text-4xl); line-height: var(--leading-snug); }
-.story cite { font-style: normal; font-size: var(--text-md); color: var(--muted); }
+.story cite { display: block; font-style: normal; font-size: var(--text-md); color: var(--muted); }
 .story cite strong { display: block; font-size: var(--text-body); color: var(--navy); }
 
 /* Latest stories */

@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
 import type { YouthStory } from "@/lib/data/cms";
 
@@ -36,7 +38,7 @@ export function YouthStories({ stories }: { stories: YouthStory[] }) {
       <div className="tabs" role="tablist" aria-label="Youth stories">
         {stories.map((s, i) => (
           <button
-            key={s.name}
+            key={s.firstName}
             ref={(el) => {
               tabs.current[i] = el;
             }}
@@ -50,23 +52,34 @@ export function YouthStories({ stories }: { stories: YouthStory[] }) {
             onClick={() => setSelected(i)}
             onKeyDown={onKeyDown}
           >
-            {s.name}
-            <span className="place">, {s.place}</span>
+            {s.firstName}
+            {s.place && <span className="place">, {s.place}</span>}
           </button>
         ))}
       </div>
       <div id="story-panel" role="tabpanel" aria-labelledby={`story-tab-${selected}`}>
         <figure className="story" style={{ margin: 0 }}>
-          <div className="photo" role="img" aria-label={`Placeholder: ${story.photoCaption}`}>
-            <span className="photo__caption">Photo: {story.photoCaption}</span>
+          <div className="photo">
+            <Image
+              key={story.photo}
+              src={story.photo}
+              alt={story.photoAlt}
+              fill
+              sizes="(max-width: 900px) 100vw, 400px"
+              style={{ objectPosition: story.photoPosition }}
+            />
           </div>
           <div className="story__text">
             <blockquote>“{story.quote}”</blockquote>
             <figcaption>
               <cite>
-                <strong>{story.person}</strong>
+                <strong>{story.name}</strong>
                 {story.role}
               </cite>
+              <Link className="text-link" href={story.href}>
+                {story.href === "/testimonies" ? "Read more testimonies" : `Read ${story.firstName}’s story`}{" "}
+                <span aria-hidden="true">→</span>
+              </Link>
             </figcaption>
           </div>
         </figure>
