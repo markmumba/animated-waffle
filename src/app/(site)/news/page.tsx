@@ -67,6 +67,9 @@ export default async function NewsPage() {
               Latest from across Uganda.
             </h2>
           </div>
+          <Link className="text-link" href="/media">
+            Watch our videos <span aria-hidden="true">→</span>
+          </Link>
         </div>
         <NewsBrowser stories={stories} />
       </section>

@@ -9,9 +9,11 @@
 import * as about from "@/mocks/cms/about";
 import * as enterprise from "@/mocks/cms/enterprise";
 import * as home from "@/mocks/cms/home";
+import * as media from "@/mocks/cms/media";
 import * as members from "@/mocks/cms/members";
 import * as projects from "@/mocks/cms/projects";
 import * as site from "@/mocks/cms/site";
+import type { VideoEntry } from "@/mocks/cms/media";
 import { cacheLife } from "next/cache";
 import wpNews from "@/mocks/cms/wp/news.json";
 import wpOpportunities from "@/mocks/cms/wp/opportunities.json";
@@ -63,6 +65,35 @@ const LEADERSHIP_TEAMS = ["Board of directors", "Management"];
 /** Payload global "social-enterprise": NUDIPU Forever Limited's services and contacts. */
 export async function getEnterpriseContent() {
   return { ...enterprise, logo: mediaUrl(enterprise.logo) };
+}
+
+export type Video = VideoEntry & {
+  poster: string;
+  dateLabel: string;
+  /** "17:27", shown on the poster. */
+  length: string;
+  /** "17 minutes", read out by screen readers. */
+  lengthLabel: string;
+};
+
+/** Payload collection "videos" (newest first) and global "media". */
+export async function getMediaContent() {
+  const videos: Video[] = media.videos.map((video) => {
+    const minutes = Math.round(video.seconds / 60);
+    return {
+      ...video,
+      poster: `/images/videos/${video.youtubeId}.jpg`,
+      dateLabel: formatDate(video.date),
+      length: `${Math.floor(video.seconds / 60)}:${String(video.seconds % 60).padStart(2, "0")}`,
+      lengthLabel: minutes === 1 ? "1 minute" : `${minutes} minutes`,
+    };
+  });
+  return {
+    videos,
+    featured: videos.find((video) => video.youtubeId === media.featuredVideo) ?? videos[0],
+    printFeatures: media.printFeatures.map((item) => ({ ...item, href: mediaUrl(item.file) })),
+    channelUrl: media.channelUrl,
+  };
 }
 
 /** Payload global "members-page" plus collection "member-organisations". */

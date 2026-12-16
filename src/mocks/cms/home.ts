@@ -126,6 +126,6 @@ export const audiences = [
   { label: "District unions and NOPDs", href: "/members" },
   { label: "Donors and partners", href: "/partner" },
   { label: "Government and policymakers", href: "/about" },
-  { label: "Media and researchers", href: "/news#media" },
+  { label: "Media and researchers", href: "/media" },
 ];
 

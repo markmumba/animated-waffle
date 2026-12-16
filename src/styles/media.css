@@ -1,0 +1,53 @@
+/* Videos and media page */
+.mda-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: var(--space-16); align-items: center; padding: var(--space-14) var(--pad) var(--space-16); }
+.mda-head__copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+.mda-head .breadcrumb, .mda-head .breadcrumb a { color: var(--on-navy-2); }
+.mda-head .breadcrumb [aria-current], .mda-head h1, .mda-head h2 { color: var(--white); }
+.mda-head .lead { max-width: 44ch; font-size: var(--text-xl); color: var(--on-navy-strong); }
+.mda-head h2 { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-2xl); line-height: var(--leading-snug); }
+
+/* Poster button, then the YouTube frame in the same place */
+.mda-player { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--navy); color: var(--white); cursor: pointer; }
+.mda-player img { object-fit: cover; }
+.mda-player iframe { display: block; width: 100%; height: 100%; border: 0; }
+.mda-player__play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--navy); color: var(--white); }
+.mda-player:hover .mda-player__play { background: var(--deep); }
+.mda-player__time { position: absolute; right: var(--space-3); bottom: var(--space-3); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--navy); font-size: var(--text-sm); line-height: var(--leading-snug); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
+.mda-head .mda-player { border-radius: var(--radius-2xl); }
+
+.mda-section-head { align-items: baseline; margin-bottom: var(--space-6); }
+.mda-section-head p { font-size: var(--text-md); line-height: var(--leading-normal); color: var(--body); }
+.mda-chips { margin-bottom: var(--space-10); }
+.mda-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-12) var(--space-6); }
+.mda-card h3 { margin-top: var(--space-4); font-size: var(--text-xl); line-height: var(--leading-snug); }
+.mda-card p { margin-top: var(--space-1-5); font-size: var(--text-md); line-height: var(--leading-normal); color: var(--body); }
+.mda-facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-2-5); font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--muted); }
+.mda-facts__access { padding: var(--space-1) var(--space-2-5); border-radius: var(--radius-sm); background: var(--mist-strong); color: var(--navy); font-weight: var(--weight-bold); }
+.mda-head .mda-facts { color: var(--on-navy-2); }
+
+.mda-reading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
+.mda-reading h2 { margin-bottom: var(--space-4); font-size: var(--text-4xl); line-height: var(--leading-heading); }
+.mda-reading li { display: flex; flex-direction: column; gap: var(--space-1-5); padding: var(--space-5) 0; border-top: 1px solid var(--rule); }
+.mda-reading a { font-size: var(--text-lg); line-height: var(--leading-snug); font-weight: var(--weight-bold); }
+.mda-reading span { font-size: var(--text-md); line-height: var(--leading-normal); color: var(--body); }
+
+.mda-press { display: flex; align-items: center; justify-content: space-between; gap: var(--space-10); }
+.mda-press p { margin-top: var(--space-3); font-size: var(--text-lg); line-height: var(--leading-prose); color: var(--body); }
+
+@media (max-width: 1280px) {
+  .mda-head, .mda-reading { gap: var(--space-10); }
+  .mda-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mda-press { flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+}
+@media (max-width: 900px) {
+  .mda-head { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); padding: var(--space-8) var(--pad) var(--space-10); }
+  .mda-head__copy { gap: var(--space-4); }
+  .mda-head .lead { font-size: var(--text-body); }
+  .mda-head .mda-player { border-radius: var(--radius-lg); }
+  .mda-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--pad)) var(--space-6); padding: 0 var(--pad); scrollbar-width: none; }
+  .mda-chips .chip { flex-shrink: 0; white-space: nowrap; }
+  .mda-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  .mda-reading { grid-template-columns: minmax(0, 1fr); }
+  .mda-reading h2 { font-size: var(--text-3xl); }
+  .mda-press { align-items: stretch; }
+}
