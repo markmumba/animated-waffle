@@ -300,3 +300,6 @@ button.page-num { background: var(--white); font: inherit; font-weight: var(--we
 .data-source--crm { background: var(--green); }
 .data-source--cms { background: var(--deep); }
 .data-source--form { background: var(--warn); }
+
+/* ---------- Targets of links from search: keep them clear of the floating header ---------- */
+[id^="project-"], [id^="video-"] { scroll-margin-top: calc(var(--nav-total) + var(--space-4)); }

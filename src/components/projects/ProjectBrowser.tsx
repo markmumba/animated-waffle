@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ProjectSummary } from "@/lib/data/cms";
 
 const PAGE_SIZE = 6;
@@ -17,6 +17,23 @@ export function ProjectBrowser({ projects }: { projects: ProjectSummary[] }) {
   const [region, setRegion] = useState("");
   const [district, setDistrict] = useState("");
   const [page, setPage] = useState(0);
+
+  // A link to /projects#project-12 opens the tab and page that project is on.
+  useEffect(() => {
+    const id = Number(/^#project-(\d+)$/.exec(window.location.hash)?.[1]);
+    const target = projects.find((p) => p.id === id);
+    if (!target) return;
+    const tab = target.status === "Ongoing" || target.status === "Completed" ? target.status : "All";
+    const inTab = projects.filter((p) => tab === "All" || p.status === tab).sort((a, b) => b.startYear - a.startYear);
+    const big = tab !== "Completed" ? inTab.find((p) => p.featured) : undefined;
+    const index = inTab.filter((p) => p !== big).indexOf(target);
+    let frame = requestAnimationFrame(() => {
+      setStatus(tab);
+      setPage(Math.max(0, Math.floor(index / PAGE_SIZE)));
+      frame = requestAnimationFrame(() => document.getElementById(`project-${id}`)?.scrollIntoView());
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [projects]);
 
   const themes = unique(projects.map((p) => p.theme));
   const regions = unique(projects.flatMap((p) => p.regions));
@@ -118,7 +135,7 @@ export function ProjectBrowser({ projects }: { projects: ProjectSummary[] }) {
       </form>
 
       {featured && (
-        <article className="featured">
+        <article className="featured" id={`project-${featured.id}`}>
           <div
             className="photo"
             role={featured.image ? "img" : undefined}

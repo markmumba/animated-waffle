@@ -34,6 +34,7 @@ To see the sources on the page, set `NEXT_PUBLIC_SHOW_DATA_SOURCES=1` in `.env.l
 | News | Stories, article pages (`/news/[slug]`) | CMS (imported from nudipu.org) | `news` |
 | News | Press statements, newsletters | CMS (imported from nudipu.org) | `resources`, `newsletters` |
 | Resource Centre | Documents, newsletters | CMS (imported from nudipu.org) | `resources`, `newsletters` |
+| Search | Results | CMS + CRM: everything the pages show (`src/lib/data/search.ts`) | `pages` (title, summary, keywords) |
 | Partner with us, About | Partner logos | CMS (from nudipu.org) | `partners` |
 | Partner with us | Photo, examples, documents | CMS (from nudipu.org) | global `partner`, `news`, `resources` |
 | We Can Work | Opportunities, detail pages (`/opportunities/[slug]`) | CMS (imported from nudipu.org) | `opportunities` |
