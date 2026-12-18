@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import type { NewsStory } from "@/lib/data/cms";
+import { NewsTile } from "@/components/news/NewsTile";
 
 const PAGE_SIZE = 9;
 
@@ -66,25 +66,9 @@ export function NewsBrowser({ stories }: { stories: NewsStory[] }) {
       </p>
 
       {shown.length ? (
-        <ul className="grid">
+        <ul className="tiles tiles--3">
           {shown.map((s) => (
-            <li key={s.slug}>
-              <Link className="card" href={s.href}>
-                <div
-                  className="photo"
-                  aria-hidden="true"
-                  style={s.image ? { backgroundImage: `url(${s.image.src})` } : undefined}
-                />
-                <div>
-                  <span className="meta">
-                    {s.topic} <span>· {s.dateLabel}</span>
-                  </span>
-                  <h3>{s.title}</h3>
-                  <p>{s.summary}</p>
-                  <span className="read">{s.readMinutes} min read</span>
-                </div>
-              </Link>
-            </li>
+            <NewsTile story={s} key={s.slug} />
           ))}
         </ul>
       ) : (

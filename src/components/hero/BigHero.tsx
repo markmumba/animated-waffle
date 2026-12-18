@@ -32,7 +32,7 @@ export function BigHero({
     <section className="bighero" aria-labelledby="bighero-title">
       <DataSource kind="crm" detail="number: /public/reach · map: /public/entities · statement: CMS" />
       <div className="bighero__copy">
-        <span className="eyebrow eyebrow--sun">National Union of Disabled Persons of Uganda</span>
+        <span className="eyebrow eyebrow--cyan">National Union of Disabled Persons of Uganda</span>
         <h1 className="bighero__statement" id="bighero-title">
           Nothing about us <span>without us.</span>
         </h1>
@@ -52,7 +52,7 @@ export function BigHero({
 
         <div className="bighero__foot">
           <div className="btn-row">
-            <Link className="btn btn--sun" href="/projects">
+            <Link className="btn btn--cyan" href="/projects">
               See the work <span aria-hidden="true">→</span>
             </Link>
             <Link className="btn btn--outline-light" href="/members#join">

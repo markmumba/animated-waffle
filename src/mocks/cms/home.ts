@@ -11,7 +11,7 @@ export type HeroPhoto = {
   position: string;
 };
 
-/** The one member photo beside the hero statement. */
+/** The one member photo beside the hero statement (hero prototypes at /lab/hero). */
 export const heroPhoto: HeroPhoto = {
   src: "/images/nudipu-group.jpg",
   alt: "NUDIPU and NUWODU members and partners, including a woman using a wheelchair, at a forum in Kampala",
@@ -31,9 +31,7 @@ export type ProgrammeArea = {
   sub: string;
   body: string;
   cta: { label: string; href: string };
-  /** Dot colour on the card. */
-  accent: string;
-  /** Card background: a photo URL, or null to use the gradient set in home.css. */
+  /** Tile photo: a photo URL, or null for the placeholder. */
   image: string | null;
   imagePosition?: string;
 };
@@ -45,7 +43,6 @@ export const programmeAreas: ProgrammeArea[] = [
     sub: "Persons with Disabilities Act · UN Convention",
     body: "We hold government to the Persons with Disabilities Act 2020 and the UN Convention, from district budgets to new national laws.",
     cta: { label: "Learn about our advocacy", href: "/projects" },
-    accent: "var(--cyan)",
     image: "/images/gds-commitments-signing.jpg",
     imagePosition: "70% 30%",
   },
@@ -55,7 +52,6 @@ export const programmeAreas: ProgrammeArea[] = [
     sub: "Braille · sign language · accessible schools",
     body: "Every child learning, in the format that works for them: Braille materials, sign language teachers and classrooms everyone can reach.",
     cta: { label: "See education projects", href: "/projects" },
-    accent: "var(--sun)",
     image: "/images/visual-impairment-education-group.jpg",
     imagePosition: "50% 40%",
   },
@@ -65,7 +61,6 @@ export const programmeAreas: ProgrammeArea[] = [
     sub: "Savings groups · skills · fair employers",
     body: "Skills, savings and fair access to decent work, through village savings groups, vocational training and the We Can Work programme.",
     cta: { label: "Explore We Can Work", href: "/youth" },
-    accent: "var(--cyan-light)",
     image: "/images/community-meeting-group.jpg",
     imagePosition: "45% 60%",
   },
@@ -75,17 +70,68 @@ export const programmeAreas: ProgrammeArea[] = [
     sub: "Rehabilitation · wheelchairs · hearing aids",
     body: "Rehabilitation and the devices people need to live independently, with repairs brought to rural district health centres.",
     cta: { label: "See health projects", href: "/projects" },
-    accent: "var(--sun-light)",
     image: "/images/world-health-summit-at-roundtable.jpg",
     imagePosition: "60% 50%",
   },
 ];
 
-export const audiences = [
-  { label: "Young people", href: "/youth" },
-  { label: "District unions and NOPDs", href: "/members" },
-  { label: "Donors and partners", href: "/partner" },
-  { label: "Government and policymakers", href: "/about" },
-  { label: "Media and researchers", href: "/media" },
-];
 
+
+export type HeroSlide = {
+  id: string;
+  src: string;
+  alt: string;
+  /** CSS object-position, so the people stay in frame when the photo is cropped. */
+  position: string;
+  kicker: string;
+  title: string;
+  body: string;
+  primary: { label: string; href: string };
+  secondary?: { label: string; href: string };
+};
+
+/** Slides for the homepage slideshow. Payload global "home": "heroSlides". */
+export const heroSlides: HeroSlide[] = [
+  {
+    id: "union",
+    src: "/images/visual-impairment-education-group.jpg",
+    alt: "Women and girls with visual impairment and NUDIPU staff at the launch of an inclusive education project",
+    position: "50% 45%",
+    kicker: "National Union of Disabled Persons of Uganda",
+    title: "Nothing about us without us.",
+    body: "Since 1987, persons with disabilities have led this union themselves, from the village to Parliament.",
+    primary: { label: "About NUDIPU", href: "/about" },
+    secondary: { label: "Find your union", href: "/members#find" },
+  },
+  {
+    id: "education",
+    src: "/images/inclusive-education-symposium-tororo.jpg",
+    alt: "Delegates, some using crutches, on stage at the 4th National Special Needs and Inclusive Education Symposium in Tororo",
+    position: "50% 55%",
+    kicker: "Inclusive education",
+    title: "Every child learning, in the format that works for them.",
+    body: "Braille, sign language teachers and classrooms everyone can reach, from district schools to national policy.",
+    primary: { label: "See education projects", href: "/projects" },
+  },
+  {
+    id: "livelihoods",
+    src: "/images/community-meeting-group.jpg",
+    alt: "District union members, including a young woman using a wheelchair, after a community meeting",
+    position: "50% 50%",
+    kicker: "Livelihoods",
+    title: "Skills, savings and fair work.",
+    body: "Village savings groups, vocational training and the We Can Work programme for young people with disabilities.",
+    primary: { label: "Explore We Can Work", href: "/youth" },
+    secondary: { label: "Opportunities", href: "/youth#opportunities" },
+  },
+  {
+    id: "health",
+    src: "/images/world-health-summit-at-roundtable.jpg",
+    alt: "A NUDIPU representative speaking at a roundtable on assistive technology at the World Health Summit in Berlin",
+    position: "55% 40%",
+    kicker: "Health and assistive technology",
+    title: "The devices people need to live independently.",
+    body: "Rehabilitation, wheelchairs and hearing aids, with Uganda's voice heard at the World Health Summit.",
+    primary: { label: "See health projects", href: "/projects" },
+  },
+];

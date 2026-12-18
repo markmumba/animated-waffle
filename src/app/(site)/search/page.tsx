@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { DataSource } from "@/components/DataSource";
+import { PageTitle } from "@/components/PageTitle";
 import { SearchForm } from "@/components/search/SearchForm";
 import { getSiteSettings } from "@/lib/data/cms";
 import { getSearchEntries, SEARCH_TYPES } from "@/lib/data/search";
@@ -38,19 +39,13 @@ export async function generateMetadata({ searchParams }: PageProps<"/search">): 
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
     <div className="srch">
-      <section className="srch-head bg-mist" aria-labelledby="s-title">
+      <PageTitle title="Search">
         <DataSource kind="static" detail="fixed text" />
-        <nav className="breadcrumb" aria-label="Breadcrumb">
-          <Link href="/">Home</Link> / <span aria-current="page">Search</span>
-        </nav>
-        <h1 className="h1" id="s-title">
-          Search
-        </h1>
         <Suspense fallback={<SearchForm />}>
           <CurrentForm searchParams={searchParams} />
         </Suspense>
-      </section>
-      <section className="section srch-body" aria-label="Search results">
+      </PageTitle>
+      <section className="sec srch-body" aria-label="Search results">
         <DataSource kind="cms" detail="every collection, plus CRM projects and unions" />
         <Suspense fallback={<p className="srch-note">Searching…</p>}>
           <Results searchParams={searchParams} />

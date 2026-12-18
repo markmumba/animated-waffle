@@ -12,7 +12,7 @@ function isCurrent(pathname: string, href: string) {
 }
 
 /**
- * Floating header. On wide screens the links sit in the bar; at 1280px and
+ * Solid header across the page. On wide screens the links sit in the bar; at 1280px and
  * below a Menu button opens a panel underneath it. Escape closes the panel
  * and puts focus back on the button.
  */
@@ -31,7 +31,7 @@ export function SiteHeader({ mainNav, donateHref }: { mainNav: NavLink[]; donate
   return (
     // The keydown listener only catches Escape bubbling up from the links and buttons inside.
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
-    <div className="float-nav" onKeyDown={closeOnEscape}>
+    <div className="header-bar" onKeyDown={closeOnEscape}>
       <header className="site-header">
         <Logo />
         <nav className="nav" aria-label="Main">
@@ -48,8 +48,8 @@ export function SiteHeader({ mainNav, donateHref }: { mainNav: NavLink[]; donate
         <div className="header-actions">
           <Link className="icon-btn" href="/search" aria-label="Search">
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-              <circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="#0A2433" strokeWidth="2" />
-              <path d="M12 12 L16 16" stroke="#0A2433" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="#111111" strokeWidth="2" />
+              <path d="M12 12 L16 16" stroke="#111111" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </Link>
           <Link className="btn btn--primary btn--sm" href={donateHref}>

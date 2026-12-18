@@ -8,7 +8,7 @@
 .umap__land { fill: rgba(255, 255, 255, 0.03); stroke: var(--rule-dark-strong); stroke-width: 1.5; }
 .umap__lake { fill: rgba(31, 181, 236, 0.1); }
 .umap__dot { fill: var(--rule-dark-strong); }
-.umap__lake-label { fill: var(--on-navy-2); font-size: 15px; font-weight: var(--weight-bold); text-anchor: middle; }
+.umap__lake-label { fill: var(--on-dark-2); font-size: 15px; font-weight: var(--weight-bold); text-anchor: middle; }
 
 .umap__pin {
   position: absolute; width: 32px; height: 32px; padding: 0; transform: translate(-50%, -50%);
@@ -20,10 +20,10 @@
   transition: transform var(--duration-fast) var(--ease-out), background var(--duration-fast);
 }
 .umap__pin:hover::before { transform: scale(1.35); }
-.umap__pin[aria-pressed="true"]::before { background: var(--sun); box-shadow: 0 0 0 6px rgba(255, 200, 69, 0.3), 0 0 24px rgba(255, 200, 69, 0.8); transform: scale(1.45); }
+.umap__pin[aria-pressed="true"]::before { background: var(--cyan); box-shadow: 0 0 0 6px rgba(31, 181, 236, 0.3), 0 0 24px rgba(31, 181, 236, 0.8); transform: scale(1.45); }
 .umap__label {
   position: absolute; left: 50%; bottom: calc(100% + 2px); transform: translateX(-50%);
-  padding: 2px var(--space-2); border-radius: var(--radius-xs); background: var(--white); color: var(--navy);
+  padding: 2px var(--space-2); border-radius: var(--radius-xs); background: var(--white); color: var(--black);
   font-size: var(--text-2xs); font-weight: var(--weight-bold); white-space: nowrap;
   opacity: 0; pointer-events: none; transition: opacity var(--duration-fast);
 }
@@ -31,16 +31,16 @@
 
 .umap__panel {
   display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: var(--space-5); align-items: start;
-  padding: var(--space-5); border-radius: var(--radius-xl); background: var(--navy-2); border: 1px solid var(--rule-dark);
+  padding: var(--space-5); border-radius: var(--radius-xl); background: var(--black-2); border: 1px solid var(--rule-dark);
 }
 .umap__field { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-bold); }
 .umap__field select {
   min-height: 48px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-md);
-  font: inherit; font-size: var(--text-base); font-weight: var(--weight-regular); color: var(--navy); background: var(--white);
+  font: inherit; font-size: var(--text-base); font-weight: var(--weight-regular); color: var(--black); background: var(--white);
 }
-.umap__result { display: flex; flex-direction: column; gap: var(--space-1); min-height: 84px; font-size: var(--text-md); line-height: var(--leading-normal); color: var(--on-navy); }
+.umap__result { display: flex; flex-direction: column; gap: var(--space-1); min-height: 84px; font-size: var(--text-md); line-height: var(--leading-normal); color: var(--on-dark); }
 .umap__name { font-size: var(--text-xl); font-weight: var(--weight-heavy); color: var(--white); }
-.umap__result .text-link { color: var(--sun); }
+.umap__result .text-link { color: var(--cyan); }
 
 @media (max-width: 1280px) {
   .umap__panel { grid-template-columns: 1fr; }
@@ -52,12 +52,12 @@
   .umap__pin::before { transition: none; }
 }
 
-/* The navy frame. As the page's first section it also runs up behind the floating
+/* The black frame. As the page's first section it also runs up behind the floating
    header (site.css gives it a transparent top border the height of the header). */
 .hhero {
   --frame: var(--space-3);
   padding: 0 var(--frame) var(--frame);
-  background: var(--navy);
+  background: var(--black);
 }
 /* The card floats on the frame: its top edge sits halfway down the header. */
 .hhero__card {
@@ -69,16 +69,16 @@
   padding: calc(var(--nav-h) / 2 + var(--space-8)) calc(var(--pad) - var(--frame)) var(--space-10);
   border-radius: var(--radius-4xl);
   background: linear-gradient(180deg, var(--mist) 0%, var(--white) 55%);
-  color: var(--navy);
+  color: var(--black);
 }
 .hhero__copy { display: flex; flex-direction: column; justify-content: center; gap: var(--space-6); }
 .hhero__statement {
   font-size: var(--display); line-height: 0.96; letter-spacing: -0.035em; font-weight: var(--weight-heavy);
   text-wrap: balance;
 }
-/* A sun highlighter stroke behind the words: navy on sun keeps full contrast. */
+/* A cyan highlighter stroke behind the words: black on cyan keeps full contrast. */
 .hhero__mark {
-  background: linear-gradient(transparent 58%, var(--sun) 58%, var(--sun) 90%, transparent 90%);
+  background: linear-gradient(transparent 58%, var(--cyan) 58%, var(--cyan) 90%, transparent 90%);
   box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 0.06em;
 }
 .hhero__lead { max-width: 36ch; font-size: var(--text-xl); line-height: var(--leading-normal); color: var(--body); }
@@ -88,7 +88,7 @@
   letter-spacing: var(--tracking-tight); color: var(--deep); font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .hhero__count-label { max-width: 26ch; padding-bottom: var(--space-1); font-size: var(--text-lg); line-height: var(--leading-normal); color: var(--body); }
-.hhero__count-label strong { color: var(--navy); }
+.hhero__count-label strong { color: var(--black); }
 .hhero__count-label small { display: block; margin-top: var(--space-1); font-size: var(--text-sm); color: var(--muted); }
 
 .hhero__photo {
@@ -118,7 +118,7 @@
 .hhero__photo figcaption {
   position: absolute; left: var(--space-5); bottom: var(--space-5); max-width: calc(100% - var(--space-10));
   padding: var(--space-2) var(--space-3-5); border-radius: var(--radius-pill);
-  background: var(--overlay-white); color: var(--navy); font-size: var(--text-sm); font-weight: var(--weight-bold);
+  background: var(--overlay-white); color: var(--black); font-size: var(--text-sm); font-weight: var(--weight-bold);
 }
 
 .mapsec {
@@ -126,7 +126,7 @@
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "intro map" "panel map";
   grid-template-rows: auto 1fr; gap: var(--space-8) var(--space-16); align-items: start;
   padding: var(--space-24) var(--pad);
-  background: radial-gradient(55% 70% at 78% 50%, rgba(31, 181, 236, 0.14), transparent 70%), var(--navy);
+  background: radial-gradient(55% 70% at 78% 50%, rgba(31, 181, 236, 0.14), transparent 70%), var(--black);
   color: var(--white);
 }
 .mapsec .umap { display: contents; }
@@ -134,8 +134,8 @@
 .mapsec .umap__panel { grid-area: panel; grid-template-columns: 1fr; }
 .mapsec__intro { grid-area: intro; display: flex; flex-direction: column; gap: var(--space-5); align-self: end; }
 .mapsec__title { font-size: var(--text-7xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); font-weight: var(--weight-heavy); }
-.mapsec__title span { color: var(--sun); }
-.mapsec__intro p { max-width: 40ch; font-size: var(--text-lg); line-height: var(--leading-prose); color: var(--on-navy); }
+.mapsec__title span { color: var(--cyan); }
+.mapsec__intro p { max-width: 40ch; font-size: var(--text-lg); line-height: var(--leading-prose); color: var(--on-dark); }
 
 
 @media (max-width: 1280px) {

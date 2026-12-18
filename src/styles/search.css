@@ -1,6 +1,5 @@
 /* Search page */
-.srch-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); padding: var(--space-14) var(--pad); }
-.srch-form { width: 100%; max-width: 760px; }
+.page-top .srch-form { width: 100%; max-width: 760px; }
 .srch-form input { font-size: var(--text-lg); }
 .srch-form svg { flex-shrink: 0; }
 
@@ -14,7 +13,7 @@
 .srch-types { margin-top: var(--space-6); }
 .srch-types .chip__count { font-weight: var(--weight-regular); }
 .srch-types .chip { gap: var(--space-2); text-decoration: none; }
-.srch-types .chip[aria-current] { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.srch-types .chip[aria-current] { background: var(--deep); color: var(--white); border-color: var(--deep); }
 
 .srch-list { margin-top: var(--space-6); padding: 0; list-style: none; }
 .srch-list li { padding: var(--space-6) 0; border-top: 1px solid var(--rule); }
@@ -22,9 +21,8 @@
 .srch-list h2 a { color: var(--deep); text-underline-offset: 4px; }
 .srch-list p { margin-top: var(--space-2); font-size: var(--text-body); line-height: var(--leading-normal); color: var(--body); }
 .srch-list p.srch-meta { margin-top: var(--space-1-5); font-size: var(--text-md); font-weight: var(--weight-bold); color: var(--muted); }
-.srch-list mark { background: none; color: inherit; font-weight: var(--weight-heavy); box-shadow: inset 0 -0.4em 0 color-mix(in srgb, var(--sun) 45%, transparent); }
+.srch-list mark { background: none; color: inherit; font-weight: var(--weight-heavy); box-shadow: inset 0 -0.4em 0 color-mix(in srgb, var(--cyan) 45%, transparent); }
 .srch-pages { padding-top: var(--space-6); border-top: 1px solid var(--rule); }
-.srch-pages .page-num { border-radius: var(--radius-pill); }
 
 .srch-shortcuts h2 { font-size: var(--text-3xl); line-height: var(--leading-snug); }
 .srch-note + .srch-shortcuts { margin-top: var(--space-10); }
@@ -33,7 +31,6 @@
 .srch-shortcuts a { display: block; padding: var(--space-4) 0; font-size: var(--text-lg); font-weight: var(--weight-bold); }
 
 @media (max-width: 900px) {
-  .srch-head { align-items: stretch; gap: var(--space-4); padding: var(--space-8) var(--pad) var(--space-8); }
   .srch-form { padding-left: var(--space-4); }
   .srch-body { padding-top: var(--space-8); }
   .srch-count { font-size: var(--text-2xl); }

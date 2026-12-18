@@ -6,40 +6,38 @@
    - a group starts with a comment line:  @group <Name>
    - each token is one line:  --name: value;  with an optional trailing comment as its description
 
+   NUDIPU's colours are cyan blue, white and black.
    Contrast rules (WCAG 2.2 AA):
-   - cyan (#1FB5EC) and sun (#FFC845) only ever carry navy text
-   - white text sits on deep blue (#00699A) or darker
+   - cyan (#1FB5EC) only ever carries black text
+   - white text sits on deep blue (#00699A) or black
    Breakpoints can't be CSS variables inside media queries, so they are listed at the end for reference. */
 
 :root {
   /* @group Brand colours */
-  --navy: #0A2433;        /* Main text, dark sections, footer */
-  --navy-2: #12354A;      /* Cards on navy, slideshow placeholder */
-  --deep: #00699A;        /* Links, primary buttons: the darkest blue white text may sit on */
+  --black: #111111;       /* Main text, dark sections, footer */
+  --black-2: #1F1F1F;     /* Cards on black, slideshow placeholder */
+  --deep: #00699A;        /* Deep cyan blue for links and primary buttons: the lightest blue white text may sit on */
   --deep-hover: #005680;  /* Primary button hover */
-  --cyan: #1FB5EC;        /* Brand accent and cyan sections: navy text only */
-  --cyan-light: #8FD3F0;  /* Decorative accents on navy */
-  --sun: #FFC845;         /* Highlight buttons, focus ring, eyebrows on navy: navy text only */
-  --sun-light: #FFE08A;   /* Decorative accents on navy */
-  --sun-bg: #FFF6DB;      /* Pale yellow callout background: navy text only */
-  --mist: #E9F7FD;        /* Pale section background */
+  --cyan: #1FB5EC;        /* Brand cyan: accents, highlight buttons, focus ring, labels on black. Black text only */
+  --cyan-light: #8FD3F0;  /* Decorative accents on black */
+  --mist: #E9F7FD;        /* Pale cyan section and callout background */
   --mist-strong: #BFE9F9; /* Glow in the closing call-to-action */
   --slate: #2C6E8A;       /* Placeholder card background */
   --white: #FFFFFF;
 
   /* @group Text and lines on light backgrounds */
-  --body: #2C4452;        /* Paragraph text */
-  --muted: #3D5563;       /* Secondary text: captions, dates, metadata */
-  --rule: #C9DDE6;        /* Decorative dividers only: too faint to outline a control */
-  --rule-light: #E3EEF3;  /* Header border, progress-bar track */
-  --border-control: #6E8C9C; /* Outline of inputs, chips and icon buttons: 3:1 or more on white and mist (WCAG 1.4.11) */
+  --body: #333333;        /* Paragraph text */
+  --muted: #4D4D4D;       /* Secondary text: captions, dates, metadata */
+  --rule: #D9D9D9;        /* Decorative dividers only: too faint to outline a control */
+  --rule-light: #EDEDED;  /* Header border, progress-bar track */
+  --border-control: #767676; /* Outline of inputs, chips and icon buttons: 3:1 or more on white and mist (WCAG 1.4.11) */
 
-  /* @group Text and lines on navy */
-  --on-navy-strong: #D6EEF8; /* Lead text and small labels on navy */
-  --on-navy: #C9E3EE;        /* Paragraph text on navy */
-  --on-navy-2: #B9D6E2;      /* Secondary text on navy: dates, details, legal */
-  --rule-dark: #2E5164;      /* Dividers on navy */
-  --rule-dark-strong: #5F8AA0; /* Outline of controls on navy: 3:1 or more on navy and navy-2 (WCAG 1.4.11) */
+  /* @group Text and lines on black */
+  --on-dark-strong: #F2F2F2; /* Lead text and small labels on black */
+  --on-dark: #E0E0E0;        /* Paragraph text on black */
+  --on-dark-2: #C2C2C2;      /* Secondary text on black: dates, details, legal */
+  --rule-dark: #333333;      /* Dividers on black */
+  --rule-dark-strong: #7A7A7A; /* Outline of controls on black: 3:1 or more on black and black-2 (WCAG 1.4.11) */
 
   /* @group Status colours */
   --green: #0A6B3D;       /* Positive status text */
@@ -48,7 +46,7 @@
   --warn-bg: #FBE3D8;     /* Warning and error background */
 
   /* @group Overlays */
-  --overlay-navy: rgba(10, 36, 51, 0.72);       /* Controls laid over photos */
+  --overlay-dark: rgba(17, 17, 17, 0.72);       /* Controls laid over photos */
   --overlay-white: rgba(255, 255, 255, 0.92);   /* Caption chips over photos */
   --overlay-light: rgba(255, 255, 255, 0.18);   /* Subtle discs on photos */
   --photo-placeholder: linear-gradient(150deg, #CFE6EF 0%, #8FB9CB 100%);      /* Stands in for photos still to come */
@@ -126,10 +124,10 @@
   --radius-pill: 999px; /* Buttons, chips, pills */
 
   /* @group Shadows */
-  --shadow-float: 0 10px 30px rgba(10, 36, 51, 0.18); /* Floating header bar */
-  --shadow-pop: 0 16px 40px rgba(10, 36, 51, 0.24);   /* Menus and pop-overs */
-  --focus-inner: 0 0 0 3px var(--navy);  /* Navy inner edge of the focus ring: shows on white (16:1); the sun outline shows on navy (10:1) */
-  --ring-focus: 0 0 0 3px var(--sun);     /* Sun ring around a focused search field, inside its deep-blue border */
+  --shadow-float: 0 10px 30px rgba(17, 17, 17, 0.18); /* Floating header bar */
+  --shadow-pop: 0 16px 40px rgba(17, 17, 17, 0.24);   /* Menus and pop-overs */
+  --focus-inner: 0 0 0 3px var(--black);  /* Black inner edge of the focus ring: shows on white and cyan; the cyan outline shows on black */
+  --ring-focus: 0 0 0 3px var(--cyan);    /* Cyan ring around a focused search field, inside its deep-blue border */
 
   /* @group Motion */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); /* Cards opening */
@@ -139,10 +137,10 @@
 
   /* @group Layout */
   --pad: 80px;          /* Page side padding: 40px at 1280px and below, 20px on phones */
-  --nav-h: 84px;        /* Floating header height: 64px on phones */
-  --nav-gap: 14px;      /* Space above the floating header: 8px on phones */
+  --nav-h: 96px;        /* Header height: 80px at 1280px and below, 72px on phones */
+  --nav-gap: 0px;       /* Space above the header: none now the header is solid (kept for the hero prototypes) */
   --nav-total: calc(var(--nav-gap) + var(--nav-h));
-  --content-max: 1392px; /* Widest the header bar grows */
+  --content-max: 1392px; /* Widest content grows (prototype pages) */
 
   /* @group Breakpoints (reference only) */
   --bp-laptop: 1280px;  /* Nav collapses into the Menu button */

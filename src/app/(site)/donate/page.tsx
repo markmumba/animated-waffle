@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
 import { DataSource } from "@/components/DataSource";
+import { PageTitle } from "@/components/PageTitle";
 import { getSiteSettings } from "@/lib/data/cms";
 import "@/styles/support.css";
 
@@ -16,27 +17,17 @@ export default function DonatePage() {
 
   return (
     <>
-      <section className="page-head bg-mist" aria-labelledby="d-title">
+      <PageTitle
+        title="Donate"
+        intro="Support persons with disabilities in Uganda. Your gift helps NUDIPU and its district unions stand up for their rights, train young people for work, and keep children with disabilities in school."
+      >
         <DataSource kind="cms" detail='global "site": donation' />
-        <div>
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link> / <span aria-current="page">Donate</span>
-          </nav>
-          <span className="eyebrow">Donate</span>
-          <h1 className="h1" id="d-title">
-            Support persons with disabilities in Uganda.
-          </h1>
-          <p className="lead">
-            Your gift helps NUDIPU and its district unions stand up for the rights of persons with disabilities, train
-            young people for work, and keep children with disabilities in school.
-          </p>
-        </div>
-      </section>
+      </PageTitle>
 
-      <section className="section" aria-label="Ways to give">
+      <section className="sec" aria-label="Ways to give">
         <div className="give">
           <article className="give__momo" aria-labelledby="momo-title">
-            <span className="eyebrow eyebrow--sun">Mobile money</span>
+            <p className="give__kicker">Mobile money</p>
             <h2 id="momo-title">Give with MTN MoMo Pay</h2>
             <p className="give__code">
               <span className="give__label">Merchant code</span>

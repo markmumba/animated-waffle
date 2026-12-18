@@ -8,7 +8,7 @@ export function UnionMapSection({ unions, unionTotal }: { unions: MapUnion[]; un
     <section className="mapsec" id="find-union" aria-labelledby="mapsec-title">
       <DataSource kind="crm" detail="/public/entities + /public/projects" />
       <div className="mapsec__intro">
-        <span className="eyebrow eyebrow--sun">District unions</span>
+        <span className="eyebrow eyebrow--cyan">District unions</span>
         <h2 className="mapsec__title" id="mapsec-title">
           {unionTotal} unions. <span>Find yours.</span>
         </h2>

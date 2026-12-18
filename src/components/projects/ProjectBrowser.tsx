@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { ProjectSummary } from "@/lib/data/cms";
 
@@ -7,7 +8,6 @@ const PAGE_SIZE = 6;
 const STATUSES = ["Ongoing", "Completed", "All"] as const;
 
 const unique = (values: string[]) => [...new Set(values)].filter(Boolean).sort();
-const photo = (image?: string) => (image ? { backgroundImage: `url(${image})` } : undefined);
 
 /** Filterable project list: status, search, theme, region and district. */
 export function ProjectBrowser({ projects }: { projects: ProjectSummary[] }) {
@@ -135,82 +135,68 @@ export function ProjectBrowser({ projects }: { projects: ProjectSummary[] }) {
       </form>
 
       {featured && (
-        <article className="featured" id={`project-${featured.id}`}>
-          <div
-            className="photo"
-            role={featured.image ? "img" : undefined}
-            aria-label={featured.image ? featured.imageAlt : undefined}
-            style={photo(featured.image)}
-          >
-            <span className="pill pill--sun">Featured project</span>
+        <article className="tile tile--wide" id={`project-${featured.id}`}>
+          <div className="tile__photo">
+            {featured.image && (
+              <Image
+                src={featured.image}
+                alt={featured.imageAlt ?? ""}
+                fill
+                sizes="(max-width: 900px) 100vw, 50vw"
+                style={{ objectFit: "cover" }}
+              />
+            )}
           </div>
-          <div className="featured__body">
-            <div className="row" style={{ gap: "var(--space-2-5)", alignItems: "center" }}>
-              <span className="tag">{featured.theme}</span>
-              <span className="status">{featured.status}</span>
-            </div>
-            <h2>{featured.title}</h2>
+          <div className="tile__body">
+            <p className="meta-label">
+              Featured project · {featured.theme} · {featured.status}
+            </p>
+            <h3 className="tile__title--lg">{featured.title}</h3>
             <p>{featured.summary}</p>
             <Progress project={featured} />
-            <div className="facts">
-              <p>
-                <strong>{featured.districts.length}</strong>districts
-              </p>
-              <p>
-                <strong>{featured.regions.length}</strong>regions
-              </p>
-              <p>
-                <strong>
+            <dl className="facts">
+              <div>
+                <dt>Districts</dt>
+                <dd>{featured.districts.length}</dd>
+              </div>
+              <div>
+                <dt>Regions</dt>
+                <dd>{featured.regions.length}</dd>
+              </div>
+              <div>
+                <dt>Timeline</dt>
+                <dd>
                   {featured.startYear}–{featured.endYear}
-                </strong>
-                timeline
-              </p>
-            </div>
-            <a className="btn btn--cyan" href={`/projects#project-${featured.id}`} style={{ alignSelf: "flex-start" }}>
-              Read about this project <span aria-hidden="true">→</span>
-            </a>
+                </dd>
+              </div>
+            </dl>
           </div>
         </article>
       )}
 
       {shown.length > 0 ? (
-        <div className="pgrid">
+        <ul className="tiles tiles--3">
           {shown.map((p) => (
-            // Photo card: on hover or keyboard focus it grows and shows the summary,
-            // timeline and a button. Touch screens always show them (see projects.css).
-            <a className="pcard" href={`/projects#project-${p.id}`} id={`project-${p.id}`} key={p.id}>
-              <div className="pcard__photo" aria-hidden="true" style={photo(p.image)} />
-              <div className="pcard__content">
-                <div className="pcard__tags">
-                  <span className="pcard__tag">{p.theme}</span>
-                  <span className="pcard__status">{p.status}</span>
-                </div>
-                <h3>{p.title}</h3>
-                <div className="pcard__more">
-                  <div>
-                    <p>{p.summary}</p>
-                    {p.status === "Ongoing" && (
-                      <div className="pcard__bar" aria-hidden="true">
-                        <span style={{ width: `${p.timeElapsed}%` }} />
-                      </div>
-                    )}
-                    <small>
-                      {p.status === "Ongoing" && (
-                        <>
-                          <strong>{p.timeElapsed}% of timeline</strong> ·{" "}
-                        </>
-                      )}
-                      {p.coverage} · {p.startYear}–{p.endYear}
-                    </small>
-                    <span className="pcard__cta" aria-hidden="true">
-                      See the project →
-                    </span>
-                  </div>
-                </div>
+            <li className="tile" id={`project-${p.id}`} key={p.id}>
+              <div className="tile__photo">
+                {p.image && (
+                  <Image src={p.image} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" style={{ objectFit: "cover" }} />
+                )}
               </div>
-            </a>
+              <div className="tile__body">
+                <p className="meta-label">
+                  {p.theme} · {p.status}
+                </p>
+                <h3>{p.title}</h3>
+                <p>{p.summary}</p>
+                {p.status === "Ongoing" && <Progress project={p} />}
+                <p className="meta-label">
+                  {p.coverage} · {p.startYear}–{p.endYear}
+                </p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       ) : (
         !featured && <p className="pempty">No projects match. Try fewer filters, or choose All.</p>
       )}
@@ -252,7 +238,7 @@ function Progress({ project }: { project: ProjectSummary }) {
   const total = project.endYear - project.startYear + 1;
   const current = Math.min(total, Math.max(1, Math.ceil((project.timeElapsed / 100) * total)));
   return (
-    <div>
+    <div className="progress">
       <div className="progress-label">
         <span>
           Year {current} of {total}

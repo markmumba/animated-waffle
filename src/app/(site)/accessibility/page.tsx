@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DisplaySettings } from "@/components/accessibility/DisplaySettings";
 import { DataSource } from "@/components/DataSource";
+import { PageTitle } from "@/components/PageTitle";
 import { getAccessibilityContent, getSiteSettings } from "@/lib/data/cms";
 import "@/styles/accessibility.css";
 
@@ -18,33 +19,25 @@ export default async function AccessibilityPage() {
 
   return (
     <>
-      <section className="page-head bg-mist" aria-labelledby="a-title">
+      <PageTitle
+        title="Accessibility"
+        intro="Make this site work for you. Change how the site looks below. Your choices apply to every page and stay on this device."
+      >
         <DataSource kind="static" detail="fixed text" />
-        <div>
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link> / <span aria-current="page">Accessibility</span>
-          </nav>
-          <h1 className="h1" id="a-title">
-            Make this site work for you.
-          </h1>
-          <p className="lead">
-            Change how the site looks below. Your choices apply to every page and stay on this device.
-          </p>
-        </div>
-      </section>
+      </PageTitle>
 
-      <section className="section" id="settings" aria-labelledby="set-title">
+      <section className="sec" id="settings" aria-labelledby="set-title">
         <DataSource kind="static" detail="saved in the visitor's browser" />
-        <h2 className="h2--sm a11y-title" id="set-title">
-          Display settings
+        <h2 className="sec-title sec-title--left a11y-title" id="set-title">
+          Display Settings
         </h2>
         <DisplaySettings />
       </section>
 
-      <section className="section bg-mist" id="statement" aria-labelledby="st-title">
+      <section className="sec sec--mist" id="statement" aria-labelledby="st-title">
         <DataSource kind="cms" detail='global "accessibility"' />
-        <h2 className="h2--sm a11y-title" id="st-title">
-          Accessibility statement
+        <h2 className="sec-title sec-title--left a11y-title" id="st-title">
+          Accessibility Statement
         </h2>
         <div className="a11y-text">
           <p>
@@ -104,7 +97,7 @@ export default async function AccessibilityPage() {
             <a className="btn btn--primary" href={mailHref}>
               Email us
             </a>
-            <a className="btn btn--navy" href={telHref(contact.phones[0])}>
+            <a className="btn btn--outline" href={telHref(contact.phones[0])}>
               Call {contact.phones[0]}
             </a>
           </div>

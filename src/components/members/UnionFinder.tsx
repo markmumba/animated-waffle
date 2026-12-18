@@ -59,7 +59,7 @@ export function UnionFinder({ unions, regions, total }: { unions: Union[]; regio
             ))}
           </select>
         </label>
-        <button className="btn btn--cyan" type="submit">
+        <button className="btn btn--primary" type="submit">
           Find union
         </button>
       </form>

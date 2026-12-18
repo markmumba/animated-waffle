@@ -24,7 +24,7 @@ import wpResources from "@/mocks/cms/wp/resources.json";
 import wpNewsletters from "@/mocks/cms/wp/newsletters.json";
 import { getProjects } from "./crm";
 
-export type { HeroPhoto, ProgrammeArea } from "@/mocks/cms/home";
+export type { HeroPhoto, HeroSlide, ProgrammeArea } from "@/mocks/cms/home";
 export type { NavLink } from "@/mocks/cms/site";
 export type { Person } from "@/mocks/cms/about";
 export type { Partner } from "@/mocks/cms/partner";
@@ -35,8 +35,12 @@ export async function getHomeContent() {
   return {
     heroPhoto: home.heroPhoto,
     structureStats: home.structureStats,
-    audiences: home.audiences,
   };
+}
+
+/** Payload global "home": the slides of the homepage slideshow. */
+export async function getHeroSlides() {
+  return home.heroSlides;
 }
 
 /** Payload collection "programme-areas". */

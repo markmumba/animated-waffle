@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { NewsTile } from "@/components/news/NewsTile";
 import { notFound } from "next/navigation";
 import { RichText } from "@/components/RichText";
 import { getNewsList, getNewsStory } from "@/lib/data/cms";
@@ -18,9 +19,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: story.title,
     description: story.summary,
-    openGraph: story.image ? { images: [{ url: story.image.src, width: story.image.width, height: story.image.height }] } : undefined,
+    openGraph: story.image
+      ? { images: [{ url: story.image.src, width: story.image.width, height: story.image.height }] }
+      : undefined,
   };
 }
+
+/**
+ * Every part of this page depends on the slug, so there is no shared shell worth prefetching.
+ * The page blocks on navigation instead of streaming behind Suspense, which would leave the
+ * article hidden until JavaScript runs (node_modules/next/dist/docs/messages/instant-shell-url-data.md).
+ */
+export const instant = false;
 
 export default async function NewsStoryPage({ params }: Props) {
   const story = await getNewsStory((await params).slug);
@@ -62,38 +72,20 @@ export default async function NewsStoryPage({ params }: Props) {
       </article>
 
       {related.length > 0 && (
-        <section className="section bg-mist" aria-labelledby="related-title">
-          <div className="section-head">
-            <div className="stack">
-              <span className="eyebrow">More on {story.topic.toLowerCase()}</span>
-              <h2 className="h2--sm" id="related-title">
-                Related stories
-              </h2>
-            </div>
-            <Link className="text-link" href="/news">
-              All news <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          <ul className="grid">
+        <section className="sec sec--mist" aria-labelledby="related-title">
+          <h2 className="sec-title" id="related-title">
+            Related Stories
+          </h2>
+          <ul className="tiles tiles--3">
             {related.map((s) => (
-              <li key={s.slug}>
-                <Link className="card" href={s.href}>
-                  <div
-                    className="photo"
-                    aria-hidden="true"
-                    style={s.image ? { backgroundImage: `url(${s.image.src})` } : undefined}
-                  />
-                  <div>
-                    <span className="meta">
-                      {s.topic} <span>· {s.dateLabel}</span>
-                    </span>
-                    <h3>{s.title}</h3>
-                    <p>{s.summary}</p>
-                  </div>
-                </Link>
-              </li>
+              <NewsTile story={s} key={s.slug} />
             ))}
           </ul>
+          <p className="sec-all">
+            <Link className="btn btn--outline" href="/news">
+              All news
+            </Link>
+          </p>
         </section>
       )}
     </>

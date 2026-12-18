@@ -22,7 +22,7 @@ export function HybridHero({
         kind="crm"
         detail="number: /public/reach · statement + photo: CMS"
       />
-      {/* The hero is a rounded card floating on a navy frame; the header overlaps its top edge. */}
+      {/* The hero is a rounded card floating on a black frame; the header overlaps its top edge. */}
       <div className="hhero__card">
         <div className="hhero__copy">
           <span className="eyebrow">
@@ -48,7 +48,7 @@ export function HybridHero({
           </div>
 
           <div className="btn-row">
-            <Link className="btn btn--navy" href="/projects">
+            <Link className="btn btn--black" href="/projects">
               See the work <span aria-hidden="true">→</span>
             </Link>
             <Link className="btn btn--outline" href="/members#find">
