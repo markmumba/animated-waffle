@@ -318,7 +318,7 @@ button.page-num { background: var(--white); font: inherit; font-weight: var(--we
 .info-boxes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); box-shadow: var(--shadow-float); border-radius: var(--radius-sm); overflow: hidden; }
 .info-boxes--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .info-box { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-8) var(--space-7); }
-.info-box h2 { font-size: var(--text-2xl); line-height: var(--leading-snug); letter-spacing: 0; }
+.info-box h2, .info-box .info-box__title { flex: none; font-weight: var(--weight-heavy); font-size: var(--text-2xl); line-height: var(--leading-snug); letter-spacing: 0; }
 .info-box p { flex: 1; font-size: var(--text-md); line-height: var(--leading-prose); }
 .info-box a { font-weight: var(--weight-bold); text-underline-offset: 4px; }
 /* In this order; never two of the same colour side by side */
