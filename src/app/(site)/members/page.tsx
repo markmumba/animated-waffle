@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { DataSource } from "@/components/DataSource";
+import { PageBanner } from "@/components/PageBanner";
 import { OrganisationList } from "@/components/members/OrganisationList";
 import { UnionFinder, type Union } from "@/components/members/UnionFinder";
 import { getHomeContent, getMembersContent } from "@/lib/data/cms";
@@ -33,52 +34,47 @@ export default async function MembersPage() {
 
   return (
     <>
-      <section className="mhero bg-navy" aria-labelledby="m-title">
+      <PageBanner
+        title="Members and Structures"
+        intro="A union of unions: a national organisation for each type of disability, and a district union in nearly every district of Uganda."
+        photo={{
+          src: "/images/visual-impairment-education-group.jpg",
+          alt: "Members of a union of persons with visual impairments meeting with education officials",
+          position: "center 30%",
+        }}
+      />
+
+      <section className="sec numbers-band" aria-labelledby="glance-title">
         <DataSource kind="cms" detail='global "home": structure numbers' />
-        <div className="mhero__top">
-          <div>
-            <nav className="breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Home</Link> / <span aria-current="page">Members and Structures</span>
-            </nav>
-            <span className="eyebrow eyebrow--sun">Members and structures</span>
-            <h1 className="h1" id="m-title">
-              A union of unions, in every district.
-            </h1>
-          </div>
-          <p>
-            NUDIPU brings together national organisations for each type of disability and a district union in nearly
-            every district of Uganda.
-          </p>
-        </div>
-        <div className="mstats">
-          <a href="#find">
-            <strong>{unionCount}</strong>District unions<span className="go">Find yours →</span>
-          </a>
-          <a href="#organisations">
-            <strong>{orgCount}</strong>National member organisations<span className="go">See them all →</span>
-          </a>
-          <a href="#structure">
-            <strong>4</strong>Regional offices<span className="go">How we&apos;re organised →</span>
-          </a>
-          <a href="#join">
-            <strong>Free</strong>Membership for individuals<span className="go">How to join →</span>
-          </a>
-        </div>
+        <h2 className="sec-title" id="glance-title">
+          At a Glance
+        </h2>
+        <ul className="numbers">
+          <li>
+            <strong>{unionCount}</strong>District unions
+            <a href="#find">Find yours</a>
+          </li>
+          <li>
+            <strong>{orgCount}</strong>National member organisations
+            <a href="#organisations">See them all</a>
+          </li>
+          <li>
+            <strong>4</strong>Regional offices
+            <a href="#structure">How we&apos;re organised</a>
+          </li>
+          <li>
+            <strong>Free</strong>Membership for individuals
+            <a href="#join">How to join</a>
+          </li>
+        </ul>
       </section>
 
-      <section className="section" id="structure" aria-labelledby="s-title">
+      <section className="sec" id="structure" aria-labelledby="s-title">
         <DataSource kind="cms" detail='global "members-page"' />
-        <div className="section-head" style={{ marginBottom: "var(--space-10)" }}>
-          <div className="stack">
-            <span className="eyebrow">Our structure</span>
-            <h2 className="h2--sm" id="s-title">
-              From the village to the national council.
-            </h2>
-          </div>
-          <Link className="text-link" href="/about">
-            How we&apos;re governed <span aria-hidden="true">→</span>
-          </Link>
-        </div>
+        <h2 className="sec-title" id="s-title">
+          Our Structure
+        </h2>
+        <p className="sec-sub">From the village to the national council.</p>
         <ol className="levels">
           {structureLevels.map((level) => (
             <li key={level.level}>
@@ -93,47 +89,39 @@ export default async function MembersPage() {
           <strong>Women and youth:</strong> every elected committee reserves seats for women and young people with
           disabilities, so their voices reach the national council.
         </p>
+        <p className="sec-all">
+          <Link className="btn btn--outline" href="/about">
+            How we&apos;re governed
+          </Link>
+        </p>
       </section>
 
-      <section className="section bg-mist" id="organisations" aria-labelledby="o-title">
+      <section className="sec sec--mist" id="organisations" aria-labelledby="o-title">
         <DataSource kind="cms" detail='"member-organisations"' />
-        <div className="section-head" style={{ marginBottom: "var(--space-6)" }}>
-          <div className="stack">
-            <span className="eyebrow">National member organisations</span>
-            <h2 className="h2--sm" id="o-title">
-              Every type of disability, one voice.
-            </h2>
-          </div>
-        </div>
+        <h2 className="sec-title" id="o-title">
+          National Member Organisations
+        </h2>
+        <p className="sec-sub">Every type of disability, one voice.</p>
         <OrganisationList organisations={memberOrganisations} total={Number(orgCount) || memberOrganisations.length} />
       </section>
 
-      <section className="section" id="find" aria-labelledby="f-title">
+      <section className="sec" id="find" aria-labelledby="f-title">
         <DataSource kind="crm" detail="/public/entities (district unions)" />
-        <div className="section-head" style={{ marginBottom: "var(--space-8)" }}>
-          <div className="stack">
-            <span className="eyebrow">District unions</span>
-            <h2 className="h2--sm" id="f-title">
-              Find your district union.
-            </h2>
-          </div>
-        </div>
+        <h2 className="sec-title" id="f-title">
+          Find Your District Union
+        </h2>
         {/* useSearchParams reads ?district= from the homepage map, so it renders on request. */}
         <Suspense>
           <UnionFinder unions={unions} regions={regions} total={unions.length} />
         </Suspense>
       </section>
 
-      <section className="section bg-mist" id="join" aria-labelledby="j-title">
+      <section className="sec sec--mist" id="join" aria-labelledby="j-title">
         <DataSource kind="static" detail="fixed text" />
-        <div className="section-head" style={{ marginBottom: "var(--space-8)" }}>
-          <div className="stack">
-            <span className="eyebrow">Become a member</span>
-            <h2 className="h2--sm" id="j-title">
-              Two ways to join.
-            </h2>
-          </div>
-        </div>
+        <h2 className="sec-title" id="j-title">
+          How to Join
+        </h2>
+        <p className="sec-sub">Two ways in: as a person, through your district union, or as a national organisation.</p>
         <div className="join2">
           <article className="path path--you">
             <span className="tag">For individuals</span>
@@ -144,7 +132,7 @@ export default async function MembersPage() {
               <li>Register at a union meeting or with your sub-county representative.</li>
               <li>Get your membership card and join local groups.</li>
             </ol>
-            <a className="btn btn--navy" href="#find">
+            <a className="btn btn--primary" href="#find">
               Find your district union
             </a>
           </article>
@@ -157,7 +145,7 @@ export default async function MembersPage() {
               <li>Send your application, constitution and latest report.</li>
               <li>The National Executive Council reviews it and replies within 60 days.</li>
             </ol>
-            <Link className="btn btn--cyan" href="/contact">
+            <Link className="btn btn--primary" href="/contact">
               Apply as an organisation
             </Link>
           </article>

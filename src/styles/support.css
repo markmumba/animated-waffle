@@ -1,61 +1,52 @@
-/* Donate and Contact pages */
+/* Donate, Contact and Whistle Blower. Page tops, section titles, info boxes and list rows
+   are shared (site.css). */
 
 /* Donate: MoMo Pay panel beside the other ways to give */
 .give { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
-.give__momo { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); padding: var(--space-10); border-radius: var(--radius-3xl); background: var(--navy); color: var(--white); }
+.give__momo { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); padding: var(--space-10); border-radius: var(--radius-sm); background: var(--black); color: var(--white); }
+.give__kicker { font-size: var(--text-sm); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--cyan); }
 .give__momo h2 { font-size: var(--text-4xl); line-height: var(--leading-tight); color: var(--white); }
 .give__code { display: flex; flex-direction: column; gap: var(--space-1); }
-.give__label { font-size: var(--text-sm); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--on-navy); }
-.give__code strong { font-size: var(--text-8xl); line-height: 1; font-weight: var(--weight-heavy); letter-spacing: 0.08em; color: var(--sun); font-variant-numeric: tabular-nums; }
+.give__label { font-size: var(--text-sm); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--on-dark); }
+.give__code strong { font-size: var(--text-8xl); line-height: 1; font-weight: var(--weight-heavy); letter-spacing: 0.08em; color: var(--cyan); font-variant-numeric: tabular-nums; }
 .give__momo .copy-code { border-color: var(--white); color: var(--white); }
 .give__steps { display: flex; flex-direction: column; gap: var(--space-2-5); padding-top: var(--space-5); border-top: 1px solid var(--rule-dark); counter-reset: step; width: 100%; }
-.give__steps li { display: flex; gap: var(--space-3); font-size: var(--text-md); line-height: var(--leading-normal); color: var(--on-navy-strong); counter-increment: step; }
-.give__steps li::before { content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: var(--cyan); color: var(--navy); font-weight: var(--weight-heavy); font-size: var(--text-sm); }
+.give__steps li { display: flex; gap: var(--space-3); font-size: var(--text-md); line-height: var(--leading-normal); color: var(--on-dark-strong); counter-increment: step; }
+.give__steps li::before { content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: var(--cyan); color: var(--black); font-weight: var(--weight-heavy); font-size: var(--text-sm); }
 .give__other { display: flex; flex-direction: column; gap: var(--space-6); }
-.give__card { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-8); border-radius: var(--radius-2xl); background: var(--mist); }
+.give__card { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-8); border-radius: var(--radius-sm); background: var(--mist); }
 .give__card h2 { font-size: var(--text-2xl); line-height: var(--leading-snug); }
 .give__card p { font-size: var(--text-md); line-height: var(--leading-prose); color: var(--body); }
 .give__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-weight: var(--weight-bold); }
 .ways { display: flex; flex-direction: column; }
-.ways li, .routes li { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4) 0; border-top: 1px solid var(--rule); }
+.ways li { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4) 0; border-top: 1px solid var(--rule); }
 .ways li:first-child { border-top: 0; padding-top: 0; }
-.ways a, .routes a { font-weight: var(--weight-bold); font-size: var(--text-lg); }
-.ways span, .routes span { font-size: var(--text-md); line-height: var(--leading-normal); color: var(--body); }
+.ways a { font-weight: var(--weight-bold); font-size: var(--text-lg); }
+.ways span { font-size: var(--text-md); line-height: var(--leading-normal); color: var(--body); }
 
 /* Contact: three ways to reach the office, then signposts */
-.contact-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
-.ccard { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-8); border-radius: var(--radius-2xl); background: var(--mist); }
-.ccard h2 { font-size: var(--text-md); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--deep); }
-.ccard__big { font-size: var(--text-2xl); line-height: var(--leading-snug); font-weight: var(--weight-bold); overflow-wrap: anywhere; }
-.ccard p { font-size: var(--text-md); color: var(--body); }
-.ccard address { display: flex; flex-direction: column; font-style: normal; font-size: var(--text-xl); line-height: var(--leading-snug); font-weight: var(--weight-bold); }
-.ccard--navy { background: var(--navy); color: var(--white); }
-.ccard--navy h2 { color: var(--cyan); }
-.ccard--navy .text-link { margin-top: auto; color: var(--white); }
-.help-note { max-width: 70ch; margin-top: var(--space-8); padding: var(--space-5) var(--space-6); border-left: 4px solid var(--sun); border-radius: var(--radius-md); background: var(--mist); font-size: var(--text-md); line-height: var(--leading-prose); }
-.routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-10); }
-.routes li { padding: var(--space-5) 0; }
+.contact-cards .info-box p { flex: 0; }
+.contact-cards a.ccard__big { font-size: var(--text-2xl); line-height: var(--leading-snug); overflow-wrap: anywhere; color: inherit; }
+.contact-cards address { display: flex; flex-direction: column; font-style: normal; font-size: var(--text-xl); line-height: var(--leading-snug); font-weight: var(--weight-bold); }
+.help-note { max-width: 70ch; margin-top: var(--space-8); padding: var(--space-5) var(--space-6); border-radius: var(--radius-sm); background: var(--mist); font-size: var(--text-md); line-height: var(--leading-prose); }
+.routes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-5); }
 
 /* Whistle Blower */
 .wb-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
 .wb-list { display: flex; flex-direction: column; gap: var(--space-2-5); }
 .wb-list li { display: flex; gap: var(--space-3); align-items: baseline; font-size: var(--text-md); line-height: var(--leading-normal); color: var(--body); }
 .wb-list li::before { content: ""; width: 8px; height: 8px; flex-shrink: 0; border-radius: var(--radius-xs); background: var(--deep); transform: translateY(-2px); }
-.wb-note { max-width: 70ch; margin-bottom: var(--space-5); font-size: var(--text-md); line-height: var(--leading-prose); color: var(--body); }
-.wb-frame { max-width: 820px; border-radius: var(--radius-2xl); overflow: clip; background: var(--white); border: 1px solid var(--rule); }
+.wb-note { max-width: 70ch; margin: 0 auto var(--space-6); text-align: center; font-size: var(--text-md); line-height: var(--leading-prose); color: var(--body); }
+.wb-frame { max-width: 820px; margin: 0 auto; border-radius: var(--radius-sm); overflow: clip; background: var(--white); border: 1px solid var(--rule); }
 .wb-frame iframe { display: block; width: 100%; height: 900px; border: 0; }
-.wb-post { font-weight: var(--weight-bold); font-size: var(--text-lg); color: var(--navy); }
 
 @media (max-width: 900px) {
   .wb-info { grid-template-columns: 1fr; gap: var(--space-3); }
-  .wb-frame { border-radius: var(--radius-xl); }
   .wb-frame iframe { height: 1000px; }
   .give { grid-template-columns: 1fr; gap: var(--space-4); }
-  .give__momo { padding: var(--space-6); border-radius: var(--radius-xl); gap: var(--space-4); }
+  .give__momo { padding: var(--space-6); gap: var(--space-4); }
   .give__momo h2 { font-size: var(--text-2xl); }
   .give__code strong { font-size: var(--text-6xl); }
-  .give__card { padding: var(--space-6); border-radius: var(--radius-xl); }
-  .contact-cards { grid-template-columns: 1fr; gap: var(--space-3); }
-  .ccard { padding: var(--space-6); border-radius: var(--radius-xl); }
+  .give__card { padding: var(--space-6); }
   .routes { grid-template-columns: 1fr; }
 }

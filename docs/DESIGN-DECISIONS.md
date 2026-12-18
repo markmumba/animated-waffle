@@ -10,7 +10,7 @@ This explains the main design choices on the NUDIPU website, and the reasons for
 
 **Why it fits NUDIPU.** NUDIPU *is* one of those representative organisations. Since 1987 it has been run by persons with disabilities themselves, from district unions up to the national board. The slogan says in four words what NUDIPU is, not only what it wants. The line under the headline makes that concrete: "Since 1987, persons with disabilities have led this union themselves, from the village to Parliament."
 
-**Why "without us." is highlighted.** Those are the words that carry the demand. The yellow highlighter stroke sits *behind* navy text. Yellow text on white would fail contrast, but navy on yellow passes easily.
+**Why "without us." was highlighted** (earlier hero, kept at `/lab/hero`). Those are the words that carry the demand. The cyan highlighter stroke sits *behind* black text: cyan text on white would fail contrast, but black on cyan passes easily.
 
 **A note for reviewers.** Visitors outside the movement may not know the slogan, so the lead line and the About page explain it rather than assume it.
 
@@ -34,29 +34,29 @@ For an organisation that represents persons with visual impairments, this is par
 
 ## Colours, and the rules that keep them readable
 
-The palette is NUDIPU's navy, cyan and yellow ("sun"), plus a pale "mist" blue for backgrounds. Every colour lives in `src/styles/tokens.css`, and the `/design-system` page shows them all.
+NUDIPU's colours are cyan blue, white and black, plus a pale "mist" cyan for backgrounds. (Until December 2026 the site used navy and yellow; NUDIPU confirmed cyan, white and black, so both were dropped.) Every colour lives in `src/styles/tokens.css`, and the `/design-system` page shows them all. How to use them on a page is in `docs/DESIGN-GUIDE.md`.
 
 Bright colours are hard to read text on, so there are fixed rules. All of them meet the WCAG 2.2 AA accessibility standard:
 
-- **Cyan and yellow only ever carry navy text.** White text on them would be too faint.
-- **White text only sits on deep blue (`#00699A`) or darker.**
+- **Cyan only ever carries black text.** White text on it would be too faint.
+- **White text only sits on deep blue (`#00699A`) or black.**
 - **Form fields, chips and buttons have outlines with at least 3:1 contrast**, so people with low vision can see where to click or type.
 - **Status is never shown by colour alone.** "Open", "Closed" and "Closes in 3 days" are always written out.
 
 ## Seeing where you are: focus, size and motion
 
-- **Focus ring.** Keyboard users (including many screen reader and switch users) see a thick yellow outline with a navy inner edge around whatever they are on. It shows up on both light and dark sections.
+- **Focus ring.** Keyboard users (including many screen reader and switch users) see a thick cyan outline with a black inner edge around whatever they are on. It shows up on both light and dark sections.
 - **Big targets.** Buttons and links are at least 44px tall, which helps people with tremors or limited hand control, and anyone on a phone.
 - **"Skip to main content" link.** The first thing a keyboard user reaches, so they don't have to tab through the menu on every page.
 - **Reduced motion.** If someone's device is set to reduce motion, the count-up number, smooth scrolling and map animations switch off.
 
 ## The homepage hero
 
-**One photo, not a slideshow.** The earlier design rotated through photos on a timer. Moving content is hard to follow for screen reader users and for people with cognitive or attention-related disabilities, and it must be pausable (WCAG 2.2.2). A single photo, chosen by staff in the CMS, does the job without that cost. The photo shows real members, including a woman using a wheelchair, at a NUDIPU and NUWODU forum.
+**A slideshow that can be stopped.** NUDIPU asked for a moving slideshow like the sites they admire. Moving content is hard to follow for screen reader users and for people with cognitive or attention-related disabilities, so ours follows the WCAG 2.2.2 rules: it has a Pause button, pauses while the mouse or keyboard is on it, and never moves by itself for visitors who chose "reduce motion". The text sits on a dark fade that guarantees contrast on any photo. Details are in `docs/DESIGN-GUIDE.md`. The earlier hero (statement and live number beside one photo) is kept at `/lab/hero`.
 
-**A live number, not a marketing claim.** "48,200 persons with disabilities reached" is counted from NUDIPU's own field records in the CRM, and the page says so. If the records change, the number changes. Screen readers hear only the final number, not the count-up.
+**Live numbers, not marketing claims.** The "Our Impact" band ("48,200 persons with disabilities reached by our projects", iSAVE members) and the "people reached so far" on each programme are counted from NUDIPU's own field records in the CRM. If the records change, the numbers change.
 
-**The union map straight after.** Many visitors come to find their district union, so "Find your union" is the second button in the hero and the map section follows it. The map is a helper: the dropdown list next to it works on its own, with a keyboard or a screen reader.
+**Finding a union.** Many visitors come to find their district union, so "Find your union" is the second button on the first slide. It opens the union finder on the Members page. The homepage map section is off for now; its code is kept in `UnionMapSection`.
 
 ## Words
 
@@ -73,7 +73,6 @@ Bright colours are hard to read text on, so there are fixed rules. All of them m
 
 ## Still to do
 
-- **Accessibility options page.** The top bar links to `/accessibility`, which doesn't exist yet. It should explain the site's accessibility features and how to report a problem.
 - **Real portraits** for the About page, and higher-resolution photos.
 - **Alt text** for every imported photo.
 - **Testing with users.** Test with screen readers (NVDA and JAWS on Windows, VoiceOver on iPhone), and, most importantly, with NUDIPU members with different disabilities. In the spirit of the headline, they should judge whether the site works, not only us.

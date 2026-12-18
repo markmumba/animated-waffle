@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DataSource } from "@/components/DataSource";
+import { PageBanner } from "@/components/PageBanner";
 import { ProjectBrowser } from "@/components/projects/ProjectBrowser";
 import { getProjectList } from "@/lib/data/cms";
 import { getTotalReach } from "@/lib/data/crm";
@@ -29,58 +30,59 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <section className="phero bg-mist" aria-labelledby="p-title">
+      <PageBanner
+        title="Our Projects"
+        intro="Every project NUDIPU runs with its district unions and partners: where it works, who it reaches and how far along it is."
+        crumb="Projects"
+        photo={{
+          src: "/images/community-meeting-group.jpg",
+          alt: "Members of a district union meeting in a community hall",
+          position: "center 35%",
+        }}
+      />
+
+      <section className="sec numbers-band" aria-labelledby="glance-title">
         <DataSource kind="crm" detail="/public/projects + /public/reach" />
-        <div className="phero__top">
-          <div>
-            <nav className="breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Home</Link> / <span aria-current="page">Projects</span>
-            </nav>
-            <span className="eyebrow">Our projects</span>
-            <h1 className="h1" id="p-title">
-              Work under way across Uganda.
-            </h1>
-          </div>
-          <p>
-            Every project NUDIPU runs with its district unions and partners: where it works, who it reaches and how far
-            along it is.
-          </p>
-        </div>
-        <div className="pstats">
-          <p>
+        <h2 className="sec-title" id="glance-title">
+          At a Glance
+        </h2>
+        <ul className="numbers">
+          <li>
             <strong>{ongoing.length}</strong>Ongoing projects
-          </p>
-          <p>
+          </li>
+          <li>
             <strong>{completed.length}</strong>Completed projects
-          </p>
-          <p>
+          </li>
+          <li>
             <strong>{reach.districts_covered}</strong>Districts reached
-          </p>
-          <p>
+          </li>
+          <li>
             <strong>{count(reach.total_reach)}</strong>People reached
-          </p>
-        </div>
+          </li>
+        </ul>
       </section>
 
-      <section className="listing" aria-label="Project list">
+      <section className="sec listing" aria-labelledby="all-title">
         <DataSource kind="crm" detail='/public/projects + CMS "project-pages"' />
+        <h2 className="sec-title" id="all-title">
+          All Projects
+        </h2>
         <ProjectBrowser projects={projects} />
       </section>
 
-      <section className="section bg-navy" aria-labelledby="w-title">
+      <section className="sec sec--mist" aria-labelledby="where-title">
         <DataSource kind="crm" detail="/public/projects (entity locations)" />
-        <div className="where">
-          <div>
-            <span className="eyebrow">Where we work</span>
-            <h2 className="h2--sm" id="w-title">
-              Projects in every region.
+        <div className="text-list">
+          <div className="text-list__intro">
+            <h2 className="sec-title sec-title--left" id="where-title">
+              Where We Work
             </h2>
-            <p className="lead" style={{ fontSize: "var(--text-lg)" }}>
-              Ongoing projects in each region and the districts they reach.
-            </p>
-            <Link className="text-link" href="/members#find">
-              Find your district union <span aria-hidden="true">→</span>
-            </Link>
+            <p>Ongoing projects in each region of Uganda, and the districts they reach.</p>
+            <div className="btn-row">
+              <Link className="btn btn--primary" href="/members#find">
+                Find your district union
+              </Link>
+            </div>
           </div>
           <div className="regions">
             {regions.map((r) => (
@@ -105,8 +107,7 @@ export default async function ProjectsPage() {
       <section className="cta-wrap" aria-labelledby="cta-title">
         <DataSource kind="static" detail="fixed text" />
         <div className="cta">
-          <span className="eyebrow">Partner with us</span>
-          <h2 id="cta-title">Fund or co-design the next project.</h2>
+          <h2 id="cta-title">Fund or co-design the next project</h2>
           <p>
             We work with donors, government and researchers to design projects with persons with disabilities, not just
             for them.
@@ -115,7 +116,7 @@ export default async function ProjectsPage() {
             <Link className="btn btn--primary" href="/partner">
               Partner with us
             </Link>
-            <Link className="btn btn--navy" href="/resources">
+            <Link className="btn btn--outline" href="/resources">
               Download our project reports
             </Link>
           </div>

@@ -1,0 +1,79 @@
+/* Homepage slideshow (components/home/HeroCarousel.tsx). Full-width photo with its
+   text laid over a dark fade. Rules and reasons: docs/DESIGN-GUIDE.md, "Slideshow". */
+
+.slideshow-wrap { position: relative; }
+.slideshow { position: relative; background: var(--black); color: var(--white); }
+/* Every slide sits in the same grid cell, so nothing jumps when they change. */
+.slideshow__slides { display: grid; }
+.slide {
+  position: relative; grid-area: 1 / 1; opacity: 0; visibility: hidden;
+  transition: opacity var(--duration-slow) ease, visibility 0s linear var(--duration-slow);
+}
+.slide[data-active="true"] { opacity: 1; visibility: visible; transition: opacity var(--duration-slow) ease; }
+/* Fills the first screen under the utility bar and header, within sensible limits. */
+.slide__photo { position: relative; height: clamp(480px, min(54vw, 100svh - 131px), 780px); background: var(--black-2); }
+.slide__text {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start;
+  padding: var(--slide-fade) var(--pad) var(--space-12);
+  /* The fade belongs to the text block, so it grows with the text on any screen: clear above,
+     then at least 80% black behind every line. White stays above 10:1 and the cyan label above
+     5:1 even over a white wall. Don't move text outside it. */
+  --slide-fade: 160px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.8) var(--slide-fade), rgba(0, 0, 0, 0.88) 100%);
+}
+.slide__text > * { max-width: 760px; }
+.slide__text .btn-row { margin-top: var(--space-6); }
+.slide__kicker {
+  font-size: var(--text-sm); font-weight: var(--weight-bold); line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--cyan);
+}
+.slide__title { margin-top: var(--space-2); font-size: var(--text-7xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
+.slide__body { margin-top: var(--space-3); font-size: var(--text-lg); line-height: var(--leading-prose); color: var(--on-dark-strong); }
+
+/* Controls sit bottom right on the dark fade, clear of the text */
+.slideshow__controls { position: absolute; right: var(--pad); bottom: var(--space-12); display: flex; align-items: center; gap: var(--space-3); }
+.slideshow__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-width: 44px; min-height: 44px; padding: 0 var(--space-3-5);
+  border: 1.5px solid var(--rule-dark-strong); border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.45); color: var(--white); font-weight: var(--weight-bold); font-size: var(--text-md); cursor: pointer;
+}
+.slideshow__btn:hover { background: var(--black-2); border-color: var(--white); }
+.slideshow__dots { display: flex; }
+.slideshow__dot { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.slideshow__dot span { width: 28px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.55); transition: background var(--duration-fast); }
+.slideshow__dot:hover span { background: var(--on-dark-2); }
+.slideshow__dot[aria-current="true"] span { background: var(--cyan); }
+.slideshow__arrows { display: flex; gap: var(--space-2); }
+@media (prefers-reduced-motion: reduce) { .slide, .slide[data-active="true"], .slideshow__dot span { transition: none; } }
+
+@media (max-width: 1280px) {
+  .slide__text { --slide-fade: 120px; }
+  .slide__text > * { max-width: 680px; }
+  .slide__title { font-size: var(--text-5xl); }
+}
+
+/* Too narrow for buttons and controls side by side: the controls get their own row under the text */
+@media (max-width: 1180px) {
+  .slide__photo { height: clamp(580px, 100svh - 131px, 680px); }
+  .slide__text { padding-bottom: calc(var(--space-8) + 44px + var(--space-6)); }
+  .slideshow__controls { left: var(--pad); bottom: var(--space-8); }
+  .slideshow__arrows { margin-left: auto; }
+}
+
+/* Phones: the photo stacks above the text, which sits on black */
+@media (max-width: 900px) {
+  .slide__photo { height: 240px; }
+  .slide__text { position: static; align-items: stretch; padding: var(--space-7) var(--pad) var(--space-4); background: none; }
+  .slide__text > * { max-width: none; }
+  .slide__title { font-size: var(--text-3xl); line-height: var(--leading-heading); }
+  .slide__body { font-size: var(--text-body); }
+  .slide__text .btn-row { margin-top: var(--space-5); }
+  .slide__text .btn-row .btn { flex: 1 1 100%; }
+  .slideshow__btn { background: transparent; }
+  .slideshow__dot span { background: var(--rule-dark-strong); }
+  .slideshow__controls { position: static; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-2) var(--pad) var(--space-6); }
+  .slideshow__arrows { margin-left: auto; }
+  .slideshow__dot { width: 28px; }
+  .slideshow__dot span { width: 18px; }
+}

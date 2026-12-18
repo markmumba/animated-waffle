@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { DataSource } from "@/components/DataSource";
+import { PageTitle } from "@/components/PageTitle";
 import { ResourceBrowser } from "@/components/resources/ResourceBrowser";
 import { SubscribeForm } from "@/components/resources/SubscribeForm";
 import { getNewsletters, getResources, getSiteSettings } from "@/lib/data/cms";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "NUDIPU's annual reports, strategic plans, research, guides and newsletters on disability in Uganda, free to download.",
 };
 
-const COVERS = ["", "issue__cover--cyan", "issue__cover--sun"];
+const COVERS = ["", "issue__cover--cyan", "issue__cover--cyan"];
 
 export default async function ResourcesPage() {
   const [resources, newsletters] = await Promise.all([getResources(), getNewsletters()]);
@@ -23,43 +23,35 @@ export default async function ResourcesPage() {
 
   return (
     <>
-      <section className="rhero bg-navy" aria-labelledby="r-title">
+      <PageTitle
+        title="Resource Centre"
+        intro={`${resources.length} documents and ${newsletters.length} newsletters on disability in Uganda, free to download. Ask us for any of them in Braille, large print or audio.`}
+      >
         <DataSource kind="cms" detail='"resources" + "newsletters" · imported from nudipu.org' />
-        <nav className="breadcrumb" aria-label="Breadcrumb">
-          <Link href="/">Home</Link> / <span aria-current="page">Resource Centre</span>
-        </nav>
-        <h1 className="h1" id="r-title">
-          Reports, plans and research on disability in Uganda.
-        </h1>
-        <p className="lead">
-          {resources.length} documents and {newsletters.length} newsletters, free to download. Ask us for any of them in
-          Braille, large print or audio.
-        </p>
         <div className="btn-row">
           {annual?.files[0] && (
-            <a className="btn btn--cyan" href={annual.files[0].href}>
+            <a className="btn btn--primary" href={annual.files[0].href}>
               {annual.title} <span className="rhero__fmt">{annual.files[0].format}</span>
             </a>
           )}
           {plan?.files[0] && (
-            <a className="btn btn--outline-light" href={plan.files[0].href}>
+            <a className="btn btn--outline" href={plan.files[0].href}>
               {plan.title} <span className="rhero__fmt">{plan.files[0].format}</span>
             </a>
           )}
         </div>
-      </section>
+      </PageTitle>
 
-      <ResourceBrowser resources={resources} />
+      <ResourceBrowser resources={resources} newsletterCount={newsletters.length} />
 
-      <section className="section bg-mist" id="newsletter" aria-labelledby="nl-title">
+      <section className="sec sec--mist" id="newsletter" aria-labelledby="nl-title">
         <div className="nl">
           <div className="nl__archive">
-            <div className="stack">
-              <span className="eyebrow">Newsletter</span>
-              <h2 className="h2--sm" id="nl-title">
-                NUDIPU news, every quarter.
+            <div className="text-list__intro">
+              <h2 className="sec-title sec-title--left" id="nl-title">
+                Newsletters
               </h2>
-              <p className="lead">News from district unions, our projects and partners, as a PDF you can download.</p>
+              <p>NUDIPU news every quarter, from district unions, our projects and partners, as a PDF you can download.</p>
             </div>
             <ul className="issues">
               {newsletters.slice(0, 3).map((n, i) => (
@@ -91,30 +83,27 @@ export default async function ResourcesPage() {
         </div>
       </section>
 
-      <section className="formats-wrap" aria-labelledby="f-title">
+      <section className="cta-wrap" id="formats" aria-labelledby="f-title">
         <DataSource kind="static" detail="fixed text · contact details: CMS site settings" />
-        <div className="format-req">
-          <div>
-            <span className="tag">Accessible formats</span>
-            <h2 id="f-title">Need a different format?</h2>
-            <p>Ask for any document in the format that works for you. We send it free.</p>
-            <ul className="format-list">
-              <li>Braille</li>
-              <li>Large print</li>
-              <li>Audio</li>
-              <li>Easy read</li>
-              <li>Ugandan Sign Language video</li>
-            </ul>
-          </div>
-          <div className="format-req__actions">
-            <a className="btn btn--navy" href={`mailto:${contact.email}?subject=${formatSubject}`}>
+        <div className="cta">
+          <h2 id="f-title">Need a different format?</h2>
+          <p>Ask for any document in the format that works for you. We send it free.</p>
+          <ul className="format-list">
+            <li>Braille</li>
+            <li>Large print</li>
+            <li>Audio</li>
+            <li>Easy read</li>
+            <li>Ugandan Sign Language video</li>
+          </ul>
+          <div className="btn-row">
+            <a className="btn btn--primary" href={`mailto:${contact.email}?subject=${formatSubject}`}>
               Request a format
             </a>
             <a className="btn btn--outline" href={telHref(contact.phones[0])}>
               Call {contact.phones[0]}
             </a>
-            <span>Or email {contact.email} with the document title.</span>
           </div>
+          <p className="format-note">Or email {contact.email} with the document title.</p>
         </div>
       </section>
     </>

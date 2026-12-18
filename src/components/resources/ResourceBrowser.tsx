@@ -4,18 +4,18 @@ import { useRef, useState } from "react";
 import type { Resource } from "@/lib/data/cms";
 
 const PAGE_SIZE = 8;
-/** Tile and cover colour per document type, in the order the tiles show. */
-const TYPES: { type: string; label: string; tile?: string; cover?: string }[] = [
-  { type: "Annual report", label: "Annual reports", tile: "type--navy" },
+/** Cover colour per document type, in the order the type boxes show. */
+const TYPES: { type: string; label: string; cover?: string }[] = [
+  { type: "Annual report", label: "Annual reports" },
   { type: "Research", label: "Research", cover: "cover--cyan" },
   { type: "Policy and plan", label: "Policies and plans", cover: "cover--deep" },
-  { type: "Guide", label: "Guides", cover: "cover--sun" },
+  { type: "Guide", label: "Guides", cover: "cover--cyan" },
   { type: "Publication", label: "Publications", cover: "cover--cyan" },
   { type: "Press release", label: "Press statements" },
 ];
 
 /** Type tiles, then the searchable, filterable document list. */
-export function ResourceBrowser({ resources }: { resources: Resource[] }) {
+export function ResourceBrowser({ resources, newsletterCount }: { resources: Resource[]; newsletterCount: number }) {
   const [type, setType] = useState("");
   const [year, setYear] = useState("");
   const [query, setQuery] = useState("");
@@ -47,16 +47,16 @@ export function ResourceBrowser({ resources }: { resources: Resource[] }) {
 
   return (
     <>
-      <section className="section--tight rtypes" aria-labelledby="t-title">
-        <h2 className="eyebrow" id="t-title">
-          Browse by type
+      <section className="sec rtypes" aria-labelledby="t-title">
+        <h2 className="sec-title" id="t-title">
+          Browse by Type
         </h2>
         <div className="types">
           {TYPES.map((t) => (
             <button
               key={t.type}
               type="button"
-              className={`type ${t.tile ?? ""}`}
+              className="type"
               aria-pressed={type === t.type}
               onClick={() => {
                 change(setType)(type === t.type ? "" : t.type);
@@ -67,8 +67,8 @@ export function ResourceBrowser({ resources }: { resources: Resource[] }) {
               <span>{t.label}</span>
             </button>
           ))}
-          <a className="type type--sun" href="#newsletter">
-            <strong>Quarterly</strong>
+          <a className="type" href="#newsletter">
+            <strong>{newsletterCount}</strong>
             <span>Newsletters</span>
           </a>
         </div>

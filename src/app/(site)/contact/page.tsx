@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DataSource } from "@/components/DataSource";
+import { PageTitle } from "@/components/PageTitle";
 import { getSiteSettings } from "@/lib/data/cms";
 import "@/styles/support.css";
 
@@ -17,25 +18,16 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="page-head bg-mist" aria-labelledby="c-title">
+      <PageTitle
+        title="Contact Us"
+        intro={`Call, email or visit our office in Kampala. We are open ${contact.hours.replace("Mon–Fri, ", "Monday to Friday, ")}.`}
+      >
         <DataSource kind="cms" detail='global "site": contact' />
-        <div>
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link> / <span aria-current="page">Contact us</span>
-          </nav>
-          <span className="eyebrow">Contact us</span>
-          <h1 className="h1" id="c-title">
-            Get in touch.
-          </h1>
-          <p className="lead">
-            Call, email or visit our office in Kampala. We are open {contact.hours.replace("Mon–Fri, ", "Monday to Friday, ")}.
-          </p>
-        </div>
-      </section>
+      </PageTitle>
 
-      <section className="section" aria-label="How to reach us">
-        <div className="contact-cards">
-          <article className="ccard" aria-labelledby="call-title">
+      <section className="sec" aria-label="How to reach us">
+        <ul className="info-boxes info-boxes--3 contact-cards">
+          <li className="info-box info-box--deep" aria-labelledby="call-title">
             <h2 id="call-title">Call us</h2>
             {contact.phones.map((phone) => (
               <a className="ccard__big" href={telHref(phone)} key={phone}>
@@ -43,26 +35,26 @@ export default function ContactPage() {
               </a>
             ))}
             <p>{contact.hours}</p>
-          </article>
-          <article className="ccard" aria-labelledby="email-title">
+          </li>
+          <li className="info-box info-box--black" aria-labelledby="email-title">
             <h2 id="email-title">Email us</h2>
             <a className="ccard__big" href={`mailto:${contact.email}`}>
               {contact.email}
             </a>
             <p>General questions, partnerships and media.</p>
-          </article>
-          <article className="ccard ccard--navy" aria-labelledby="visit-title">
+          </li>
+          <li className="info-box info-box--cyan" aria-labelledby="visit-title">
             <h2 id="visit-title">Visit us</h2>
             <address>
               {contact.addressLines.map((line) => (
                 <span key={line}>{line}</span>
               ))}
             </address>
-            <a className="text-link" href={mapHref}>
+            <a href={mapHref}>
               Open in Google Maps <span aria-hidden="true">→</span>
             </a>
-          </article>
-        </div>
+          </li>
+        </ul>
 
         <p className="help-note">
           <strong>Need an adjustment?</strong> If you need a sign language interpreter or other support when you visit,
@@ -70,36 +62,42 @@ export default function ContactPage() {
         </p>
       </section>
 
-      <section className="section bg-mist" aria-labelledby="r-title">
+      <section className="sec sec--mist" aria-labelledby="r-title">
         <DataSource kind="static" detail="fixed text" />
-        <div className="section-head" style={{ marginBottom: "var(--space-8)" }}>
-          <div className="stack">
-            <span className="eyebrow">Find the right place</span>
-            <h2 className="h2--sm" id="r-title">
-              Looking for something specific?
-            </h2>
-          </div>
-        </div>
-        <ul className="routes">
+        <h2 className="sec-title" id="r-title">
+          Find the Right Place
+        </h2>
+        <p className="sec-sub">Looking for something specific? Start here.</p>
+        <ul className="list-rows routes">
           <li>
-            <Link href="/members#find">Your district union</Link>
-            <span>Membership and local support start with the union in your district.</span>
+            <Link className="list-row" href="/members#find">
+              <strong>Your district union</strong>
+              <span>Membership and local support start with the union in your district.</span>
+            </Link>
           </li>
           <li>
-            <Link href="/youth#opportunities">Jobs, tenders and consultancies</Link>
-            <span>Every open opportunity, with deadlines and how to apply.</span>
+            <Link className="list-row" href="/youth#opportunities">
+              <strong>Jobs, tenders and consultancies</strong>
+              <span>Every open opportunity, with deadlines and how to apply.</span>
+            </Link>
           </li>
           <li>
-            <Link href="/social-enterprise">Hire our services</Link>
-            <span>Consultancy, assistive devices, loans, accessible events and transcription.</span>
+            <Link className="list-row" href="/social-enterprise">
+              <strong>Hire our services</strong>
+              <span>Consultancy, assistive devices, loans, accessible events and transcription.</span>
+            </Link>
           </li>
           <li>
-            <Link href="/whistleblower">Report misconduct</Link>
-            <span>Tell us about fraud or abuse in confidence. You do not have to give your name.</span>
+            <Link className="list-row" href="/whistleblower">
+              <strong>Report misconduct</strong>
+              <span>Tell us about fraud or abuse in confidence. You do not have to give your name.</span>
+            </Link>
           </li>
           <li>
-            <Link href="/donate">Give to NUDIPU</Link>
-            <span>Donate by MTN MoMo Pay, or talk to us about funding a project.</span>
+            <Link className="list-row" href="/donate">
+              <strong>Give to NUDIPU</strong>
+              <span>Donate by MTN MoMo Pay, or talk to us about funding a project.</span>
+            </Link>
           </li>
         </ul>
       </section>

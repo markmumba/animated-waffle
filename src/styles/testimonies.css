@@ -1,51 +1,42 @@
-/* Testimonies page */
-.tst-lead-wrap { padding: 0 var(--space-4); }
-.tst-lead { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-radius: var(--radius-4xl); overflow: hidden; background: var(--navy); color: var(--white); }
-.tst-lead__photo { position: relative; min-height: 560px; }
-.tst-lead__photo img { object-fit: cover; object-position: 45% 20%; }
-.tst-lead__text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-6); padding: var(--space-16); }
-.tst-lead blockquote { margin: 0; font-size: var(--text-4xl); line-height: var(--leading-heading); font-weight: var(--weight-bold); }
-.tst-lead figcaption { font-size: var(--text-md); line-height: var(--leading-normal); color: var(--on-navy-2); }
-.tst-lead figcaption strong, .tst-quote figcaption strong { display: block; font-size: var(--text-lg); }
-.tst-lead figcaption strong { color: var(--sun); }
-.tst-lead p { font-size: var(--text-lg); line-height: var(--leading-prose); color: var(--on-navy-strong); }
-.tst-lead .text-link { color: var(--white); }
+/* Testimonies page. Page top, sections and the featured tile are shared (site.css). */
 
-.tst-title { margin-bottom: var(--space-12); }
-.tst-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-14) var(--space-16); }
-.tst-quote { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-7); align-items: start; margin: 0; }
-.tst-quote__photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden; background: var(--mist); }
+/* Featured testimony: a wide tile with the quote large */
+.tst-lead { margin: 0; }
+.tst-lead .tile__photo { min-height: 480px; }
+.tst-lead blockquote { margin: 0; font-size: var(--text-3xl); line-height: var(--leading-heading); font-weight: var(--weight-bold); }
+.tst-lead figcaption, .tst-quote figcaption { font-size: var(--text-md); line-height: var(--leading-normal); color: var(--body); }
+.tst-lead figcaption strong, .tst-quote figcaption strong { display: block; font-size: var(--text-lg); color: var(--black); }
+
+/* Quotes with a portrait, in white boxes on mist */
+.tst-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.tst-quote { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-6); align-items: start; margin: 0; padding: var(--space-6); border-radius: var(--radius-sm); background: var(--white); }
+.tst-quote__photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-sm); overflow: hidden; background: var(--mist); }
 .tst-quote__photo img { object-fit: cover; }
-.tst-quote blockquote { margin: 0; font-size: var(--text-xl); line-height: var(--leading-normal); color: var(--navy); }
-.tst-quote figcaption { margin-top: var(--space-4); font-size: var(--text-md); line-height: var(--leading-normal); color: var(--body); }
-.tst-quote figcaption strong { color: var(--navy); }
+.tst-quote blockquote { margin: 0; font-size: var(--text-xl); line-height: var(--leading-normal); color: var(--black); }
+.tst-quote figcaption { margin-top: var(--space-4); }
 .tst-quote .text-link { display: inline-block; margin-top: var(--space-3); }
 
-.tst-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-10); align-items: start; }
-.tst-stories__photo { position: relative; aspect-ratio: 3 / 2; margin-bottom: var(--space-5); border-radius: var(--radius-lg); overflow: hidden; background: var(--mist-strong); }
+/* Longer stories told by NUDIPU */
+.tst-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7); align-items: start; }
+.tst-stories li { padding: var(--space-6); border: 1px solid var(--rule); border-radius: var(--radius-sm); }
+.tst-stories__photo { position: relative; aspect-ratio: 3 / 2; margin-bottom: var(--space-5); border-radius: var(--radius-sm); overflow: hidden; background: var(--mist-strong); }
 .tst-stories__photo img { object-fit: cover; }
 .tst-stories h3 { font-size: var(--text-2xl); line-height: var(--leading-snug); }
 .tst-stories li > span { display: block; margin-top: var(--space-1); font-size: var(--text-md); font-weight: var(--weight-bold); color: var(--deep); }
 .tst-stories p { max-width: 62ch; margin: var(--space-3) 0; font-size: var(--text-body); line-height: var(--leading-prose); color: var(--body); }
 /* A story without a photo runs across the full width */
-.tst-stories__plain { grid-column: 1 / -1; padding-top: var(--space-8); border-top: 1px solid var(--rule); }
+.tst-stories__plain { grid-column: 1 / -1; }
 
 @media (max-width: 1280px) {
-  .tst-lead__text { padding: var(--space-10); }
-  .tst-lead blockquote { font-size: var(--text-3xl); }
-  .tst-grid { gap: var(--space-12) var(--space-10); }
+  .tst-lead blockquote { font-size: var(--text-2xl); }
+  .tst-grid { grid-template-columns: minmax(0, 1fr); }
   .tst-quote { grid-template-columns: 160px minmax(0, 1fr); gap: var(--space-5); }
   .tst-quote blockquote { font-size: var(--text-lg); }
 }
 @media (max-width: 900px) {
-  .tst-lead-wrap { padding: 0 var(--space-2); }
-  .tst-lead { grid-template-columns: minmax(0, 1fr); border-radius: var(--radius-2xl); }
-  .tst-lead__photo { min-height: 0; aspect-ratio: 4 / 3; }
-  .tst-lead__text { gap: var(--space-5); padding: var(--space-7) var(--space-5); }
-  .tst-lead blockquote { font-size: var(--text-2xl); }
-  .tst-lead p { font-size: var(--text-body); }
-  .tst-title { margin-bottom: var(--space-7); }
-  .tst-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-10); }
-  .tst-quote { grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-4); }
-  .tst-stories { grid-template-columns: minmax(0, 1fr); }
+  .tst-lead .tile__photo { min-height: 0; }
+  .tst-lead blockquote { font-size: var(--text-xl); }
+  .tst-quote { grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4); }
+  .tst-stories { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .tst-stories li { padding: var(--space-5); }
 }

@@ -1,294 +1,271 @@
+import Image from "next/image";
 import Link from "next/link";
-import { HybridHero } from "@/components/hero/HybridHero";
-import { UnionMapSection } from "@/components/hero/UnionMapSection";
-import { NewsletterForm } from "@/components/home/NewsletterForm";
-import { ProgrammeAreas } from "@/components/home/ProgrammeAreas";
-import { YouthStories } from "@/components/home/YouthStories";
 import { DataSource } from "@/components/DataSource";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
+import { NewsletterForm } from "@/components/home/NewsletterForm";
+import { NewsTile } from "@/components/news/NewsTile";
+import { PartnerLogos } from "@/components/partner/PartnerLogos";
 import {
+  getAboutContent,
+  getHeroSlides,
   getHomeContent,
-  getLatestNews,
   getLatestResources,
+  getNewsList,
   getOpportunities,
   getProgrammeAreas,
   getProjectCards,
   getYouthStories,
 } from "@/lib/data/cms";
 import { getDashboardStats, getThematicAreas, getTotalReach } from "@/lib/data/crm";
-import { getMapUnions } from "@/lib/data/map";
-import "@/styles/hero.css";
 import "@/styles/home.css";
+import "@/styles/slideshow.css";
 
 const count = (n: number) => n.toLocaleString("en-GB");
 
-// Each section's source is marked with <DataSource>: "crm" reads nudipu-api,
-// "cms" reads Payload, "static" is fixed here. See src/lib/data/.
+/**
+ * Homepage, in the layout NUDIPU asked for (docs/DESIGN-GUIDE.md): slideshow,
+ * info boxes, numbers band, then plain-titled sections of tiles and lists.
+ * Each section's source is marked with <DataSource>: "crm" reads nudipu-api,
+ * "cms" reads Payload, "static" is fixed here. See src/lib/data/.
+ */
 export default async function HomePage() {
-  const [home, crmStats, reach, thematicTotals, areas, opportunities, youthStories, news, projects, resources, unions] =
+  const [slides, home, about, crmStats, reach, thematicTotals, areas, opportunities, youthStories, news, projects, resources] =
     await Promise.all([
+      getHeroSlides(),
       getHomeContent(),
+      getAboutContent(),
       getDashboardStats(),
       getTotalReach(),
       getThematicAreas(),
       getProgrammeAreas(),
       getOpportunities(),
       getYouthStories(),
-      getLatestNews(),
+      getNewsList(),
       getProjectCards(3),
       getLatestResources(),
-      getMapUnions(),
     ]);
 
   const stats = [
+    { value: count(reach.total_reach), label: "Persons with disabilities reached by our projects" },
     ...home.structureStats,
-    { value: count(reach.total_reach), label: "People reached by NUDIPU projects" },
     { value: count(crmStats.total_isave_members), label: "Members of village savings groups (iSAVE)" },
   ];
   // People reached per programme area, matched on the area title.
   const reachByArea = new Map(thematicTotals.map((t) => [t.thematic_area, count(t.total)]));
-  const areasWithReach = areas.map((a) => ({ ...a, reach: reachByArea.get(a.title) }));
+  const story = youthStories[0];
 
   return (
     <>
-      <HybridHero reach={reach.total_reach} districtsCovered={reach.districts_covered} photo={home.heroPhoto} />
-      <UnionMapSection unions={unions} unionTotal={home.structureStats[0]?.value ?? "112"} />
+      {/* Slideshow: each photo full width, its text on a dark fade over the photo. */}
+      <div className="slideshow-wrap">
+        <DataSource kind="cms" detail='global "home": heroSlides' />
+        <HeroCarousel slides={slides} />
+      </div>
 
-      <section className="impact bg-cyan" aria-labelledby="impact-title">
-        <DataSource kind="crm" detail="/public/reach + /public/stats · first two numbers: CMS" />
-        <div className="impact__head">
-          <h2 className="h2" id="impact-title">
-            Our reach, counted from the field.
-          </h2>
-          <p>Figures update live from NUDIPU&apos;s programme records across every district we work in.</p>
-        </div>
-        <div className="stats">
+      {/* Who we are, in four boxes straight under the slideshow. */}
+      <section className="info-row" aria-label="Who we are">
+        <DataSource kind="cms" detail='global "about": intro, mission, vision' />
+        <ul className="info-boxes">
+          <li className="info-box info-box--deep">
+            <h2>Who we are</h2>
+            <p>An umbrella union of every category of disability in Uganda, formed in 1987.</p>
+            <Link href="/about">
+              Read our story <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+          <li className="info-box info-box--black">
+            <h2>Our mission</h2>
+            <p>{about.mission}</p>
+            <Link href="/about">
+              How we work <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+          <li className="info-box info-box--cyan">
+            <h2>Our vision</h2>
+            <p>{about.vision}</p>
+            <Link href="/about">
+              Our values <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+          <li className="info-box info-box--mist">
+            <h2>Our members</h2>
+            <p>
+              {home.structureStats[0]?.value} district unions and {home.structureStats[1]?.value} national organisations
+              of persons with disabilities.
+            </p>
+            <Link href="/members">
+              Members and structures <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      <section className="sec numbers-band" aria-labelledby="impact-title">
+        <DataSource kind="crm" detail="/public/reach + /public/stats · unions and organisations: CMS" />
+        <h2 className="sec-title" id="impact-title">
+          Our Impact
+        </h2>
+        <ul className="numbers">
           {stats.map((stat) => (
-            <p className="stat" key={stat.label}>
+            <li key={stat.label}>
               <strong>{stat.value}</strong>
               {stat.label}
-            </p>
-          ))}
-        </div>
-      </section>
-
-      <section className="wwd" aria-labelledby="wwd-title">
-        <DataSource kind="cms" detail='"programme-areas" · people reached: CRM /public/thematic-areas' />
-        <div className="sheet">
-          <div className="section-head">
-            <div className="stack">
-              <span className="eyebrow">What we do</span>
-              <h2 className="h2" id="wwd-title">
-                Rights you can see in daily life.
-              </h2>
-            </div>
-            <p>
-              At school, at work, at the clinic and in council: four programme areas that turn Uganda&apos;s
-              disability laws into change people feel.
-            </p>
-          </div>
-          <ProgrammeAreas areas={areasWithReach} />
-        </div>
-      </section>
-
-      <section className="section bg-navy" aria-labelledby="wcw-title">
-        <DataSource kind="cms" detail='"opportunities" (imported from nudipu.org) + "testimonies"' />
-        <div className="wcw">
-          <div className="wcw__intro">
-            <span className="pill pill--sun">We Can Work · Youth</span>
-            <h2 id="wcw-title">Your next opportunity starts here.</h2>
-            <p className="lead">
-              Jobs, internships, scholarships and training for young people with disabilities, checked and posted
-              by our youth team every week.
-            </p>
-            <div className="btn-row">
-              <Link className="btn btn--cyan" href="/youth#opportunities">
-                See all opportunities
-              </Link>
-              <Link className="btn btn--outline-light" href="/testimonies">
-                Read testimonies
-              </Link>
-            </div>
-          </div>
-          <ul className="opps">
-            {opportunities.map((opp) => (
-              <li key={opp.title}>
-                <Link className="opp" href={opp.href}>
-                  <span className="opp__type">{opp.type}</span>
-                  <span className="opp__body">
-                    <strong>{opp.title}</strong>
-                    <span>{opp.detail}</span>
-                  </span>
-                  <span className="opp__date">
-                    Closes <strong>{opp.closes}</strong>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <YouthStories stories={youthStories} />
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="news-title">
-        <DataSource kind="cms" detail='"news"' />
-        <div className="section-head">
-          <div className="stack">
-            <span className="eyebrow">Latest stories</span>
-            <h2 className="h2" id="news-title">
-              From the field and the floor of parliament.
-            </h2>
-          </div>
-          <Link className="text-link" href="/news">
-            All news <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        <div className="news">
-          <article className="news__feature">
-            {/* Photos from nudipu.org have no alt text yet, so without one the photo is decorative. */}
-            <div
-              className="photo"
-              {...(news.featured.imageAlt
-                ? { role: "img", "aria-label": news.featured.imageAlt }
-                : { "aria-hidden": true })}
-              style={news.featured.image ? { backgroundImage: `url(${news.featured.image})` } : undefined}
-            />
-            <p className="news__meta">
-              {news.featured.topic} <span>· {news.featured.date}</span>
-            </p>
-            <h3>
-              <Link href={news.featured.href}>{news.featured.title}</Link>
-            </h3>
-            <p>{news.featured.summary}</p>
-          </article>
-          <div className="news__list">
-            {news.others.map((story) => (
-              <Link className="side-story" href={story.href} key={story.title}>
-                <div
-                  className="photo"
-                  aria-hidden="true"
-                  style={story.image ? { backgroundImage: `url(${story.image})` } : undefined}
-                />
-                <div className="stack" style={{ gap: 10 }}>
-                  <p className="news__meta">
-                    {story.topic} <span>· {story.date}</span>
-                  </p>
-                  <h3>{story.title}</h3>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section bg-navy" aria-labelledby="aud-title">
-        <DataSource kind="cms" detail='global "home": audiences' />
-        <div className="audiences">
-          <div className="audiences__col">
-            <span className="eyebrow">Who we work with</span>
-            <h2 className="h2" id="aud-title">
-              A movement that works with all of us.
-            </h2>
-            <p className="lead">
-              Find the part of NUDIPU that&apos;s for you, whether you&apos;re a young person looking for work or a
-              partner funding change.
-            </p>
-            <div className="audience-list">
-              {home.audiences.map((audience, i) => (
-                <div key={audience.label}>
-                  <Link href={audience.href} aria-current={i === 0 ? "true" : undefined}>
-                    {audience.label} <span aria-hidden="true">→</span>
-                  </Link>
-                  {i === 0 && (
-                    <div className="audience-panel mobile-panel">
-                      <span className="tag">For young people</span>
-                      <strong>Jobs, scholarships, training and a community that has your back.</strong>
-                      <div className="row">
-                        <Link className="text-link" href="/youth#opportunities">
-                          Opportunities
-                        </Link>
-                        <Link className="text-link" href="/youth#stories">
-                          Youth stories
-                        </Link>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="audience-visual">
-            <span className="photo__caption">Photo: We Can Work youth graduate at work</span>
-            <div className="audience-panel">
-              <span className="tag">For young people</span>
-              <strong>Jobs, scholarships, training and a community that has your back.</strong>
-              <div className="row">
-                <Link className="text-link" href="/youth#opportunities">
-                  Opportunities
-                </Link>
-                <Link className="text-link" href="/youth#stories">
-                  Youth stories
-                </Link>
-                <Link className="text-link" href="/youth#gallery">
-                  Gallery
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section bg-mist" id="projects" aria-labelledby="proj-title">
-        <DataSource kind="crm" detail='/public/projects + CMS "project-pages"' />
-        <div className="section-head">
-          <div className="stack">
-            <span className="eyebrow">Our projects</span>
-            <h2 className="h2" id="proj-title">
-              Work under way across Uganda.
-            </h2>
-          </div>
-          <Link className="text-link" href="/projects">
-            All projects <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        {/* Photo cards: on hover or keyboard focus a card grows and shows its summary.
-            On touch screens the summary is always shown. */}
-        <ul className="project-cards">
-          {projects.map((project) => (
-            <li key={project.id}>
-              <Link className="hproj" href="/projects">
-                <div
-                  className="hproj__photo"
-                  aria-hidden="true"
-                  style={project.image ? { backgroundImage: `url(${project.image})` } : undefined}
-                />
-                <div className="hproj__content">
-                  <div className="hproj__tags">
-                    <span className="hproj__tag">{project.tag}</span>
-                    <span className="hproj__status">{project.status}</span>
-                  </div>
-                  <h3>{project.title}</h3>
-                  <div className="hproj__more">
-                    <div>
-                      <p>{project.summary}</p>
-                      <small>{project.meta}</small>
-                      <span className="hproj__cta" aria-hidden="true">
-                        See the project →
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="section" aria-labelledby="res-title">
+      <section className="sec" aria-labelledby="wwd-title">
+        <DataSource kind="cms" detail='"programme-areas" · people reached: CRM /public/thematic-areas' />
+        <h2 className="sec-title" id="wwd-title">
+          What We Do
+        </h2>
+        <p className="sec-sub">Four programme areas that turn Uganda&apos;s disability laws into change people feel.</p>
+        <ul className="tiles tiles--4">
+          {areas.map((area) => (
+            <li className="tile" key={area.id}>
+              <div className="tile__photo">
+                {area.image && (
+                  <Image
+                    src={area.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 900px) 100vw, 25vw"
+                    style={{ objectFit: "cover", objectPosition: area.imagePosition }}
+                  />
+                )}
+              </div>
+              <div className="tile__body">
+                <h3>{area.title}</h3>
+                {reachByArea.has(area.title) && (
+                  <p className="meta-label">{reachByArea.get(area.title)} people reached so far</p>
+                )}
+                <p>{area.body}</p>
+                <Link className="more-link" href={area.cta.href}>
+                  {area.cta.label} <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="sec sec--mist" aria-labelledby="wcw-title">
+        <DataSource kind="cms" detail='"opportunities" + "testimonies"' />
+        <div className="text-list">
+          <div className="text-list__intro">
+            <h2 className="sec-title sec-title--left" id="wcw-title">
+              Opportunities for Young People
+            </h2>
+            <p>
+              Jobs, internships, scholarships and training for young people with disabilities, checked and posted by
+              the We Can Work team every week.
+            </p>
+            {story && (
+              <figure className="quote-box">
+                <blockquote>
+                  <p>&ldquo;{story.quote}&rdquo;</p>
+                </blockquote>
+                <figcaption>
+                  <strong>{story.name}</strong>, {story.role}
+                </figcaption>
+              </figure>
+            )}
+            <div className="btn-row">
+              <Link className="btn btn--primary" href="/youth#opportunities">
+                See all opportunities
+              </Link>
+              <Link className="btn btn--outline" href="/testimonies">
+                Read testimonies
+              </Link>
+            </div>
+          </div>
+          <ul className="list-rows">
+            {opportunities.map((opp) => (
+              <li key={opp.title}>
+                <Link className="list-row" href={opp.href}>
+                  <span className="list-row__type">{opp.type}</span>
+                  <strong>{opp.title}</strong>
+                  <span>
+                    {opp.detail} · Closes {opp.closes}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="sec" aria-labelledby="news-title">
+        <DataSource kind="cms" detail='"news"' />
+        <h2 className="sec-title" id="news-title">
+          Latest News
+        </h2>
+        <ul className="tiles tiles--3">
+          {news.slice(0, 3).map((item) => (
+            <NewsTile story={item} key={item.slug} />
+          ))}
+        </ul>
+        <p className="sec-all">
+          <Link className="btn btn--outline" href="/news">
+            All news
+          </Link>
+        </p>
+      </section>
+
+      <section className="sec sec--mist" aria-labelledby="proj-title">
+        <DataSource kind="crm" detail="/public/projects" />
+        <h2 className="sec-title" id="proj-title">
+          Our Projects
+        </h2>
+        <ul className="tiles tiles--3">
+          {projects.map((project) => (
+            <li className="tile" key={project.id}>
+              <div className="tile__photo">
+                {project.image && (
+                  <Image src={project.image} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" style={{ objectFit: "cover" }} />
+                )}
+              </div>
+              <div className="tile__body">
+                <p className="meta-label">
+                  {project.tag} · {project.status}
+                </p>
+                <h3>
+                  <Link href={`/projects#project-${project.id}`}>{project.title}</Link>
+                </h3>
+                <p>{project.summary}</p>
+                <p className="meta-label">{project.meta}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="sec-all">
+          <Link className="btn btn--outline" href="/projects">
+            All projects
+          </Link>
+        </p>
+      </section>
+
+      <section className="sec" aria-labelledby="partners-title">
+        <DataSource kind="cms" detail='"partners" marked featured' />
+        <h2 className="sec-title" id="partners-title">
+          Our Partners
+        </h2>
+        <PartnerLogos partners={about.partners} />
+        <p className="sec-all">
+          <Link className="btn btn--outline" href="/partner">
+            Partner with us
+          </Link>
+        </p>
+      </section>
+
+      <section className="sec sec--mist" aria-labelledby="res-title">
         <DataSource kind="cms" detail='"resources" · newsletter: form, no service yet' />
         <div className="resnews">
           <div className="resnews__list">
-            <span className="eyebrow">Resource Centre</span>
-            <h2 id="res-title">Research, policy briefs and reports.</h2>
+            <h2 className="sec-title sec-title--left" id="res-title">
+              Resource Centre
+            </h2>
             <div className="res-rows">
               {resources.map((res) => (
                 <a className="res-row" href={res.href} key={res.title}>
@@ -300,23 +277,6 @@ export default async function HomePage() {
             </div>
           </div>
           <NewsletterForm />
-        </div>
-      </section>
-
-      <section className="cta-wrap" aria-labelledby="cta-title">
-        <DataSource kind="static" detail="fixed text" />
-        <div className="cta">
-          <span className="eyebrow">Get involved</span>
-          <h2 id="cta-title">Stand with persons with disabilities in Uganda.</h2>
-          <p>Fund a programme, partner on research, or find your next opportunity. Every route starts here.</p>
-          <div className="btn-row">
-            <Link className="btn btn--primary" href="/partner">
-              Partner with us
-            </Link>
-            <Link className="btn btn--navy" href="/youth#opportunities">
-              Find opportunities
-            </Link>
-          </div>
         </div>
       </section>
     </>
