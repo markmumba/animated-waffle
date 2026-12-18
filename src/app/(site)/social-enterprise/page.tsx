@@ -62,7 +62,7 @@ export default async function SocialEnterprisePage() {
         <ul className="info-boxes">
           {SERVICES.map((service, i) => (
             <li className={`info-box info-box--${BOX_COLOURS[i]}`} key={service.id}>
-              <h2>{service.title}</h2>
+              <p className="info-box__title">{service.title}</p>
               <p>{service.body}</p>
               <a href={`#${service.id}`}>
                 Find out more<span className="sr-only">: {service.title}</span> <span aria-hidden="true">→</span>

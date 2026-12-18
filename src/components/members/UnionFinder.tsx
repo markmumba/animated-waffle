@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { usePageFocus } from "@/lib/hooks";
 
 export type Union = { id: number; district: string; region: string };
 
@@ -18,6 +19,7 @@ export function UnionFinder({ unions, regions, total }: { unions: Union[]; regio
   const [region, setRegion] = useState(params.get("region") ?? "");
   const [query, setQuery] = useState({ district, region });
   const [page, setPage] = useState(0);
+  const { target, goTo } = usePageFocus<HTMLDivElement>(setPage);
 
   const q = query.district.trim().toLowerCase();
   const results = unions
@@ -65,7 +67,7 @@ export function UnionFinder({ unions, regions, total }: { unions: Union[]; regio
       </form>
 
       <div className="unions">
-        <div className="unions__head">
+        <div className="unions__head" ref={target} tabIndex={-1}>
           <strong role="status">
             {filtered
               ? `${results.length} ${results.length === 1 ? "union" : "unions"} found`
@@ -108,7 +110,7 @@ export function UnionFinder({ unions, regions, total }: { unions: Union[]; regio
                   className="page-num"
                   aria-current={i === page ? "page" : undefined}
                   aria-label={`Page ${i + 1}`}
-                  onClick={() => setPage(i)}
+                  onClick={() => goTo(i)}
                 >
                   {i + 1}
                 </button>
@@ -117,7 +119,7 @@ export function UnionFinder({ unions, regions, total }: { unions: Union[]; regio
                 type="button"
                 className="page-num"
                 disabled={page === pages - 1}
-                onClick={() => setPage((p) => Math.min(pages - 1, p + 1))}
+                onClick={() => goTo(Math.min(pages - 1, page + 1))}
               >
                 Next <span aria-hidden="true">→</span>
               </button>

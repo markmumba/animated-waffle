@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { NewsStory } from "@/lib/data/cms";
+import { usePageFocus } from "@/lib/hooks";
 import { NewsTile } from "@/components/news/NewsTile";
 
 const PAGE_SIZE = 9;
@@ -11,6 +12,7 @@ export function NewsBrowser({ stories }: { stories: NewsStory[] }) {
   const [topic, setTopic] = useState("All");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
+  const { target, goTo } = usePageFocus<HTMLUListElement>(setPage);
 
   const topics = ["All", ...[...new Set(stories.map((s) => s.topic))].sort()];
   const q = query.trim().toLowerCase();
@@ -66,7 +68,12 @@ export function NewsBrowser({ stories }: { stories: NewsStory[] }) {
       </p>
 
       {shown.length ? (
-        <ul className="tiles tiles--3">
+        <ul
+          className="tiles tiles--3"
+          ref={target}
+          tabIndex={-1}
+          aria-label={pages > 1 ? `Stories, page ${page + 1} of ${pages}` : "Stories"}
+        >
           {shown.map((s) => (
             <NewsTile story={s} key={s.slug} />
           ))}
@@ -81,7 +88,7 @@ export function NewsBrowser({ stories }: { stories: NewsStory[] }) {
             Showing {page * PAGE_SIZE + 1}–{page * PAGE_SIZE + shown.length} of {matches.length} stories
           </span>
           <div className="row">
-            <button className="page-num" type="button" disabled={page === 0} onClick={() => setPage(page - 1)}>
+            <button className="page-num" type="button" disabled={page === 0} onClick={() => goTo(page - 1)}>
               <span aria-hidden="true">←</span> Previous
             </button>
             {Array.from({ length: pages }, (_, i) => i)
@@ -93,12 +100,12 @@ export function NewsBrowser({ stories }: { stories: NewsStory[] }) {
                   type="button"
                   aria-current={i === page ? "page" : undefined}
                   aria-label={`Page ${i + 1}`}
-                  onClick={() => setPage(i)}
+                  onClick={() => goTo(i)}
                 >
                   {i + 1}
                 </button>
               ))}
-            <button className="page-num" type="button" disabled={page === pages - 1} onClick={() => setPage(page + 1)}>
+            <button className="page-num" type="button" disabled={page === pages - 1} onClick={() => goTo(page + 1)}>
               Next <span aria-hidden="true">→</span>
             </button>
           </div>
