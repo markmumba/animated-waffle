@@ -79,8 +79,10 @@ export default async function AccessibilityPage() {
           <h3>How we checked</h3>
           <p>
             In {lastChecked} we tested the site&apos;s main pages with an automated tool (axe), at computer and phone
-            sizes, and fixed the problems it found. Automated tools miss many problems. The site still needs testing
-            with screen readers, and by NUDIPU members with different disabilities.
+            sizes, and fixed the problems it found. We also went through every page with a keyboard alone, and checked
+            that controls, headings and updates are labelled for screen readers. Automated tools miss many problems.
+            The site still needs testing with screen readers themselves, and by NUDIPU members with different
+            disabilities.
           </p>
         </div>
       </section>

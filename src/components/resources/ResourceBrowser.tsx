@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
+import { usePageFocus } from "@/lib/hooks";
 import type { Resource } from "@/lib/data/cms";
 
 const PAGE_SIZE = 8;
@@ -20,7 +21,7 @@ export function ResourceBrowser({ resources, newsletterCount }: { resources: Res
   const [year, setYear] = useState("");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
-  const results = useRef<HTMLHeadingElement>(null);
+  const { target: results, goTo } = usePageFocus<HTMLHeadingElement>(setPage);
 
   const years = [...new Set(resources.map((r) => r.year))].sort((a, b) => b - a);
   const q = query.trim().toLowerCase();
@@ -169,7 +170,7 @@ export function ResourceBrowser({ resources, newsletterCount }: { resources: Res
                     type="button"
                     aria-current={i === page ? "page" : undefined}
                     aria-label={`Page ${i + 1}`}
-                    onClick={() => setPage(i)}
+                    onClick={() => goTo(i)}
                   >
                     {i + 1}
                   </button>

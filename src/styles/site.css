@@ -3,7 +3,8 @@
    Contrast rule: cyan #1FB5EC only ever carries black text; white text sits on var(--deep) or black. */
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* scroll-padding keeps a focused element, or an anchor target, clear of the sticky header (WCAG 2.4.11) */
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
@@ -24,6 +25,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 /* Two-tone focus ring: a black inner edge for light backgrounds, a cyan outline for dark ones */
 :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; box-shadow: var(--focus-inner); }
+/* Places focus is moved to by script (main after the skip link, results after paging) are not controls: no ring */
+[tabindex="-1"]:focus { outline: 0; box-shadow: none; }
 .skip-link {
   position: absolute; left: 16px; top: 0; transform: translateY(-110%); z-index: 50;
   padding: var(--space-3) var(--space-4-5); background: var(--cyan); color: var(--black);

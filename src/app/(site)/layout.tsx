@@ -43,7 +43,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         </a>
         <UtilityBar />
         <SiteHeader mainNav={mainNav} donateHref={donateHref} />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <SiteFooter />
       </body>
     </html>

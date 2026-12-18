@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { ProjectSummary } from "@/lib/data/cms";
+import { usePageFocus } from "@/lib/hooks";
 
 const PAGE_SIZE = 6;
 const STATUSES = ["Ongoing", "Completed", "All"] as const;
@@ -17,6 +18,7 @@ export function ProjectBrowser({ projects }: { projects: ProjectSummary[] }) {
   const [region, setRegion] = useState("");
   const [district, setDistrict] = useState("");
   const [page, setPage] = useState(0);
+  const { target, goTo } = usePageFocus<HTMLUListElement>(setPage);
 
   // A link to /projects#project-12 opens the tab and page that project is on.
   useEffect(() => {
@@ -175,7 +177,12 @@ export function ProjectBrowser({ projects }: { projects: ProjectSummary[] }) {
       )}
 
       {shown.length > 0 ? (
-        <ul className="tiles tiles--3">
+        <ul
+          className="tiles tiles--3"
+          ref={target}
+          tabIndex={-1}
+          aria-label={pages > 1 ? `Projects, page ${page + 1} of ${pages}` : "Projects"}
+        >
           {shown.map((p) => (
             <li className="tile" id={`project-${p.id}`} key={p.id}>
               <div className="tile__photo">
@@ -214,7 +221,7 @@ export function ProjectBrowser({ projects }: { projects: ProjectSummary[] }) {
                 className="page-num"
                 aria-current={i === page ? "page" : undefined}
                 aria-label={`Page ${i + 1}`}
-                onClick={() => setPage(i)}
+                onClick={() => goTo(i)}
               >
                 {i + 1}
               </button>
@@ -223,7 +230,7 @@ export function ProjectBrowser({ projects }: { projects: ProjectSummary[] }) {
               type="button"
               className="page-num"
               disabled={page === pages - 1}
-              onClick={() => setPage((n) => Math.min(pages - 1, n + 1))}
+              onClick={() => goTo(Math.min(pages - 1, page + 1))}
             >
               Next <span aria-hidden="true">→</span>
             </button>
