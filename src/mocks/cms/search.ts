@@ -18,5 +18,6 @@ export const searchablePages: { title: string; href: string; summary: string; ke
   { title: "Partner with us", href: "/partner", summary: "Fund a programme, plan research or make your organisation inclusive.", keywords: "donor funding sponsor collaborate support research" },
   { title: "Donate", href: "/donate", summary: "Give to NUDIPU by MTN MoMo Pay.", keywords: "give giving money mobile money support gift fundraising" },
   { title: "Whistle Blower", href: "/whistleblower", summary: "Report fraud, abuse or misconduct in confidence. You don't have to give your name.", keywords: "complaint complain corruption harassment safeguarding anonymous violence" },
+  { title: "Accessibility options and statement", href: "/accessibility", summary: "Change the text size, contrast, spacing and movement, and see what we still need to fix.", keywords: "bigger larger text font size zoom colour contrast dyslexia motion animation screen reader blind low vision keyboard wcag" },
   { title: "Contact us", href: "/contact", summary: "Phone, email, address and opening hours of the national office in Kampala.", keywords: "telephone number location map directions office help" },
 ];

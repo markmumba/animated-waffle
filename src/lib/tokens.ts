@@ -26,7 +26,7 @@ export function readTokens(): TokenGroup[] {
   return groups;
 }
 
-/** All tokens by name, e.g. map.get("--navy")?.value === "#0A2433". */
+/** All tokens by name, e.g. map.get("--black")?.value === "#111111". */
 export function tokenMap(groups: TokenGroup[]) {
   return new Map(groups.flatMap((g) => g.tokens.map((t) => [t.name, t] as const)));
 }

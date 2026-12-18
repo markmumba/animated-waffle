@@ -7,6 +7,7 @@
  * connecting Payload means changing these function bodies and nothing else.
  */
 import * as about from "@/mocks/cms/about";
+import * as accessibility from "@/mocks/cms/accessibility";
 import * as enterprise from "@/mocks/cms/enterprise";
 import * as home from "@/mocks/cms/home";
 import * as media from "@/mocks/cms/media";
@@ -23,7 +24,7 @@ import wpResources from "@/mocks/cms/wp/resources.json";
 import wpNewsletters from "@/mocks/cms/wp/newsletters.json";
 import { getProjects } from "./crm";
 
-export type { HeroPhoto, ProgrammeArea } from "@/mocks/cms/home";
+export type { HeroPhoto, HeroSlide, ProgrammeArea } from "@/mocks/cms/home";
 export type { NavLink } from "@/mocks/cms/site";
 export type { Person } from "@/mocks/cms/about";
 export type { Partner } from "@/mocks/cms/partner";
@@ -34,8 +35,12 @@ export async function getHomeContent() {
   return {
     heroPhoto: home.heroPhoto,
     structureStats: home.structureStats,
-    audiences: home.audiences,
   };
+}
+
+/** Payload global "home": the slides of the homepage slideshow. */
+export async function getHeroSlides() {
+  return home.heroSlides;
 }
 
 /** Payload collection "programme-areas". */
@@ -87,6 +92,23 @@ export async function getAboutContent() {
     staffTeams: [...new Set(people.map((person) => person.team))]
       .filter((team) => !LEADERSHIP_TEAMS.includes(team))
       .map((team) => ({ team, people: people.filter((person) => person.team === team) })),
+  };
+}
+
+/** Payload global "accessibility", with the known gaps counted from the content itself. */
+export async function getAccessibilityContent() {
+  const photos = wpNews.flatMap((n) => [
+    ...(n.image ? [n.image.alt] : []),
+    ...(n.blocks as Block[]).flatMap((b) => (b.type === "image" ? [b.alt] : [])),
+  ]);
+  return {
+    ...accessibility,
+    videos: {
+      total: media.videos.length,
+      signed: media.videos.filter((v) => v.signed).length,
+      captioned: media.videos.filter((v) => v.captioned).length,
+    },
+    newsPhotos: { total: photos.length, undescribed: photos.filter((alt) => !alt).length },
   };
 }
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Leadership } from "@/components/about/Leadership";
 import { DataSource } from "@/components/DataSource";
+import { PageBanner } from "@/components/PageBanner";
 import { PartnerLogos } from "@/components/partner/PartnerLogos";
 import { getAboutContent } from "@/lib/data/cms";
 import "@/styles/about.css";
@@ -18,85 +19,63 @@ export default async function AboutPage() {
 
   return (
     <>
-      <section className="ahero" aria-labelledby="a-title">
-        <DataSource kind="static" detail="intro text" />
-        <div className="ahero__copy">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link> / <span aria-current="page">About us</span>
-          </nav>
-          <span className="eyebrow">About NUDIPU</span>
-          <h1 className="h1" id="a-title">
-            Run by persons with disabilities, for persons with disabilities.
-          </h1>
-          <p className="lead">
-            The National Union of Disabled Persons of Uganda has brought every category of disability under one roof
-            since 1987. Our members lead the union at every level, from the village to the national council.
-          </p>
-          <div className="btn-row">
-            <Link className="btn btn--primary" href="/members">
-              See our structure
-            </Link>
-            <a className="btn btn--outline" href="#leadership">
-              Meet the leadership
-            </a>
-          </div>
-        </div>
-        <div
-          className="ahero__photo photo"
-          role="img"
-          aria-label="NUDIPU staff and partners, some using wheelchairs, at an inclusion forum in Kampala"
-        >
-          <span className="photo__caption">NUDIPU and partners, Kampala</span>
-        </div>
-      </section>
+      <PageBanner
+        title="About us"
+        intro="Run by persons with disabilities, for persons with disabilities, since 1987."
+        photo={{
+          src: "/images/nudipu-group.jpg",
+          alt: "NUDIPU staff and partners, some using wheelchairs, at an inclusion forum in Kampala",
+          position: "center 40%",
+        }}
+      />
 
-      <section className="section--tight" style={{ paddingTop: 0 }} aria-label="Vision, mission and values">
+      <section className="info-row" aria-label="Vision, mission and values">
         <DataSource kind="cms" detail='global "about"' />
-        <div className="vmv">
-          <article className="v">
+        <ul className="info-boxes info-boxes--3">
+          <li className="info-box info-box--deep">
             <h2>Our vision</h2>
             <p>{vision}</p>
-          </article>
-          <article className="m">
+          </li>
+          <li className="info-box info-box--black">
             <h2>Our mission</h2>
             <p>{mission}</p>
-          </article>
-          <article className="val">
+          </li>
+          <li className="info-box info-box--cyan">
             <h2>Our values</h2>
-            <ul>
+            <ul className="info-box__list">
               {values.map((value) => (
                 <li key={value}>{value}</li>
               ))}
             </ul>
-          </article>
-        </div>
+          </li>
+        </ul>
       </section>
 
-      <section className="section" aria-labelledby="w-title">
+      <section className="sec" aria-labelledby="who-title">
         <DataSource kind="cms" detail='global "about": intro, beliefs, priorities' />
-        <div className="who">
-          <div className="who__intro">
-            <span className="eyebrow">Who we are</span>
-            <h2 className="h2--sm" id="w-title">
-              One union for every disability.
+        <div className="text-list">
+          <div className="text-list__intro">
+            <h2 className="sec-title sec-title--left" id="who-title">
+              Who We Are
             </h2>
             {intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            <h3>What we believe</h3>
+            <h3 className="about-sub">What we believe</h3>
             <ul className="beliefs">
               {beliefs.map((belief) => (
                 <li key={belief}>{belief}</li>
               ))}
             </ul>
           </div>
-          <div className="who__plan">
-            <h3>Our priorities, 2025 to 2029</h3>
-            <ol className="priorities">
-              {priorities.map((item) => (
-                <li key={item.title}>
-                  <h4>{item.title}</h4>
-                  <p>{item.body}</p>
+          <div>
+            <h3 className="about-sub">Our priorities, 2025 to 2029</h3>
+            <ol className="list-rows">
+              {priorities.map((item, i) => (
+                <li className="list-row" key={item.title}>
+                  <span className="list-row__type">Priority {i + 1}</span>
+                  <strong>{item.title}</strong>
+                  <span>{item.body}</span>
                 </li>
               ))}
             </ol>
@@ -104,19 +83,12 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="section bg-navy" aria-labelledby="h-title">
+      <section className="sec sec--deep" aria-labelledby="history-title">
         <DataSource kind="cms" detail='global "about": timeline' />
-        <div className="section-head" style={{ marginBottom: "var(--space-14)" }}>
-          <div className="stack">
-            <span className="eyebrow">Our story</span>
-            <h2 className="h2--sm" id="h-title">
-              Nearly four decades of change.
-            </h2>
-          </div>
-          <Link className="text-link" href="/resources">
-            Read our history in full <span aria-hidden="true">→</span>
-          </Link>
-        </div>
+        <h2 className="sec-title" id="history-title">
+          Our History
+        </h2>
+        <p className="sec-sub">Nearly four decades of change, led by persons with disabilities.</p>
         <ol className="timeline">
           {timeline.map((event) => (
             <li key={event.year}>
@@ -126,104 +98,102 @@ export default async function AboutPage() {
             </li>
           ))}
         </ol>
+        <p className="sec-all">
+          <Link className="btn btn--outline-light" href="/resources">
+            Read our history in full
+          </Link>
+        </p>
       </section>
 
-      <section className="section" aria-labelledby="g-title">
+      <section className="sec sec--mist" aria-labelledby="gov-title">
         <DataSource kind="cms" detail='global "about": governance' />
-        <div className="gov">
-          <div className="gov__intro">
-            <span className="eyebrow">How we&apos;re governed</span>
-            <h2 className="h2--sm" id="g-title">
-              Members elect their leaders at every level.
+        <div className="text-list">
+          <div className="text-list__intro">
+            <h2 className="sec-title sec-title--left" id="gov-title">
+              How We&apos;re Governed
             </h2>
             <p>
-              Decisions flow up from members in their villages and districts. Each level elects its own committee, with
-              seats for women and young people.
+              Members elect their leaders at every level. Decisions flow up from members in their villages and
+              districts, and each level elects its own committee, with seats for women and young people.
             </p>
-            <Link className="text-link" href="/members#find">
-              Find your district union <span aria-hidden="true">→</span>
-            </Link>
+            <div className="btn-row">
+              <Link className="btn btn--primary" href="/members#find">
+                Find your district union
+              </Link>
+            </div>
           </div>
-          <ol className="tiers">
-            {governanceTiers.map((tier) => (
-              <li key={tier.title}>
-                <div>
-                  <h3>{tier.title}</h3>
-                  <p>{tier.body}</p>
-                </div>
+          <ol className="list-rows">
+            {governanceTiers.map((tier, i) => (
+              <li className="list-row" key={tier.title}>
+                <span className="list-row__type">Level {i + 1}</span>
+                <strong>{tier.title}</strong>
+                <span>{tier.body}</span>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="section bg-mist" id="leadership" aria-labelledby="l-title">
+      <section className="sec" id="leadership" aria-labelledby="lead-title">
         <DataSource kind="cms" detail='"people"' />
-        <div className="section-head" style={{ marginBottom: "var(--space-6)" }}>
-          <div className="stack">
-            <span className="eyebrow">Leadership</span>
-            <h2 className="h2--sm" id="l-title">
-              The people leading the union.
-            </h2>
-          </div>
-          <Link className="text-link" href="/team">
-            Meet the whole team <span aria-hidden="true">→</span>
-          </Link>
-        </div>
+        <h2 className="sec-title" id="lead-title">
+          Our Leadership
+        </h2>
         <Leadership people={leadership} />
-      </section>
-
-      <section className="section" aria-labelledby="pt-title">
-        <DataSource kind="cms" detail='"partners"' />
-        <div className="section-head" style={{ marginBottom: "var(--space-8)" }}>
-          <div className="stack">
-            <span className="eyebrow">Partners</span>
-            <h2 className="h2--sm" id="pt-title">
-              Who we work with.
-            </h2>
-          </div>
-          <Link className="text-link" href="/partner#partners">
-            See all our partners <span aria-hidden="true">→</span>
+        <p className="sec-all">
+          <Link className="btn btn--outline" href="/team">
+            Meet the whole team
           </Link>
-        </div>
-        <PartnerLogos partners={partners} />
+        </p>
       </section>
 
-      <section className="section bg-mist" id="accountability" aria-labelledby="ac-title">
+      <section className="sec sec--mist" aria-labelledby="partners-title">
+        <DataSource kind="cms" detail='"partners"' />
+        <h2 className="sec-title" id="partners-title">
+          Our Partners
+        </h2>
+        <PartnerLogos partners={partners} />
+        <p className="sec-all">
+          <Link className="btn btn--outline" href="/partner#partners">
+            See all our partners
+          </Link>
+        </p>
+      </section>
+
+      <section className="sec" id="accountability" aria-labelledby="acc-title">
         <DataSource kind="cms" detail='global "about": accountability' />
-        <div className="section-head" style={{ marginBottom: "var(--space-8)" }}>
-          <div className="stack">
-            <span className="eyebrow">Accountability</span>
-            <h2 className="h2--sm" id="ac-title">
-              Open about our work and our money.
-            </h2>
-          </div>
-        </div>
-        <div className="account">
+        <h2 className="sec-title" id="acc-title">
+          Accountability
+        </h2>
+        <p className="sec-sub">Open about our work and our money.</p>
+        <ul className="tiles tiles--3">
           {accountability.map((item) => (
-            <Link href={item.href} key={item.title}>
-              <span className="tag">{item.tag}</span>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-              <span className="text-link">
-                {item.link} <span aria-hidden="true">→</span>
-              </span>
-            </Link>
+            <li className="tile" key={item.title}>
+              <div className="tile__body">
+                <p className="meta-label">{item.tag}</p>
+                <h3>
+                  <Link href={item.href}>{item.title}</Link>
+                </h3>
+                <p>{item.body}</p>
+                <span className="more-link">
+                  {item.link} <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="cta-wrap" aria-labelledby="cta-title">
         <DataSource kind="static" detail="fixed text" />
         <div className="cta">
-          <span className="eyebrow">Get involved</span>
-          <h2 id="cta-title">Join the union in your district.</h2>
+          <h2 id="cta-title">Join the union in your district</h2>
           <p>Membership is open to every person with a disability in Uganda, through your district union.</p>
           <div className="btn-row">
             <Link className="btn btn--primary" href="/members#find">
               Find your district union
             </Link>
-            <Link className="btn btn--navy" href="/donate">
+            <Link className="btn btn--outline" href="/donate">
               Support our work
             </Link>
           </div>

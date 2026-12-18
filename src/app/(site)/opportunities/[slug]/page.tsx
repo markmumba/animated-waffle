@@ -17,6 +17,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return o ? { title: o.title, description: o.summary } : {};
 }
 
+/**
+ * Every part of this page depends on the slug, so there is no shared shell worth prefetching.
+ * The page blocks on navigation instead of streaming behind Suspense, which would leave the
+ * article hidden until JavaScript runs (node_modules/next/dist/docs/messages/instant-shell-url-data.md).
+ */
+export const instant = false;
+
 export default async function OpportunityPage({ params }: Props) {
   const o = await getOpportunity((await params).slug);
   if (!o) notFound();
@@ -30,7 +37,10 @@ export default async function OpportunityPage({ params }: Props) {
           <span aria-current="page">{o.type}</span>
         </nav>
         <span className="meta">
-          {o.type} <span>· Posted <time dateTime={o.date}>{o.postedLabel}</time></span>
+          {o.type}{" "}
+          <span>
+            · Posted <time dateTime={o.date}>{o.postedLabel}</time>
+          </span>
         </span>
         <h1 id="opp-title">{o.title}</h1>
         <dl className="oppfacts">

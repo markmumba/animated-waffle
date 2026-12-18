@@ -3,9 +3,11 @@ import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { UtilityBar } from "@/components/layout/UtilityBar";
+import { APPLY_SAVED_SETTINGS } from "@/lib/accessibility";
 import { getSiteSettings } from "@/lib/data/cms";
 import "@/styles/tokens.css";
 import "@/styles/site.css";
+import "@/styles/accessibility-modes.css";
 
 // Atkinson Hyperlegible Next: designed by the Braille Institute for low-vision readers.
 const atkinson = Atkinson_Hyperlegible_Next({
@@ -30,7 +32,11 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
   // CMS: Payload global "site" (navigation, contact details, footer links).
   const { mainNav, donateHref } = getSiteSettings();
   return (
-    <html lang="en" className={atkinson.variable}>
+    // The script below adds data attributes to <html> before React starts.
+    <html lang="en" className={atkinson.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: APPLY_SAVED_SETTINGS }} />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Skip to main content

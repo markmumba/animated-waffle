@@ -18,7 +18,7 @@ export function NewsletterForm() {
     // method="post" keeps the address out of the page URL if JavaScript has not loaded.
     <form className="newsletter bg-cyan" id="newsletter" method="post" onSubmit={onSubmit}>
       <div className="stack" style={{ gap: 14 }}>
-        <span className="tag" style={{ color: "var(--navy)" }}>
+        <span className="tag" style={{ color: "var(--black)" }}>
           NUDIPU Newsletter
         </span>
         <h2>News from the movement, every quarter.</h2>
@@ -28,7 +28,7 @@ export function NewsletterForm() {
         <label htmlFor="nl-email">Email address</label>
         <div className="search">
           <input id="nl-email" name="email" type="email" required placeholder="you@example.com" autoComplete="email" />
-          <button className="btn btn--navy btn--sm" type="submit">
+          <button className="btn btn--black btn--sm" type="submit">
             Subscribe
           </button>
         </div>

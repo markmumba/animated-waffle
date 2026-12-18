@@ -32,7 +32,7 @@ export function SubscribeForm() {
           <input type="radio" name="format" value="plain" /> Plain-text email for screen readers
         </label>
       </fieldset>
-      <button className="btn btn--cyan" type="submit">
+      <button className="btn btn--primary" type="submit">
         Subscribe
       </button>
       <p role="status" className="subscribe__status">

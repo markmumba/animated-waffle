@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DataSource } from "@/components/DataSource";
+import { NewsTile } from "@/components/news/NewsTile";
+import { PageTitle } from "@/components/PageTitle";
 import { NewsBrowser } from "@/components/news/NewsBrowser";
 import { getNewsList, getNewsletters, getResources, getSiteSettings } from "@/lib/data/cms";
 import "@/styles/news.css";
@@ -10,80 +12,53 @@ export const metadata: Metadata = {
   description: "News and stories from NUDIPU, district unions and partners across Uganda, with press statements and newsletters.",
 };
 
-const bg = (src?: string) => (src ? { backgroundImage: `url(${src})` } : undefined);
-
 export default async function NewsPage() {
   const [stories, resources, newsletters] = await Promise.all([getNewsList(), getResources(), getNewsletters()]);
   const { contact, telHref } = getSiteSettings();
-  const [lead, ...rest] = stories;
-  const side = rest.slice(0, 3);
+  // The wide lead tile needs a photo: lead with the newest story that has one.
+  const lead = stories.find((s) => s.image) ?? stories[0];
+  const side = stories.filter((s) => s !== lead).slice(0, 3);
   const press = resources.filter((r) => r.type === "Press release");
 
   return (
     <>
-      <header className="nhead">
-        <div>
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link> / <span aria-current="page">News</span>
-          </nav>
-          <h1 className="h1">News and stories</h1>
-        </div>
-        <p className="nhead__intro">
-          {stories.length} stories from the field, Parliament and our partners, newest first.
-        </p>
-      </header>
+      <PageTitle
+        title="News"
+        intro={`${stories.length} stories from the field, Parliament and our partners, newest first.`}
+      />
 
-      <section className="top" aria-label="Top stories">
+      <section className="sec" aria-labelledby="latest-title">
         <DataSource kind="cms" detail='"news" · imported from nudipu.org' />
-        <Link className="lead-story" href={lead.href}>
-          <div className="photo" aria-hidden="true" style={bg(lead.image?.src)} />
-          <span className="meta">
-            {lead.topic} <span>· {lead.dateLabel} · {lead.readMinutes} min read</span>
-          </span>
-          <h2>{lead.title}</h2>
-          <p>{lead.summary}</p>
-        </Link>
-        <div className="top__side">
-          <h2>Also in the news</h2>
+        <h2 className="sec-title" id="latest-title">
+          Latest News
+        </h2>
+        <NewsTile story={lead} wide as="article" />
+        <ul className="tiles tiles--3 news-side">
           {side.map((s) => (
-            <Link className="mini" href={s.href} key={s.slug}>
-              <div className="photo" aria-hidden="true" style={bg(s.image?.src)} />
-              <div>
-                <span className="meta">
-                  {s.topic} <span>· {s.dateLabel}</span>
-                </span>
-                <h3>{s.title}</h3>
-              </div>
-            </Link>
+            <NewsTile story={s} key={s.slug} />
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section className="section bg-mist nall" aria-labelledby="all-title">
-        <div className="section-head">
-          <div className="stack">
-            <span className="eyebrow">All stories</span>
-            <h2 className="h2--sm" id="all-title">
-              Latest from across Uganda.
-            </h2>
-          </div>
-          <Link className="text-link" href="/media">
-            Watch our videos <span aria-hidden="true">→</span>
-          </Link>
-        </div>
+      <section className="sec sec--mist" aria-labelledby="all-title">
+        <h2 className="sec-title" id="all-title">
+          All Stories
+        </h2>
         <NewsBrowser stories={stories} />
+        <p className="sec-all">
+          <Link className="btn btn--outline" href="/media">
+            Watch our videos
+          </Link>
+        </p>
       </section>
 
-      <section className="section bg-navy" aria-label="Press statements and newsletters">
+      <section className="sec" aria-label="Press statements and newsletters">
         <DataSource kind="cms" detail='"resources" (press releases) + "newsletters"' />
         <div className="split">
           <div>
-            <div className="sub-head">
-              <h2 id="pr-title">Press statements</h2>
-              <Link className="text-link" href="/resources">
-                Resource Centre <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+            <h2 className="sec-title sec-title--left" id="pr-title">
+              Press Statements
+            </h2>
             <ul className="press" aria-labelledby="pr-title">
               {press.map((r) => (
                 <li key={r.slug}>
@@ -100,14 +75,14 @@ export default async function NewsPage() {
                 </li>
               ))}
             </ul>
+            <Link className="more-link" href="/resources">
+              Resource Centre <span aria-hidden="true">→</span>
+            </Link>
           </div>
           <div>
-            <div className="sub-head">
-              <h2 id="nl-title">Newsletters</h2>
-              <Link className="text-link" href="/resources#newsletter">
-                All {newsletters.length} issues <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+            <h2 className="sec-title sec-title--left" id="nl-title">
+              Newsletters
+            </h2>
             <ul className="press" aria-labelledby="nl-title">
               {newsletters.slice(0, 4).map((n) => (
                 <li key={n.id}>
@@ -121,24 +96,28 @@ export default async function NewsPage() {
                 </li>
               ))}
             </ul>
+            <Link className="more-link" href="/resources#newsletter">
+              All {newsletters.length} issues <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="section--tight" id="media" aria-labelledby="md-title">
+      <section className="cta-wrap" id="media" aria-labelledby="md-title">
         <DataSource kind="cms" detail='global "site": contact details' />
-        <div className="media">
-          <div>
-            <span className="eyebrow">For journalists</span>
-            <h2 id="md-title">Media enquiries</h2>
-            <p>
-              For interviews, comment or photos, contact our communications team. We can arrange interpreters and
-              accessible venues.
-            </p>
-          </div>
-          <div className="media__contact">
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            <a href={telHref(contact.phones[0])}>{contact.phones[0]}</a>
+        <div className="cta">
+          <h2 id="md-title">Media enquiries</h2>
+          <p>
+            For interviews, comment or photos, contact our communications team. We can arrange interpreters and
+            accessible venues.
+          </p>
+          <div className="btn-row">
+            <a className="btn btn--primary" href={`mailto:${contact.email}`}>
+              Email {contact.email}
+            </a>
+            <a className="btn btn--outline" href={telHref(contact.phones[0])}>
+              Call {contact.phones[0]}
+            </a>
           </div>
         </div>
       </section>

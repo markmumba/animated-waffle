@@ -1,26 +1,7 @@
 /* Social enterprise page (NUDIPU Forever Limited) */
 .ent-anchor { scroll-margin-top: var(--nav-total); }
 
-.ent-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); padding: var(--space-14) var(--pad); }
-.ent-head__copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); max-width: 760px; }
-.ent-head .lead { max-width: 58ch; font-size: var(--text-xl); }
-.ent-head__logo { flex: 0 1 380px; padding: var(--space-10); border-radius: var(--radius-3xl); background: var(--white); }
-.ent-head__logo img { display: block; width: 100%; height: auto; }
-
-/* Jump links to the four services */
-.ent-services { padding-top: var(--space-12); padding-bottom: 0; }
-.ent-services ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); }
-.ent-services a { display: flex; flex-direction: column; gap: var(--space-2); height: 100%; padding-top: var(--space-5); border-top: 3px solid var(--navy); color: var(--navy); text-decoration: none; }
-.ent-services a:hover { border-top-color: var(--cyan); }
-.ent-services a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-.ent-services strong { font-size: var(--text-xl); line-height: var(--leading-snug); }
-.ent-services span { font-size: var(--text-md); line-height: var(--leading-normal); color: var(--body); }
-
-/* Intro on the left, detail on the right: consultancy, loans */
-.ent-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--space-16); align-items: start; }
-.ent-split__intro { display: flex; flex-direction: column; gap: var(--space-5); }
-.ent-split__intro p { font-size: var(--text-lg); line-height: var(--leading-prose); color: var(--body); }
-
+/* Consultancy: the services as an accordion */
 .ent-accordion details { border-top: 1px solid var(--rule); }
 .ent-accordion details:last-child { border-bottom: 1px solid var(--rule); }
 .ent-accordion summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 44px; padding: var(--space-5) 0; cursor: pointer; list-style: none; }
@@ -41,38 +22,32 @@
 
 .ent-loans { display: flex; flex-direction: column; gap: var(--space-5); }
 .ent-loans ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
-.ent-loans li { padding: var(--space-5) var(--space-6); border-radius: var(--radius-lg); background: var(--mist); font-size: var(--text-lg); line-height: var(--leading-snug); font-weight: var(--weight-bold); }
+.ent-loans li { padding: var(--space-5) var(--space-6); border-radius: var(--radius-sm); background: var(--mist); font-size: var(--text-lg); line-height: var(--leading-snug); font-weight: var(--weight-bold); }
 .ent-loans p { font-size: var(--text-md); line-height: var(--leading-prose); color: var(--body); }
 
 .ent-events { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: var(--space-10); }
-.ent-events h3 { font-size: var(--text-xl); line-height: var(--leading-snug); color: var(--white); }
-.ent-events p { margin-top: var(--space-2); font-size: var(--text-md); line-height: var(--leading-normal); color: var(--on-navy); }
+.ent-events h3 { font-size: var(--text-xl); line-height: var(--leading-snug); }
+.ent-events p { margin-top: var(--space-2); font-size: var(--text-md); line-height: var(--leading-normal); color: var(--on-dark-strong); }
 
 .ent-clients { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8); }
 .ent-clients h3 { font-size: var(--text-lg); line-height: var(--leading-snug); }
 .ent-clients p { margin-top: var(--space-2); font-size: var(--text-md); line-height: var(--leading-normal); color: var(--body); }
-.ent-about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-10); margin: var(--space-14) 0 0; padding: var(--space-10); border-radius: var(--radius-2xl); background: var(--mist); }
+/* The company: logo beside its vision, mission and values */
+.ent-about { display: flex; align-items: center; gap: var(--space-10); margin: var(--space-14) 0 0; padding: var(--space-10); border-radius: var(--radius-sm); background: var(--mist); }
+.ent-about img { width: 160px; height: auto; flex-shrink: 0; padding: var(--space-3); border-radius: var(--radius-sm); background: var(--white); }
+.ent-about dl { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-10); margin: 0; }
 .ent-about dt { font-size: var(--text-lg); font-weight: var(--weight-bold); color: var(--deep); }
 .ent-about dd { margin: var(--space-2) 0 0; font-size: var(--text-md); line-height: var(--leading-prose); }
 .cta .ent-email { max-width: 100%; font-weight: var(--weight-bold); overflow-wrap: anywhere; }
 
 @media (max-width: 1280px) {
-  .ent-head, .ent-split { gap: var(--space-10); }
   .ent-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-  .ent-head { flex-direction: column; align-items: stretch; gap: var(--space-7); padding: var(--space-8) var(--pad) var(--space-10); }
-  .ent-head__copy { align-items: stretch; gap: var(--space-4); }
-  .ent-head .lead { font-size: var(--text-body); }
-  .ent-head__logo { flex: none; align-self: center; width: 220px; padding: var(--space-5); border-radius: var(--radius-xl); }
-  .ent-services { padding-top: var(--space-8); }
-  .ent-services ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
-  .ent-services strong { font-size: var(--text-lg); }
-  .ent-split { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-  .ent-split__intro { gap: var(--space-4); }
-  .ent-split__intro p { font-size: var(--text-body); }
   .ent-accordion ul { padding-right: 0; }
-  .ent-devices, .ent-clients, .ent-events, .ent-about { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .ent-devices, .ent-clients, .ent-events, .ent-about dl { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .ent-about { flex-direction: column; align-items: flex-start; }
+  .ent-about img { width: 120px; }
   .ent-loans li { padding: var(--space-4); font-size: var(--text-md); }
-  .ent-about { margin-top: var(--space-10); padding: var(--space-6); border-radius: var(--radius-xl); }
+  .ent-about { margin-top: var(--space-10); padding: var(--space-6); gap: var(--space-6); }
 }

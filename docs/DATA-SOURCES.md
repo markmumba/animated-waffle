@@ -14,16 +14,16 @@ To see the sources on the page, set `NEXT_PUBLIC_SHOW_DATA_SOURCES=1` in `.env.l
 
 | Section | Source | CRM endpoint (proposed) | Payload collection or global |
 | --- | --- | --- | --- |
-| Hero (statement, live number, photo) | CRM + CMS | `GET /public/reach` | global `home` (photo) |
-| Union map and finder | CRM | `GET /public/entities`, `GET /public/projects` (ongoing projects per district) | |
-| Impact numbers | CRM + CMS | `GET /public/reach` (total reach), `GET /public/stats` (iSAVE members) | global `home` (district unions, national organisations) |
-| What we do cards | CMS + CRM | `GET /public/thematic-areas` (people reached per area) | `programme-areas` |
-| Opportunities | CMS (imported from nudipu.org) | | `opportunities` |
-| Youth stories | CMS | | `testimonies` marked for the homepage |
-| Latest stories | CMS (imported from nudipu.org) | | `news` |
-| Who we work with | CMS | | global `home` |
-| Projects | CRM + CMS | `GET /public/projects` (title, dates, status, area) | `project-pages` (summary, districts, photo), matched on CRM project ID |
-| Resources | CMS (imported from nudipu.org) | | `resources` |
+| Slideshow (photos, headlines, buttons) | CMS | | global `home` (`heroSlides`) |
+| Who we are boxes | CMS | | global `about` (mission, vision), global `home` (district unions, national organisations) |
+| Union map and finder (off the homepage for now; kept in `/lab/hero`) | CRM | `GET /public/entities`, `GET /public/projects` (ongoing projects per district) | |
+| Our Impact numbers | CRM + CMS | `GET /public/reach` (total reach), `GET /public/stats` (iSAVE members) | global `home` (district unions, national organisations) |
+| What We Do tiles | CMS + CRM | `GET /public/thematic-areas` (people reached per area) | `programme-areas` |
+| Opportunities for Young People | CMS (imported from nudipu.org) | | `opportunities`, plus one quote from `testimonies` marked for the homepage |
+| Latest News | CMS (imported from nudipu.org) | | `news` |
+| Our Projects | CRM + CMS | `GET /public/projects` (title, dates, status, area) | `project-pages` (summary, districts, photo), matched on CRM project ID |
+| Our Partners | CMS | | `partners` marked featured |
+| Resource Centre | CMS (imported from nudipu.org) | | `resources` |
 | Newsletter | Form | | none yet: needs a mailing service |
 | Header, footer | CMS | | global `site` |
 
@@ -34,6 +34,7 @@ To see the sources on the page, set `NEXT_PUBLIC_SHOW_DATA_SOURCES=1` in `.env.l
 | News | Stories, article pages (`/news/[slug]`) | CMS (imported from nudipu.org) | `news` |
 | News | Press statements, newsletters | CMS (imported from nudipu.org) | `resources`, `newsletters` |
 | Resource Centre | Documents, newsletters | CMS (imported from nudipu.org) | `resources`, `newsletters` |
+| Accessibility | Known problems, date of last check | CMS + counts from `videos` and `news` | global `accessibility` |
 | Search | Results | CMS + CRM: everything the pages show (`src/lib/data/search.ts`) | `pages` (title, summary, keywords) |
 | Partner with us, About | Partner logos | CMS (from nudipu.org) | `partners` |
 | Partner with us | Photo, examples, documents | CMS (from nudipu.org) | global `partner`, `news`, `resources` |

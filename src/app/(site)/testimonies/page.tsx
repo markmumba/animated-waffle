@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { DataSource } from "@/components/DataSource";
+import { PageTitle } from "@/components/PageTitle";
 import { getTestimonies } from "@/lib/data/cms";
 import "@/styles/testimonies.css";
 
@@ -16,30 +17,27 @@ export default async function TestimoniesPage() {
 
   return (
     <>
-      <section className="page-head" aria-labelledby="t-title">
-        <DataSource kind="static" detail="fixed text" />
-        <div>
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link> / <span aria-current="page">Testimonies</span>
-          </nav>
-          <h1 className="h1" id="t-title">
-            In their own words.
-          </h1>
-          <p className="lead">
-            Persons with disabilities on learning a trade, starting a business and earning their own living.
-          </p>
-        </div>
-      </section>
+      <PageTitle
+        title="Testimonies"
+        intro="In their own words: persons with disabilities on learning a trade, starting a business and earning their own living."
+      />
 
-      <section className="tst-lead-wrap" aria-label={`Testimony from ${featured.name}`}>
+      <section className="sec" aria-label={`Testimony from ${featured.name}`}>
         <DataSource kind="cms" detail='"testimonies": featured' />
-        <figure className="tst-lead">
-          <div className="tst-lead__photo">
+        <figure className="tile tile--wide tst-lead">
+          <div className="tile__photo">
             {featured.photo && (
-              <Image src={featured.photo} alt={featured.photoAlt} fill sizes="(max-width: 900px) 100vw, 50vw" priority />
+              <Image
+                src={featured.photo}
+                alt={featured.photoAlt}
+                fill
+                sizes="(max-width: 900px) 100vw, 50vw"
+                preload
+                style={{ objectFit: "cover", objectPosition: "45% 20%" }}
+              />
             )}
           </div>
-          <div className="tst-lead__text">
+          <div className="tile__body">
             <blockquote>“{featured.quote}”</blockquote>
             <figcaption>
               <strong>{featured.name}</strong>
@@ -47,7 +45,7 @@ export default async function TestimoniesPage() {
             </figcaption>
             <p>{featured.outcome}</p>
             {featured.storyHref && (
-              <Link className="text-link" href={featured.storyHref}>
+              <Link className="more-link" href={featured.storyHref}>
                 Read Omar&rsquo;s story <span aria-hidden="true">→</span>
               </Link>
             )}
@@ -55,10 +53,10 @@ export default async function TestimoniesPage() {
         </figure>
       </section>
 
-      <section className="section" aria-labelledby="q-title">
+      <section className="sec sec--mist" aria-labelledby="q-title">
         <DataSource kind="cms" detail='"testimonies"' />
-        <h2 className="h2--sm tst-title" id="q-title">
-          From trainee to earner.
+        <h2 className="sec-title" id="q-title">
+          From Trainee to Earner
         </h2>
         <div className="tst-grid">
           {quotes.map((item) => (
@@ -92,10 +90,10 @@ export default async function TestimoniesPage() {
         </div>
       </section>
 
-      <section className="section bg-mist" aria-labelledby="s-title">
+      <section className="sec" aria-labelledby="s-title">
         <DataSource kind="cms" detail='"testimonies": told by NUDIPU' />
-        <h2 className="h2--sm tst-title" id="s-title">
-          What people built next.
+        <h2 className="sec-title" id="s-title">
+          What People Built Next
         </h2>
         <ul className="tst-stories">
           {stories.map((story) => (
@@ -128,7 +126,7 @@ export default async function TestimoniesPage() {
             <Link className="btn btn--primary" href="/contact">
               Share your story
             </Link>
-            <Link className="btn btn--navy" href="/media">
+            <Link className="btn btn--outline" href="/media">
               Watch our videos
             </Link>
           </div>

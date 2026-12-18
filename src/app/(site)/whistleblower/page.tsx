@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { DataSource } from "@/components/DataSource";
+import { PageTitle } from "@/components/PageTitle";
 import { getSiteSettings } from "@/lib/data/cms";
 import "@/styles/support.css";
 
@@ -23,27 +23,17 @@ export default function WhistleblowerPage() {
 
   return (
     <>
-      <section className="page-head bg-mist" aria-labelledby="wb-title">
+      <PageTitle
+        title="Whistle Blower"
+        intro="Report wrongdoing in confidence. If you have seen fraud, abuse or misconduct by anyone working for or with NUDIPU, tell us. The form is anonymous: you do not have to give your name."
+      >
         <DataSource kind="static" detail="fixed text" />
-        <div>
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link> / <span aria-current="page">Whistle Blower</span>
-          </nav>
-          <span className="eyebrow">Whistle Blower</span>
-          <h1 className="h1" id="wb-title">
-            Report wrongdoing in confidence.
-          </h1>
-          <p className="lead">
-            If you have seen fraud, abuse or misconduct by anyone working for or with NUDIPU, tell us. The form is
-            anonymous: you do not have to give your name.
-          </p>
-          <a className="btn btn--primary" href="#report">
-            Make a report
-          </a>
-        </div>
-      </section>
+        <a className="btn btn--primary" href="#report">
+          Make a report
+        </a>
+      </PageTitle>
 
-      <section className="section" aria-label="Before you report">
+      <section className="sec" aria-label="Before you report">
         <div className="wb-info">
           <article className="give__card" aria-labelledby="what-title">
             <h2 id="what-title">What you can report</h2>
@@ -68,16 +58,11 @@ export default function WhistleblowerPage() {
         </p>
       </section>
 
-      <section className="section bg-mist" id="report" aria-labelledby="form-title">
+      <section className="sec sec--mist" id="report" aria-labelledby="form-title">
         <DataSource kind="cms" detail='global "site": whistleblowerForm' />
-        <div className="section-head" style={{ marginBottom: "var(--space-6)" }}>
-          <div className="stack">
-            <span className="eyebrow">Anonymous form</span>
-            <h2 className="h2--sm" id="form-title">
-              Make a report
-            </h2>
-          </div>
-        </div>
+        <h2 className="sec-title" id="form-title">
+          Make a Report
+        </h2>
         <p className="wb-note">
           The form is hosted by Microsoft Forms. If it does not load, or is hard to use with your screen reader,{" "}
           <a href={whistleblowerForm.url} target="_blank" rel="noopener noreferrer">
@@ -95,22 +80,26 @@ export default function WhistleblowerPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="other-title">
+      <section className="sec" aria-labelledby="other-title">
         <DataSource kind="cms" detail='global "site": contact' />
-        <h2 className="h2--sm" id="other-title" style={{ marginBottom: "var(--space-6)" }}>
-          Other ways to report
+        <h2 className="sec-title" id="other-title">
+          Other Ways to Report
         </h2>
-        <ul className="routes">
+        <ul className="list-rows routes">
           <li>
-            <a href={telHref(contact.phones[0])}>Call {contact.phones[0]}</a>
-            <span>{contact.hours}. Ask to speak to someone in confidence.</span>
+            <a className="list-row" href={telHref(contact.phones[0])}>
+              <strong>Call {contact.phones[0]}</strong>
+              <span>{contact.hours}. Ask to speak to someone in confidence.</span>
+            </a>
           </li>
           <li>
-            <a href={`mailto:${contact.email}?subject=Confidential%20report`}>{contact.email}</a>
-            <span>Your email address will show. Use the form if you want to stay anonymous.</span>
+            <a className="list-row" href={`mailto:${contact.email}?subject=Confidential%20report`}>
+              <strong>{contact.email}</strong>
+              <span>Your email address will show. Use the form if you want to stay anonymous.</span>
+            </a>
           </li>
-          <li>
-            <span className="wb-post">Write to us</span>
+          <li className="list-row">
+            <strong>Write to us</strong>
             <span>
               Mark the envelope &ldquo;Confidential&rdquo; and send it to {contact.addressLines[1]}. You do not have to sign it.
             </span>
