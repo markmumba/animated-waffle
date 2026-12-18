@@ -59,19 +59,16 @@ export default async function NewsPage() {
             <h2 className="sec-title sec-title--left" id="pr-title">
               Press Statements
             </h2>
-            <ul className="press" aria-labelledby="pr-title">
+            <ul className="list-rows docs" aria-labelledby="pr-title">
               {press.map((r) => (
                 <li key={r.slug}>
-                  <div>
-                    <time dateTime={r.date}>{r.dateLabel}</time>
-                    <h3>{r.title}</h3>
-                  </div>
-                  {r.files.map((f) => (
-                    <a className="dl" href={f.href} key={f.href}>
-                      {f.format}
-                      <span className="sr-only">: {r.title}</span>
-                    </a>
-                  ))}
+                  <a className="list-row" href={r.files[0].href}>
+                    <span className="list-row__type">Press statement · {r.files[0].format}</span>
+                    <strong>{r.title}</strong>
+                    <span>
+                      Released <time dateTime={r.date}>{r.dateLabel}</time>
+                    </span>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -83,15 +80,15 @@ export default async function NewsPage() {
             <h2 className="sec-title sec-title--left" id="nl-title">
               Newsletters
             </h2>
-            <ul className="press" aria-labelledby="nl-title">
+            <ul className="list-rows docs" aria-labelledby="nl-title">
               {newsletters.slice(0, 4).map((n) => (
                 <li key={n.id}>
-                  <div>
-                    <time dateTime={n.date}>Published {n.dateLabel}</time>
-                    <h3>NUDIPU newsletter, {n.label}</h3>
-                  </div>
-                  <a className="dl" href={n.href}>
-                    PDF<span className="sr-only">: newsletter, {n.label}</span>
+                  <a className="list-row" href={n.href}>
+                    <span className="list-row__type">Newsletter · PDF</span>
+                    <strong>NUDIPU newsletter, {n.label}</strong>
+                    <span>
+                      Published <time dateTime={n.date}>{n.dateLabel}</time>
+                    </span>
                   </a>
                 </li>
               ))}

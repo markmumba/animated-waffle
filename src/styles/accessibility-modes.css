@@ -58,7 +58,7 @@ html:is([data-text], [data-spacing="wide"]) .site-footer .cols { flex-wrap: wrap
   html:is([data-text], [data-spacing="wide"]) :is(.post, .card) .photo { width: 100%; height: 160px; min-height: 0; }
   html:is([data-text], [data-spacing="wide"]) :is(.seg, .select, .ptn-check li, .audience-panel .row, .sub-head) { flex-wrap: wrap; }
   html:is([data-text], [data-spacing="wide"]) .seg button { flex: 1 0 auto; }
-  html:is([data-text], [data-spacing="wide"]) :is(.select, div:has(> .press)) { min-width: 0; }
+  html:is([data-text], [data-spacing="wide"]) :is(.select, div:has(> .docs)) { min-width: 0; }
   html:is([data-text], [data-spacing="wide"]) .select select { width: 100%; min-width: 0; }
 }
 /* The logo mark alone on very narrow screens: screen readers still get the name */

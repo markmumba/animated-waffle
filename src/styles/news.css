@@ -11,11 +11,7 @@
 
 /* Press statements and newsletters, side by side */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-14); }
-.press { margin-bottom: var(--space-5); border-top: 1px solid var(--rule); }
-.press li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-5); padding: var(--space-5) 0; border-bottom: 1px solid var(--rule); }
-.press time { display: block; font-size: var(--text-sm); color: var(--muted); margin-bottom: var(--space-1); }
-.press h3 { font-size: var(--text-lg); line-height: var(--leading-snug); }
-.press a.dl { flex-shrink: 0; font-weight: var(--weight-bold); font-size: var(--text-sm); color: var(--deep); }
+.docs { margin-bottom: var(--space-6); }
 
 @media (max-width: 1280px) {
   .split { gap: var(--space-10); }
@@ -28,6 +24,4 @@
   .filterbar .chip { white-space: nowrap; flex-shrink: 0; }
   .tiles + .pagination { margin-top: var(--space-6); }
   .split { grid-template-columns: 1fr; gap: var(--space-12); }
-  .press li { flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-4) 0; }
-  .press h3 { font-size: var(--text-body); line-height: var(--leading-normal); }
 }
