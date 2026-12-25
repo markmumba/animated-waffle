@@ -219,7 +219,7 @@ export function ProjectBrowser({ projects }: { projects: ProjectSummary[] }) {
                 key={i}
                 type="button"
                 className="page-num"
-                aria-current={i === page ? "page" : undefined}
+                aria-pressed={i === page}
                 aria-label={`Page ${i + 1}`}
                 onClick={() => goTo(i)}
               >
