@@ -454,7 +454,8 @@ export async function getLatestResources() {
   return (await getResources()).slice(0, 3).map((r) => ({
     type: r.type,
     title: r.title,
-    file: r.files.map((f) => f.format).join(" · "),
+    // only the format the row links to; other formats are on the Resources page
+    file: r.files[0]?.format ?? "",
     href: r.files[0]?.href ?? "/resources",
   }));
 }
